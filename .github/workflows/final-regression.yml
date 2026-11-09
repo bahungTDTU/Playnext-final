@@ -61,7 +61,7 @@ jobs:
         run: |
           set -euo pipefail
           pwcli() { npx --yes --package @playwright/cli@0.1.23 playwright-cli -s=playnext-ci "$@"; }
-          pwcli install-browser
+          npx --yes --package @playwright/cli@0.1.23 playwright-cli install-browser
           python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --no-proxy-headers --no-access-log > app.log 2>&1 &
           api=$!
           trap 'pwcli close || true; kill "$api" 2>/dev/null || true' EXIT
