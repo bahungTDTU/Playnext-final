@@ -1,0 +1,104 @@
+{
+  "schema": "course-study.1",
+  "purpose": "Development extension on frozen M1 sample; not untouched final test or F2/F3 expanded-data acceptance",
+  "protocol": "v1",
+  "source_run": "20260915T050327853533Z-seed42",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "k": 10,
+  "parents": [
+    {
+      "m4": "20260929T024559787679Z-seed42",
+      "m4_manifest_sha256": "ba17c1f88db8399f2e630c0e1c4df529435ac2b6ad069c18ef317300f2a5baf1",
+      "semantic": "20260930T035605426685Z-seed42",
+      "semantic_manifest_sha256": "8864491a34e6ab326c94c8d474620344d483e0b12a1aef174fd477442645c9b8"
+    },
+    {
+      "m4": "20260929T024647024446Z-seed43",
+      "m4_manifest_sha256": "1b2c3666126fcd3790e4b8372b4d72dc7daca3b470cf1ba429686e185c03f55a",
+      "semantic": "20260930T035640997230Z-seed43",
+      "semantic_manifest_sha256": "09dfd7eb3c932b27b085926454f54fab139ceb18aeae72abf6a125ab4425366c"
+    },
+    {
+      "m4": "20260929T024732960433Z-seed44",
+      "m4_manifest_sha256": "df7da36592827a50643204248c2f2ca45ceecf2f3231756af1d8b3da6fbbf21d",
+      "semantic": "20260930T035716397651Z-seed44",
+      "semantic_manifest_sha256": "29e0cb919cb9ae854610833e809491d19a9b8c459793b877f145c77f595485c3"
+    }
+  ],
+  "association": {
+    "min_count_grid": [
+      5,
+      10,
+      20
+    ],
+    "min_confidence_grid": [
+      0.1,
+      0.3,
+      0.5
+    ],
+    "min_lift": 1.0,
+    "max_size": 3,
+    "max_candidates": 200000,
+    "max_rules": 50000
+  },
+  "clustering": {
+    "k_grid": [
+      4,
+      8,
+      12
+    ],
+    "n_init": 10,
+    "silhouette_sample": 1000,
+    "stability_seeds": [
+      101,
+      102
+    ]
+  },
+  "bootstrap": {
+    "resamples": 2000,
+    "confidence": 0.95,
+    "seed": 20261015,
+    "unit": "paired users within each fixed seed/common/support; no pooling across seeds",
+    "comparisons": [
+      [
+        "association",
+        "popular"
+      ],
+      [
+        "hybrid_fixed",
+        "bpr"
+      ],
+      [
+        "hybrid_fixed",
+        "content"
+      ],
+      [
+        "hybrid_adaptive",
+        "hybrid_fixed"
+      ],
+      [
+        "hybrid_mmr",
+        "selected_mmr_base"
+      ],
+      [
+        "semantic",
+        "content"
+      ],
+      [
+        "semantic_hybrid",
+        "hybrid_fixed"
+      ]
+    ]
+  },
+  "limits": {
+    "minimum_available_ram_gib": 1.5,
+    "minimum_disk_free_gib": 2,
+    "maximum_rss_gib": 0.6
+  },
+  "demo_seed": 42,
+  "revision_note": "Stability seeds 101/102 differ from all main seeds. Ranking grids, data, candidates and selection criterion unchanged from run a; no test-driven retuning."
+}

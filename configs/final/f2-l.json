@@ -1,0 +1,81 @@
+{
+  "schema_version": "f2-plan.1",
+  "status": "frozen before context execution",
+  "frozen_at_utc": "2026-10-04T16:51:14.032881+00:00",
+  "dataset_id": "ucsd-steam-v1-full-f2-20261004",
+  "purpose": "development evaluation; historical users and outcomes already explored, not untouched final test",
+  "protocol_version": "v1",
+  "source": {
+    "f1_run": "f1-l-20261004-a",
+    "acceptance": "output/final/f1-scale/20261004T145500Z",
+    "pins": {
+      "experiments/final/f1-l-20261004-a/manifest.json": "5b78b3481745e5286e03a4c27ad53df6562baf576540e73543ba763c2ba9f25a",
+      "experiments/final/f1-l-20261004-a/spark/canonical.json": "069431fd23508d077ed2eb9cfc21c791b8f115975e5a1f5e140c231a1e40e8da",
+      "experiments/final/f1-l-20261004-a/spark/etl.json": "abb41385d44f4b12b91f6fbca84716a992b709980272a9b30514cb30de6bfce8",
+      "output/final/f1-scale/20261004T145500Z/verification.json": "7fb1274d188b3af168c7c5314c3c7109e76ad9df7bf50f69d24ce2792d761b36"
+    },
+    "bridge": "bounded canonical export from accepted Spark ETL; F1 readback/schema/parity/Parquet hashes verified",
+    "max_compact_bytes": 33554432,
+    "max_users": 100000,
+    "max_items": 100000,
+    "max_interactions": 100000
+  },
+  "split_seeds": [
+    42,
+    43,
+    44
+  ],
+  "sampling": "all valid raw users from F1 L; no new sampling or k-core",
+  "split_ratios": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "catalog": "sorted source_id with >=1 positive train user and joined metadata; full catalog per seed",
+  "support_levels": [
+    1,
+    3,
+    5
+  ],
+  "k": 10,
+  "features": [
+    "tags",
+    "genres"
+  ],
+  "forbidden_features": [
+    "title",
+    "review",
+    "text",
+    "query",
+    "sentiment",
+    "helpful",
+    "metascore"
+  ],
+  "candidates": {
+    "mode": "full catalog",
+    "exclude": "provided support only; no hidden/owned events in historical benchmark",
+    "tie_break": "lexicographic source_id",
+    "fingerprint": "SHA256 UTF-8 newline-joined ordered source_ids"
+  },
+  "zero_history": "separate empty-support fallback contract; no query-derived onboarding tags or ranking metrics",
+  "budgets": {
+    "ram_available_min_gib_before_launch": 2,
+    "process_tree_rss_max_gib": 0.5,
+    "ram_available_abort_below_gib": 1.25,
+    "disk_free_min_gib": 8,
+    "output_and_temp_max_gib": 1,
+    "stage_timeout_seconds": 180,
+    "resource_poll_seconds": 0.5
+  },
+  "namespace": {
+    "processed": "data/processed/final/f2/<run_id>",
+    "staging": "data/processed/final/f2/<run_id>.incomplete",
+    "reports": "experiments/final/<run_id>",
+    "serving_activation": false
+  },
+  "code_parent": {
+    "ml/data.py": "dadcb9ba009d6f0c40a4310afb2403b09b15c4c6409305326c1c169068249695",
+    "ml/models.py": "64f2ca3be0cb8e0ba38ab1fa69eab264134f5edeab3b5d36a66a36df8d20e9b0",
+    "requirements.lock": "5a0a26c34f9531971cf986c151743fb264c8c0c10d08504710209e662f884427"
+  }
+}

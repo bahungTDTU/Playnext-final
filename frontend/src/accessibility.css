@@ -1,0 +1,26 @@
+/* Full Steam capsules and keyboard/native-control affordances. */
+.cover,.detail-cover { height:auto; aspect-ratio:460/215; background:#112018; }
+.game-artwork { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; background:#112018; pointer-events:none; }
+.game-artwork.loaded { opacity:1; }
+.artwork-fallback { position:absolute; inset:0; display:grid; place-items:center; font-size:clamp(32px,6vw,72px); color:#bdcfb4; background:radial-gradient(ellipse at 70% 0,#43683c80,transparent 80%); pointer-events:none; }
+.cover-type,.cover-index,.detail-cover>span:not(.artwork-fallback) { display:none; }
+.skip-link { position:fixed; left:16px; top:-100px; z-index:100; background:var(--accent); color:var(--on-accent); border:2px solid var(--on-accent); padding:14px 18px; border-radius:8px; font-size:14px; }
+.skip-link:focus { top:14px; }
+main:focus { outline:none; }
+input::placeholder { color:#a7b7ab; opacity:1; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.language-picker select { min-height:40px; padding:8px 10px; border:1px solid var(--control-line); border-radius:8px; background:var(--surface); color:var(--ink); font-size:12px; max-width:125px; }
+.auth-form .confirm-password-error { color:var(--error); }
+.auth-form input[aria-invalid='true'] { border-color:var(--error); }
+html { scroll-padding-block:24px 140px; }
+@media (max-width:700px) {
+  html { scroll-padding-bottom:260px; }
+  button,a,input,select,summary,.game-card { scroll-margin-bottom:260px; }
+  .language-picker select { max-width:112px; padding-inline:8px; }
+}
+@media (forced-colors:active) {
+  .game-card,.primary,.outline,.selection-dock,nav a.active,.tags span,.featured-game { border:1px solid ButtonText; }
+  .selected-badge,.chosen { border:2px solid Highlight; }
+  :focus-visible { outline-color:Highlight; }
+}
+

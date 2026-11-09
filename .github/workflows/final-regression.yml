@@ -1,0 +1,71 @@
+name: Playnext regression
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      DATABASE_URL: postgresql+psycopg://playnext_ci:ci-only-fixture@127.0.0.1:5432/playnext_ci
+      ALLOWED_ORIGINS: http://127.0.0.1:8000
+    services:
+      postgres:
+        image: postgres:17.5-alpine
+        env:
+          POSTGRES_USER: playnext_ci
+          POSTGRES_PASSWORD: ci-only-fixture
+          POSTGRES_DB: playnext_ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U playnext_ci -d playnext_ci"
+          --health-interval 2s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22.14.0'
+          package-manager-cache: false
+      - name: Data and ranking tests
+        run: |
+          python -m pip install -r backend/requirements.lock
+          python -m pip check
+          # The capacity-revision test requires the preserved local F3 diagnosis.
+          python -m pytest tests -q -k 'not test_capacity_revision_cannot_change_experiment'
+      - name: Frontend and translations
+        run: |
+          npm ci --prefix frontend
+          npm run --prefix frontend build
+          node scripts/check_i18n.cjs
+      - name: Migrate and seed a synthetic smoke catalog
+        run: |
+          python -m alembic -c backend/alembic.ini upgrade head
+          python -m alembic -c backend/alembic.ini check
+          python - <<'PY'
+          from backend.app.db import connect
+          from backend.app.models import Game
+          engine, sessions = connect()
+          with sessions.begin() as db:
+              db.add_all([Game(source_id=f'fixture-{i}', title=f'Synthetic game {i}',
+                               genres=['Adventure'], train_popularity=10-i) for i in range(1, 5)])
+          engine.dispose()
+          PY
+      - name: Browser smoke with real API and PostgreSQL
+        run: |
+          set -euo pipefail
+          pwcli() { npx --yes --package @playwright/cli@0.1.23 playwright-cli -s=playnext-ci "$@"; }
+          pwcli install-browser
+          python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --no-proxy-headers --no-access-log > app.log 2>&1 &
+          api=$!
+          trap 'pwcli close || true; kill "$api" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/api/health
+          pwcli open http://127.0.0.1:8000/
+          pwcli run-code --filename scripts/browser_smoke.cjs | tee browser-smoke.log
+          grep -Eq '"status"[[:space:]]*:[[:space:]]*"passed"' browser-smoke.log

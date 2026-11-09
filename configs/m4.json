@@ -1,0 +1,23 @@
+{
+  "schema_version": "m4.1",
+  "protocol_version": "v1",
+  "purpose": "M4 development evaluation, not untouched final test",
+  "source_run": "20260915T050327853533Z-seed42",
+  "seeds": [42, 43, 44],
+  "k": 10,
+  "neighbors_grid": [20, 50, 100],
+  "bpr": {
+    "dimensions": [16, 32],
+    "regularizations": [0.01, 0.1],
+    "epochs": [20, 40],
+    "learning_rate": 0.03,
+    "batch_size": 256,
+    "fold_epochs": 40,
+    "fold_negatives_per_positive": 16,
+    "fold_learning_rate": 0.1
+  },
+  "alpha_grid": [0.0, 0.25, 0.5, 0.75, 1.0],
+  "adaptive_a_grid": [0.5, 1.0, 3.0, 5.0, 10.0],
+  "mmr_lambda_grid": [0.5, 0.75, 1.0],
+  "mmr_pool_size": 50
+}

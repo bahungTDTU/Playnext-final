@@ -1,0 +1,6 @@
+# Exact runtime + build tool pins; hashes from official PyPI JSON.
+# Python3.11/Java17+; no pandas/Arrow/UDF dependency needed for native SQL ETL.
+pyspark==4.0.4 --hash=sha256:7e119366364d48e3cda1b1efd1ebc6cd672949500667c9cabbeef858daba700f
+py4j==0.10.9.9 --hash=sha256:c7c26e4158defb37b0bb124933163641a2ff6e3a3913f7811b0ddbe07ed61533
+wheel==0.45.1 --hash=sha256:708e7481cc80179af0e556bbf0cc00b8444c7321e2700b8d8580231d13017248
+setuptools==80.9.0 --hash=sha256:062d34222ad13e0cc312a4c02d73f059e86a4acbfbdea8f8f76b28c99f306922

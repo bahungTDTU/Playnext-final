@@ -1,0 +1,75 @@
+{
+  "schema": "f5-plan.1",
+  "parent_acceptance": "output/final/f4/20261024/acceptance.json",
+  "parent_sha256": "0c4b3abc6d1d95ecb92e4ed1fd3ab6717a743d42d8efdc12f9a6681c173b62f1",
+  "stage": "output/final/f4/f4-20261024-a",
+  "context": "f3",
+  "model_version": "f3-20261023-b-seed42",
+  "methods": [
+    "default",
+    "popular",
+    "content",
+    "itemcf",
+    "bpr",
+    "hybrid_fixed",
+    "hybrid_adaptive",
+    "hybrid_mmr",
+    "semantic",
+    "semantic_hybrid",
+    "association"
+  ],
+  "supports": [
+    0,
+    1,
+    3,
+    5
+  ],
+  "k": 10,
+  "clients": [
+    1,
+    5,
+    10
+  ],
+  "repeats": 2,
+  "warmup_requests_per_client": 2,
+  "measured_requests_per_client": 20,
+  "timeout_seconds": 30,
+  "server_workers": 1,
+  "minimum_launch_available_gib": 2.0,
+  "minimum_running_available_gib": 1.25,
+  "maximum_server_rss_gib": 1.0,
+  "maximum_runtime_seconds": 1800,
+  "schema_prefix": "qa_f5_",
+  "bind_host": "127.0.0.1",
+  "port": 8002,
+  "cache_policy": "no response cache; warm preloaded models; setup/login/warmup excluded from measured samples",
+  "workload_accounts": "synthetic app accounts in private schema; no research users/cases",
+  "profile_selection": "first five sorted source_ids in pinned catalog; explicit0/1/3/5; exclusions verified",
+  "target_warm_p95_ms": 1000,
+  "target_scope": "each declared recommendation model/support at10clients; report failures, no aggregation to hide slow cells",
+  "sql_paths": [
+    "catalog",
+    "filtered_catalog",
+    "preferences",
+    "wishlist",
+    "feedback",
+    "recommendations"
+  ],
+  "browser_metrics": [
+    "lab LCP",
+    "lab CLS",
+    "scripted interaction duration; not field INP"
+  ],
+  "security_remaining": [
+    "HTTP429 and Retry-After before password verify",
+    "generic message and EN mapping",
+    "missing/wrong CSRF and Origin",
+    "anonymous/admin denial",
+    "cross-user ownership",
+    "revoked/expired sessions",
+    "duplicate email normalization",
+    "idempotency",
+    "logout/client-state isolation"
+  ],
+  "acceptance": "all measured cells/raw failures/model correctness/public preservation; before-after only with same frozen workload; browser and security HTTP gates required"
+}

@@ -1,0 +1,231 @@
+{
+  "schema_version": "f3-plan.1",
+  "frozen_at_utc": "2026-10-23T16:24:58.122889+00:00",
+  "purpose": "Full F2 development evaluation; historical users/outcomes explored, NOT untouched final test",
+  "source": {
+    "dataset": "data/processed/final/f2/f2-l-20261021-a",
+    "dataset_id": "ucsd-steam-v1-full-f2-20261004",
+    "acceptance": "output/final/f2/20261021-context/verification.json",
+    "acceptance_manifest": "output/final/f2/20261021-context/acceptance-manifest.json"
+  },
+  "pins": {
+    "data/processed/final/f2/f2-l-20261021-a/manifest.json": "c99128af16869ab590f3e106415c6bf0a7814b61d68fc8097a0fbcb03de7780d",
+    "output/final/f2/20261021-context/verification.json": "600e48ad87c3b807bfe06e776af43882dbf3b266eb81b19de8ff0869bad7f29d",
+    "output/final/f2/20261021-context/acceptance-manifest.json": "b5e378620fe0565ab368f2d8caf44186078b9c434fae3c57fb46a78380128281",
+    "configs/m4.json": "9d941cf7ec4c1f7f08befd42ad11fb1328c69a7c46a735d4c5c87bc3083f0ef9",
+    "configs/semantic.json": "34d8852b794a291799c24a33c4bb7c1f468844c4e7e7a9e8ecdddf0f05ecc0ec",
+    "configs/course-study.json": "7aea0c515372b9e258da225c7ecc8cd301e3849b0502bff552b40d1134257633",
+    "requirements.lock": "5a0a26c34f9531971cf986c151743fb264c8c0c10d08504710209e662f884427",
+    "requirements-semantic.lock": "5bbb61c8fa9ab4742676907002b2a087703b115deb6c1cda89c59a8270f3a18d",
+    "docs/research/protocol.md": "3048af48859edfded4fc7ac5f0c120389c9e2144fec17def80bfbe1657f8bc1c",
+    "scripts/prepare_f3.py": "ab859c2fcaedc725c35d40ec4487172ab34ea2701497f301166419b1a9de9965",
+    "scripts/resource_preflight.py": "3ce4bf2af83403ab1ffd94526562892512ba50c9fb38455fd3f2135d66caab49",
+    "ml/__init__.py": "f411fa0f7bb9696de0c2ba508eaa6cf496c5487a163f5a250dcae3e3d00a83d5",
+    "ml/advanced.py": "596a28e632541a2dfb988d2b14035e43ca7e16270d444b771bc4914fd5ac2ab9",
+    "ml/course_analysis.py": "7be2fe7422ceaad7ea1d3b8bfc522a46fe77b2afb808ff5cf8d33ba1415defb9",
+    "ml/course_models.py": "df7009640c0f41cc44421731403a8b1560d7e2ec1265e1ef52949712cbbb94bd",
+    "ml/data.py": "dadcb9ba009d6f0c40a4310afb2403b09b15c4c6409305326c1c169068249695",
+    "ml/evaluation.py": "0c4471bf04fbddd7c987139626092e47e4b4a90dcb13de1cd3910ad39a1c8533",
+    "ml/final_context.py": "6592fdbd768dd2c6ac5a728d58372b4607b65b0527e3597413100fc03eefaeb7",
+    "ml/metrics.py": "c54ce5aa03c46c1fff48ef6c4185067c0988681e189df2b3477af71ecead8cc1",
+    "ml/models.py": "64f2ca3be0cb8e0ba38ab1fa69eab264134f5edeab3b5d36a66a36df8d20e9b0",
+    "ml/plots.py": "e3e19ae3bebb36938dbe5f3f45cba04eeb08c5bfdce2b9d76b8bd826474a7516",
+    "ml/run.py": "c3cf102f3b4a88c11fb3c200d9cbe4a8f4c648c26d91bfbb99cc25893781b4ef",
+    "ml/run_course.py": "5cf4456c8bf1cc97f1098157fa73e251f9d961322f20a970c679a1f2b143d806",
+    "ml/run_m4.py": "1cfbbf2ba023bfa5446f12e86a195b2b564b64514506f8d0bbd756185d95934a",
+    "ml/run_semantic.py": "ac69df7ced09ea0fa762207b7725ff2fb326af0775f46a625b5836164f64b021",
+    "ml/semantic.py": "b6d6e92545e9ae09a61a5168ad94491ed60fe20ba46fd1217082c62a2c67465d",
+    "artifacts/encoders/all-MiniLM-L6-v2/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+    "artifacts/encoders/all-MiniLM-L6-v2/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+    "configs/course-serving.json": "61f651ca81d10052c731cd36ad8f8bc0094363759aa7970a0a3c3cf4cc46dcd0",
+    "configs/m4-serving.json": "bfb59545e4f96058bfc7ca14d6e327d0d8b13e56dcdcc062733826c58a4800fe",
+    "configs/semantic-serving.json": "3a4a050b33ba0247e642773413819896273fa29a8b5733e7f1a1cd097d7580d1"
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "protocol_version": "v1",
+  "k": 10,
+  "serving_activation": false,
+  "models": [
+    "popular",
+    "content",
+    "itemcf",
+    "bpr",
+    "hybrid_fixed",
+    "hybrid_adaptive",
+    "hybrid_mmr",
+    "semantic",
+    "semantic_hybrid",
+    "association"
+  ],
+  "search": {
+    "advanced": {
+      "neighbors_grid": [
+        20,
+        50,
+        100
+      ],
+      "bpr": {
+        "dimensions": [
+          16,
+          32
+        ],
+        "regularizations": [
+          0.01,
+          0.1
+        ],
+        "epochs": [
+          20,
+          40
+        ],
+        "learning_rate": 0.03,
+        "batch_size": 256,
+        "fold_epochs": 40,
+        "fold_negatives_per_positive": 16,
+        "fold_learning_rate": 0.1
+      },
+      "alpha_grid": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "adaptive_a_grid": [
+        0.5,
+        1.0,
+        3.0,
+        5.0,
+        10.0
+      ],
+      "mmr_lambda_grid": [
+        0.5,
+        0.75,
+        1.0
+      ],
+      "mmr_pool_size": 50
+    },
+    "semantic": {
+      "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "license": "Apache-2.0",
+      "files": {
+        "model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+        "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      },
+      "input": "sorted unique tags and genres only; no title, descriptions or review text",
+      "max_tokens": 256,
+      "batch_size": 16,
+      "threads": 2,
+      "alpha_grid": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1
+      ]
+    },
+    "association": {
+      "min_count_grid": [
+        5,
+        10,
+        20
+      ],
+      "min_confidence_grid": [
+        0.1,
+        0.3,
+        0.5
+      ],
+      "min_lift": 1.0,
+      "max_size": 3,
+      "max_candidates": 300000,
+      "max_rules": 50000
+    }
+  },
+  "bootstrap": {
+    "resamples": 2000,
+    "confidence": 0.95,
+    "seed": 20261015,
+    "unit": "paired users within each fixed seed/common/support; no pooling across seeds",
+    "comparisons": [
+      [
+        "association",
+        "popular"
+      ],
+      [
+        "hybrid_fixed",
+        "bpr"
+      ],
+      [
+        "hybrid_fixed",
+        "content"
+      ],
+      [
+        "hybrid_adaptive",
+        "hybrid_fixed"
+      ],
+      [
+        "hybrid_mmr",
+        "selected_mmr_base"
+      ],
+      [
+        "semantic",
+        "content"
+      ],
+      [
+        "semantic_hybrid",
+        "hybrid_fixed"
+      ]
+    ]
+  },
+  "trial_counts_per_seed": {
+    "itemcf": 3,
+    "bpr": 8,
+    "hybrid_fixed": 5,
+    "hybrid_adaptive": 5,
+    "hybrid_mmr": 3,
+    "semantic_hybrid": 5,
+    "association": 9
+  },
+  "selection": {
+    "criterion": "macro common-validation NDCG@10 over support 1/3/5",
+    "tie_break": "first configured grid entry",
+    "mmr_base": "best common-validation fixed/adaptive hybrid; tie fixed",
+    "lock": "Persist trials, selections and model hashes for ALL seeds before any development-test scoring",
+    "candidates": "Full accepted per-seed catalog excluding provided support only",
+    "zero_history": "Separate Popular fallback contract; no query-derived tags or ranking quality claims",
+    "ild_space": "Same train-only TF-IDF features for every model",
+    "features": "Tags and genres only; no title, description, review, query or held-out profile"
+  },
+  "budgets": {
+    "ram_available_min_gib_before_launch": 2,
+    "ram_available_abort_below_gib": 1.25,
+    "process_tree_rss_max_gib": 1,
+    "disk_free_min_gib": 8,
+    "output_and_temp_max_gib": 2,
+    "stage_timeout_seconds": 3600,
+    "resource_poll_seconds": 0.5,
+    "preflight_max_age_seconds": 60,
+    "parallel_workers": 1
+  },
+  "budget_rationale": "Retain F2 launch RAM/disk/host floor. Sequential F3 workers reserve up to 1 GiB sampled process-tree RSS for ONNX and models, at most 1 hour per stage; stop and preserve failure on breach. These are caps, not measured peaks.",
+  "phases": [
+    "validate accepted pins and fresh monitored resource gate",
+    "fit train-only and select using validation for each seed",
+    "lock ALL three seeds and artifact hashes",
+    "evaluate immutable models on identical validation/development-test cases",
+    "independent ranking/metric replay, paired CI, error/ablation and report"
+  ],
+  "implementation_status": "Preparation tool implemented; staged train/evaluate/audit runner NOT IMPLEMENTED. No F3 quality results.",
+  "capacity_revision": {
+    "at_utc": "2026-10-23T16:53:47.721959+00:00",
+    "parent_plan": "configs/final/f3.json",
+    "parent_sha256": "a8719f347190cd1a8e2e32f20d74d16f4494a767224b609a51471bb5eaf9ce50",
+    "diagnosis": "output/final/f3/20261023/apriori-budget-diagnosis.json",
+    "diagnosis_sha256": "d1f4d76c4bc831407d0e7b7a803ac1f45533af7b316c309fa6f8f80b98c115a8",
+    "reason": "Train-only frequent singleton counts imply 266815/270480/268278 pair candidates. Increase candidate-count cap to 300000; keep search thresholds, all seeds, RSS/host/time caps and all evaluation protocol unchanged. No test scores observed. Preserve failed run a; rerun all seeds."
+  }
+}

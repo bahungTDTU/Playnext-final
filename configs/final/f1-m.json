@@ -1,0 +1,93 @@
+{
+  "schema_version": "final-scale-plan.1",
+  "status": "frozen before scale execution",
+  "decision_date_local": "2026-10-04",
+  "basis": "output/final/f1/20261004T133500Z/verification.json",
+  "source": {
+    "dataset_id": "ucsd-steam-v1-m-f1-scale",
+    "reviews": "data/raw/australian_user_reviews.json.gz",
+    "metadata": "data/raw/steam_games.json.gz",
+    "sha256": {
+      "reviews": "a934bf74d8579bb25bc7bf24e652a87e2ccc91064e429a4cb4af5809178687a8",
+      "metadata": "717f4653a26585fec8f463f59311a654127c2ed66b07b9f78b4c0ce64961c740"
+    },
+    "label": "recommend is True; conflicting user-item labels removed before positive selection",
+    "sampling": "sorted unique raw users; uniform without replacement; keep all selected-user observations for cleaning, including negative/conflicting rows and duplicate user rows",
+    "sampling_seed": 104,
+    "sizes_users": {
+      "S": 5000,
+      "M": 20000,
+      "L": 25485
+    },
+    "first_stage": "S verified; M requires its own fresh RAM/disk gate",
+    "metadata_duplicate_policy": "first valid source row by original row index",
+    "features": [
+      "tags",
+      "genres"
+    ],
+    "forbidden_features": [
+      "review",
+      "text",
+      "sentiment",
+      "metascore",
+      "helpful",
+      "query"
+    ],
+    "timestamp": "review dates only; missing years stay null; random holdout protocol v1 remains unchanged",
+    "v2_reviews": "blocked for the existing positive policy: prefix lacks recommend; no full download planned",
+    "active_stage": "M"
+  },
+  "namespace": {
+    "staging": "data/processed/final/f1/<run_id>.incomplete",
+    "completed": "data/processed/final/f1/<run_id>",
+    "reports": "experiments/final/<run_id>",
+    "serving_activation": false,
+    "old_runs_immutable": true
+  },
+  "runtime_candidate": {
+    "environment": ".venv-bigdata",
+    "pyspark": "4.0.4",
+    "python": "3.11.5",
+    "java": "21.0.3",
+    "master": "local[2]",
+    "spark.driver.memory": "1g",
+    "spark.sql.shuffle.partitions": 4,
+    "spark.sql.adaptive.enabled": true,
+    "spark.ui.enabled": false,
+    "bind_address": "127.0.0.1",
+    "lockfile": "Create a separate transitive lock and verify install during F1; no lock or Spark success claimed by F0",
+    "windows_fallback": "If native smoke fails, investigate and use existing Docker Linux/WSL capability within budget; no untrusted winutils binaries"
+  },
+  "budgets": {
+    "raw_download_ceiling_bytes": 33554432,
+    "dependency_download_ceiling_bytes": 1073741824,
+    "disk_free_min_gib": 8,
+    "output_and_temp_max_gib": 2,
+    "ram_available_min_gib_before_launch": 4,
+    "process_tree_rss_max_gib": 2,
+    "ram_available_abort_below_gib": 1.25,
+    "resource_poll_seconds": 0.5,
+    "stage_timeout_seconds": 600,
+    "conversion_chunk_rows": 10000,
+    "max_jsonl_chunk_bytes": 16777216,
+    "max_literal_line_bytes": 1048576
+  },
+  "resume_policy": "Input/config hashes must match. Reuse completed conversion chunks only after count/hash verification. Keep failed manifests. Rebuild a failed Spark stage into a new staging run; publish only on full parity. Never append blindly to partial Parquet or overwrite old completed output.",
+  "acceptance": [
+    "Real Spark schema/null/type checks, deterministic ID join, conflict-aware grouping/dedup, aggregation and Parquet output",
+    "Exact reference parity for keys, positive pairs, conflicts, retained users including zero-positive, metadata fields and eligibility counts on M",
+    "Hostile/duplicate/conflict/null/missing-year fixtures plus the same real user sample",
+    "Physical plans and stage outputs; measured conversion and Spark wall time, bytes, throughput, Python plus JVM process-tree memory with scope limits",
+    "Restart/resume and failure-report evidence before M/L",
+    "No model comparison until F2 dataset/splits/candidates are frozen; then rerun every model on the same new context"
+  ],
+  "official_docs_checked": [
+    "https://spark.apache.org/releases/spark-release-4-0-4.html",
+    "https://spark.apache.org/docs/4.0.4/api/python/getting_started/install.html",
+    "https://spark.apache.org/security.html"
+  ],
+  "parent_sha256": {
+    "S_acceptance": "2aa14b09f5963f98da550a84a14cf8c6e4cf618c40a4484a14a382d55963c98a",
+    "base_plan": "c6efefc2ec7f9f4596ddc0aa34b6a6c3fa78c10cf87fbd7e322ee2a17a9dfa5c"
+  }
+}
