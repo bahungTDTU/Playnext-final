@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "pages": {
+    "Playnext_Final_Report_EN.pdf": 6,
+    "Playnext_Final_IEEE_EN.pdf": 2
+  },
+  "slides": 12,
+  "notes": 12,
+  "planned_speaking_seconds": {
+    "Nguyễn Bá Hùng": 450,
+    "Nguyễn Bảo Long": 450
+  },
+  "planned_demo_seconds": 90,
+  "main_word_metric_cells": 40,
+  "short_history_word_metric_cells": 16,
+  "coverage_and_diversity_table_numeric_cells": 18,
+  "ci_commit": "ac410e1",
+  "sha256": {
+    "Playnext_Final_Report_EN.docx": "8b14e3a7a46fd6e498b8d72d23dfabdd791f6cc0e7789c43ee4fd57bcec64d60",
+    "slides/Playnext_Final_Presentation_EN.pptx": "5dd98350266bd7142db7610cff9142cec48948624d98bed9970a97bda61307f3",
+    "Playnext_Final_Report_EN.pdf": "be5883825f717294b96e135ffc48a573f3bc267491870afd1a635d41fcb5e2dd",
+    "Playnext_Final_IEEE_EN.pdf": "5244b4fc7e245207f33cb79e845d1992eb322a94da0dacc114ec8c84b4a1cfcc",
+    "DEMO_EN.md": "d2a08e5c2860f4da02ffe4e0b1f232e73ff33a6acedadc5960e5415ab9c5f2d3",
+    "source/Playnext_Final_IEEE_EN.tex": "45e527ad63450c5156494048cf72a7fcd5628c1c597e5be13d40eaec89e826c2"
+  }
+}

@@ -1,0 +1,88 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\usepackage{amsmath,booktabs,url,balance,graphicx}
+\title{Playnext Game Recommendation with Sparse User History}
+\author{\IEEEauthorblockN{Nguyễn Bá Hùng (523K0006) and Nguyễn Bảo Long (523K0014)}
+\IEEEauthorblockA{Faculty of Information Technology, Ton Duc Thang University\\
+Data Mining and Knowledge Discovery, Group 6, Class 23K50201}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Playnext compares ten top-10 ranking methods under sparse positive history. The full V1 Steam context contains 25,485 users, 2,869 joined games and 47,492 positive user--game pairs. Local PySpark results matched eight groups from an independent reference. Across three seeds with common candidates, Popular led mean NDCG@10 with one and three support games. Association rules reached 0.185439 at five support games compared with 0.177560 for Popular. Conditional paired intervals leave that advantage uncertain. The web application integrates a versioned expanded context and retains the original default.
+\end{abstract}
+\begin{IEEEkeywords}
+game recommendation, sparse support, collaborative filtering, association rules, evaluation
+\end{IEEEkeywords}
+
+\section{Introduction}
+Playnext studies how to rank games when a user can provide very few observed positive interactions. The research question concerns ranking quality under a fixed candidate set and comparable information. The product also supports zero history, declared preferences and feedback. We report zero history separately because there is no support profile at that stage.
+
+\section{Data Transformation and Exploratory Analysis}
+Steam V1 reviews \cite{steam} were joined by application identifier to Steam metadata. A positive relation comes from an observed recommendation flag. The pipeline deduplicates retained interactions and records metadata losses. The V2 review prefix lacked the target label under the frozen policy, so the experiments retained full V1. PySpark produced Parquet outputs locally and matched an independent reference. These runs characterize the measured local workloads.
+
+Flattening nested reviews produced 59,305 observations, including 52,473 positive flags. Grouping repeated user--game pairs, excluding conflicts and joining metadata retained 47,492 positive pairs. In the Steam mini illustration, two positive reviews of game D by user T5 yield one matrix entry of 1. A zero records the absence of a retained positive pair. Tags and genres form a separate set of content features.
+
+Of the 25,485 users, 2,358 had zero positive games, 13,104 had one, 8,658 had two to five and 1,365 had six to ten. One observed positive cannot provide both an input and a separate answer. With seed 42, the training matrix has 17,839 rows and 2,434 columns with 33,215 nonzero entries. This leaves 99.924\% empty.
+
+\section{Evaluation Protocol}
+For each of seeds 42, 43 and 44, training, validation and development-test users are disjoint (70/15/15). Train users define the catalog and fitted representations. We remove the supplied support from eligible candidates and use the disjoint query as the ranking target. The 1-, 3- and 5-game supports are nested within each common case. The common test cohorts contain 175, 161 and 174 users after filtering. The short-history cohort has two to five observed games and requires at least one held-out game per user.
+
+The scoring cutoff is $K=10$. Recall divides retrieved query games by query size. NDCG normalizes discounted binary relevance against ideal ordering, with discount $1/\log_2(r+1)$ at rank $r$. Model selection used 114 validation trials across the three seeds. All selections were locked before development-test scoring.
+
+\section{Methods}
+Popular ranks by train-user frequency. TF-IDF content averages support vectors based on tags and genres. ItemCF ranks with train co-occurrence similarity. BPR \cite{bpr} estimates item factors from pairwise preferences. For new users, fold-in estimates a vector from the supplied support while keeping the item factors fixed.
+
+Fixed and adaptive hybrids combine normalized content and BPR scores. MMR \cite{mmr} trades relevance against redundancy among selected candidates. The semantic variant uses a pinned all-MiniLM-L6-v2 encoder on the same tags and genres. Association learns rules from training baskets and fills unranked positions with Popular.
+
+\section{Results}
+\begin{table}[ht]
+\centering
+\caption{Mean common development-test NDCG@10 by support}
+\begin{tabular}{lrrr}
+\toprule
+Method & 1 game & 3 games & 5 games\\
+\midrule
+Popular & 0.160090 & 0.169126 & 0.177560\\
+Content & 0.022404 & 0.020765 & 0.029478\\
+ItemCF & 0.048861 & 0.071942 & 0.102326\\
+BPR & 0.122780 & 0.139441 & 0.150420\\
+Fixed hybrid & 0.120338 & 0.142752 & 0.152392\\
+Adaptive hybrid & 0.103503 & 0.136089 & 0.152079\\
+MMR hybrid & 0.120446 & 0.139810 & 0.149278\\
+Semantic & 0.016407 & 0.023314 & 0.024716\\
+Semantic hybrid & 0.118315 & 0.143297 & 0.155306\\
+Association & 0.155826 & 0.168691 & 0.185439\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table I gives unweighted seed means from run \texttt{f3-20261023-b}. At support five, Recall@10 was 0.258905 for association and 0.252140 for Popular. Conditional paired bootstrap intervals by seed leave the point-estimate advantage uncertain. We retain the lower results for BPR, hybrids and semantic methods as evidence. The audit independently checked 120,980 rankings and 360 aggregate rows. The 126 intervals cover the declared comparisons and retain the distinction between within-seed uncertainty and seed sensitivity.
+
+\subsection{Coverage and shorter histories}
+At five known games, Popular reached 0.60\% of the common training catalog across users. ItemCF reached 30.93\%, with lower NDCG@10 (0.102326). Its broader coverage trades off against accuracy on recorded positive reviews. With one known game in the short-history cohort, mean NDCG@10 was 0.2058 for Popular and 0.2055 for Association. With three known games the means were 0.1643 and 0.1639. The eligible counts across seeds changed from 1,239/1,280/1,195 to 294/325/280. At five there is no remaining answer for this cohort.
+
+\section{Interpreting the mined patterns}
+\subsection{Apriori on full V1}
+Apriori builds frequent sets of up to three games from distinct positive-review baskets. It prunes a candidate if any subset fails the minimum count. In seed 42, 34 of 17,839 training baskets included both Left 4 Dead 2 and Dota 2. Of those, 17 included Team Fortress 2 (TF2). TF2 occurred in 2,503 baskets overall. The rule has support $17/17{,}839=0.0953\%$, confidence $17/34=0.50$ and lift $0.50/(2{,}503/17{,}839)=3.56$. It describes an observed association.
+
+At five known games, a rule applied for 3/175, 153/161 and 158/174 common users in seeds 42--44. Remaining slots were filled from Popular. For the difference in NDCG@10 between the combined method and Popular, the within-seed 95\% paired bootstrap intervals were $[0,0]$, $[-0.01590,0.02779]$ and $[-0.00573,0.04329]$. Each includes zero. A higher average at five known games therefore leaves uncertainty about a consistent advantage.
+
+\subsection{K-means on the Course sample}
+The separate Course study used a 20,000-user sample. K-means grouped train-catalog games represented by normalized TF-IDF tag and genre vectors. It alternated nearest-center assignment with mean-center updates. At seed 42 the sampled silhouettes for $k=4,8,12$ were 0.0326, 0.0420 and 0.0485. All seeds selected 12 within this grid. Low silhouettes indicate overlapping groups. Seed 42 cluster 1 had 203 games, with visual novel, adventure and point-and-click features prominent and \emph{If My Heart Had Wings} near its center. The clusters describe catalog structure independently of the full V1 ranking comparison.
+
+\section{Deployment for demonstration}
+The local application serves a versioned seed-42 bundle whose adapter reproduced 41,020 archived rankings. Hosted continuous integration passed at commit \texttt{ac410e1} using a synthetic catalog and PostgreSQL. Later launcher changes passed local checks. The demonstration illustrates how one supplied game affects a recommendation.
+
+\section{Limitations}
+The source represents historical positive review activity rather than a complete play history. The common cohort is conditioned on post-split eligibility and catalog coverage. The source has been inspected in prior development, so this paper reports development evaluation. Local Spark, API and browser measurements apply to their recorded configurations. No online ranking intervention or independent-machine acceptance is claimed.
+
+\section*{Team Allocation}
+The 15-minute presentation assigns 7 minutes 30 seconds to each speaker. Nguyễn Bá Hùng covers transformation, EDA, protocol and ranking results. Nguyễn Bảo Long covers Apriori, K-means, uncertainty and coverage, including a 90-second application demonstration.
+
+\balance
+\begin{thebibliography}{3}
+\bibitem{steam} UCSD, Steam data. \url{https://cseweb.ucsd.edu/~jmcauley/datasets.html#steam_data}
+\bibitem{bpr} S. Rendle et al., BPR: Bayesian Personalized Ranking from Implicit Feedback, UAI, 2009.
+\bibitem{mmr} J. Carbonell and J. Goldstein, The Use of MMR, Diversity-Based Reranking for Reordering Documents and Producing Summaries, SIGIR, 1998.
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,5 @@
 async page => {
-  const base = 'http://127.0.0.1:8000'
+  const base = new URL(page.url()).origin
   const password = 'playnext-browser-fixture-42'
   const stamp = Date.now()
   const register = async label => {

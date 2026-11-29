@@ -1,4 +1,4 @@
-param([switch]$LocalPostgres, [int]$Port = 8000)
+param([switch]$LocalPostgres, [ValidateRange(1, 65535)][int]$Port = 8000)
 $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path $PSScriptRoot -Parent)
 if (-not (Test-Path '.venv/Scripts/python.exe')) { throw 'Create .venv and install backend/requirements.lock first; see README.' }
@@ -10,8 +10,6 @@ if (-not $LocalPostgres) {
 }
 & .venv/Scripts/python.exe -m alembic -c backend/alembic.ini upgrade head
 if ($LASTEXITCODE -ne 0) { throw 'Migration failed' }
-& .venv/Scripts/python.exe -m backend.seed
-if ($LASTEXITCODE -ne 0) { throw 'Verified import failed; check M1 artifacts and MODEL_RUN_ID.' }
 Push-Location frontend
 try {
     & npm.cmd ci --no-audit --no-fund
@@ -19,5 +17,5 @@ try {
     & npm.cmd run build
     if ($LASTEXITCODE -ne 0) { throw 'Frontend build failed' }
 } finally { Pop-Location }
-Write-Host "Open http://127.0.0.1:$Port (Ctrl+C stops API/web; database remains in its volume)."
-& .venv/Scripts/python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port $Port --no-proxy-headers --no-access-log
+& .venv/Scripts/python.exe -m scripts.serve_local --port $Port
+exit $LASTEXITCODE

@@ -1,0 +1,11 @@
+# Semantic verification — 2026-09-30
+
+- `.venv-semantic/Scripts/python.exe -m scripts.verify_semantic`: all three runs passed; full encoder replay (atol/rtol 1e-6), validation replay and lock-before-test, all rankings, independent metrics, source/model/report hashes, unchanged M4 comparators. Total 18,980 predictions / 72 new rows.
+- `.venv-semantic/Scripts/python.exe -m scripts.report_semantic`: generated measured comparison and chart; chart visually inspected.
+- `.venv/Scripts/python.exe -m backend.seed_semantic --enable-demo`: imported three audited runs and enabled seed42 demo. First attempt failed because PostgreSQL was stopped; `docker compose up -d --wait db` restored it without replacing the volume, then import succeeded.
+- `.venv/Scripts/python.exe -m scripts.check_m2`: PASS dependencies, Alembic (no pending operations), 43 tests, TypeScript/Vite build, M1 audit (9,414 predictions / 36 rows). One existing Starlette/AnyIO deprecation warning remains.
+- `node scripts/check_i18n.cjs`: PASS 197 static calls. Semantic/package unit subset: six tests passed. Package excludes local semantic-serving pointer.
+- Real browser via Playwright CLI: logged in, selected both semantic methods, received ten recommendations with the audited seed42 version and five support items; English explanation rendered. Mobile 390x844 has no horizontal overflow; English persists on reload. Research dashboard has seven run tables; newest semantic table has 27 common-cohort rows including original comparators. Screenshots viewed: `output/playwright/semantic-desktop.png`, `semantic-mobile.png`, `semantic-research.png`.
+- Initial anonymous `/api/auth/me` 401 is expected. One browser text locator initially timed out because the test used an incorrect English substring; corrected locator passed. No product change was needed. Some Steam artwork uses existing fallback while images are unavailable/loading.
+
+Aggregate evidence: `experiments/semantic/verification.json`; individual run audit files remain immutable. Local browser checks do not establish production load, CI, physical-device usability or a final untouched test. Default M1 serving remains unchanged; experimental methods are optional and require an audited/registered artifact.

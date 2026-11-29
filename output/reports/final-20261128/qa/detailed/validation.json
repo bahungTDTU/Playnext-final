@@ -1,0 +1,500 @@
+{
+  "scope": "English detailed report. Saved F3 split scores, Course trials, Word hyperlinks and bookmarks, PDF text and page render.",
+  "pages": 37,
+  "figures": 9,
+  "tables": 24,
+  "external_references": 13,
+  "common_score_cells": 40,
+  "short_score_cells": 16,
+  "exposure_cells": 18,
+  "bucket_cells": 15,
+  "cluster_trial_rows": 3,
+  "sha256": {
+    "docx": "f9a920b62ec029bb299620bd2e9a860a8e9f5014192685f0846f210e9be86811",
+    "pdf": "42c0f2581617ad83e3be078a58341c842c68a66c388b1deb49ba8f36ab85e9d4"
+  },
+  "page_inventory": [
+    {
+      "page": 1,
+      "lines": 12,
+      "words": 51,
+      "first": [
+        "TON DUC THANG UNIVERSITY",
+        "FACULTY OF INFORMATION TECHNOLOGY"
+      ],
+      "last": [
+        "Nguyễn Bảo Long · 523K0014",
+        "Ho Chi Minh City, November 2026"
+      ]
+    },
+    {
+      "page": 2,
+      "lines": 22,
+      "words": 227,
+      "first": [
+        "Abstract",
+        "Steam reviews offer sparse evidence about game preferences. This study asks how well ten"
+      ],
+      "last": [
+        "Keywords. Data mining, sparse histories, Steam, association rules, clustering, top-K",
+        "recommendation."
+      ]
+    },
+    {
+      "page": 3,
+      "lines": 34,
+      "words": 208,
+      "first": [
+        "Table of contents",
+        "1. Research problem and study design .......................................................................................1"
+      ],
+      "last": [
+        "5.1 Building a comparable test .............................................................................................15",
+        "5.2 Metrics, competing goals and uncertainty......................................................................16"
+      ]
+    },
+    {
+      "page": 4,
+      "lines": 26,
+      "words": 146,
+      "first": [
+        "6. Results and interpretation .....................................................................................................17",
+        "6.1 Ranking on the common development-test cohort.........................................................17"
+      ],
+      "last": [
+        "Appendix B. Terminology and defense answers......................................................................31",
+        "B.1 Selected oral-defense questions.....................................................................................31"
+      ]
+    },
+    {
+      "page": 5,
+      "lines": 27,
+      "words": 185,
+      "first": [
+        "Abbreviations and notation",
+        "ARI Adjusted Rand index"
+      ],
+      "last": [
+        "Figure 8. System architecture ..................................................................................................................... 23",
+        "Figure 9. Relational map of the application................................................................................................ 24"
+      ]
+    },
+    {
+      "page": 6,
+      "lines": 27,
+      "words": 282,
+      "first": [
+        "List of tables",
+        "Table 1. Research questions and the observations that answer them............................................................ 1"
+      ],
+      "last": [
+        "Table 23. Planned presentation allocation, 15 minutes total....................................................................... 30",
+        "Table 24. Terms used in the experiment..................................................................................................... 31"
+      ]
+    },
+    {
+      "page": 7,
+      "lines": 41,
+      "words": 354,
+      "first": [
+        "1. Research problem and study design",
+        "1.1 What can a system infer from one known game?"
+      ],
+      "last": [
+        "the rankings they support, then interprets the patterns and the clusters in their own units. The",
+        "local web application makes selected results inspectable."
+      ]
+    },
+    {
+      "page": 8,
+      "lines": 39,
+      "words": 332,
+      "first": [
+        "2. Data acquisition, transformation and exploration",
+        "2.1 Input files, fields and provenance"
+      ],
+      "last": [
+        "encountered, a game played without review, or an excluded observation. This distinction",
+        "motivates the training and evaluation rules in Chapters 4 and 5."
+      ]
+    },
+    {
+      "page": 9,
+      "lines": 44,
+      "words": 298,
+      "first": [
+        "2.3 Data Transformation from F1 to F3",
+        "F1 converts nested, imperfect source records into consistent relations. F2 converts those"
+      ],
+      "last": [
+        "The 874 count spans both labels, so subtracting it directly from positive rows alone gives the",
+        "wrong answer. [P1]"
+      ]
+    },
+    {
+      "page": 10,
+      "lines": 21,
+      "words": 240,
+      "first": [
+        "2.4 Exploratory data analysis",
+        "The full inventory has 25,485 users and 2,869 games with usable, joined positives. There are"
+      ],
+      "last": [
+        "boundaries. The recorded CSR uses 469,940 bytes. An empty row is a known user whose two",
+        "successive row boundaries are equal. [P2]"
+      ]
+    },
+    {
+      "page": 11,
+      "lines": 35,
+      "words": 310,
+      "first": [
+        "2.6 Split-specific catalogs and missing metadata",
+        "Table 4. Training context and common-cohort retention by random seed [P2]"
+      ],
+      "last": [
+        "future-release or next-month prediction would require dated observations and a chronological",
+        "evaluation."
+      ]
+    },
+    {
+      "page": 12,
+      "lines": 32,
+      "words": 294,
+      "first": [
+        "3. Steam mini worked example",
+        "3.1 The input and the cleaning decisions"
+      ],
+      "last": [
+        "false had appeared for that pair, the whole pair would be excluded by the conflict policy. [P1,",
+        "P7]"
+      ]
+    },
+    {
+      "page": 13,
+      "lines": 28,
+      "words": 301,
+      "first": [
+        "3.2 From clean pairs to a fitted model",
+        "Table 7. F2 binary training matrix for Steam mini"
+      ],
+      "last": [
+        "retrieves E at rank 3, while ItemCF retrieves C at rank 2. Both capture one of two possible",
+        "answers. The difference in placement will matter when the score discounts a later hit."
+      ]
+    },
+    {
+      "page": 14,
+      "lines": 25,
+      "words": 285,
+      "first": [
+        "3.5 Recall and NDCG by hand",
+        "Table 8. Ranked lists for Q1, with binary relevance shown after each game"
+      ],
+      "last": [
+        "E had been added when counting A–E co-occurrences or choosing two neighbors, the final",
+        "score would describe a different, leaked experiment. [P2, P3]"
+      ]
+    },
+    {
+      "page": 15,
+      "lines": 26,
+      "words": 309,
+      "first": [
+        "4. Mining methods and model training",
+        "4.1 Popularity, content and collaborative neighbors"
+      ],
+      "last": [
+        "to supported games. The two-neighbor example in Chapter 3 shows why discarding a weak",
+        "edge can remove an otherwise retrievable game. [5, P3]"
+      ]
+    },
+    {
+      "page": 16,
+      "lines": 28,
+      "words": 357,
+      "first": [
+        "4.2 Bayesian Personalized Ranking",
+        "BPR learns vectors for users and games. The dot product of a user vector and a game vector"
+      ],
+      "last": [
+        "These hand-set factors illustrate the update. The full model takes 40 support-only steps with",
+        "16 negatives per positive per step. The sampler cannot consult the hidden query."
+      ]
+    },
+    {
+      "page": 17,
+      "lines": 26,
+      "words": 285,
+      "first": [
+        "4.4 Semantic representations",
+        "A semantic encoder maps a sequence of tokens to numbers learned from language examples"
+      ],
+      "last": [
+        "and actual saved vectors, while the two-dimensional illustration makes every multiplication",
+        "readable."
+      ]
+    },
+    {
+      "page": 18,
+      "lines": 29,
+      "words": 379,
+      "first": [
+        "4.5 Hybrid scores and diversity reranking",
+        "A hybrid lets content evidence contribute alongside BPR. A cosine similarity and a latent￾factor dot product can have different ranges. Playnext rescales each score branch over the"
+      ],
+      "last": [
+        "depends on the state of the partial list. In the accepted F3 selection, λ = 0.75 only in seed 42.",
+        "The two other splits selected 1."
+      ]
+    },
+    {
+      "page": 19,
+      "lines": 26,
+      "words": 306,
+      "first": [
+        "4.7 Apriori and association rules",
+        "A transaction is one training user’s set of distinct positively reviewed games. An itemset is a"
+      ],
+      "last": [
+        "containing both sides. User support is the set supplied by one player. Keeping the two",
+        "meanings distinct is essential when reporting rule applicability."
+      ]
+    },
+    {
+      "page": 20,
+      "lines": 23,
+      "words": 300,
+      "first": [
+        "4.8 K-means and exploratory clustering",
+        "K-means partitions game vectors into k clusters. A centroid is the arithmetic mean of the"
+      ],
+      "last": [
+        "model. Cluster IDs name groups within one run; the numeric labels across runs can permute.",
+        "Chapter 6 reports silhouette and initialization stability for the real catalog. [P4]"
+      ]
+    },
+    {
+      "page": 21,
+      "lines": 22,
+      "words": 261,
+      "first": [
+        "5. Evaluation protocol and uncertainty",
+        "5.1 Building a comparable test"
+      ],
+      "last": [
+        "smaller than the 3,824 assigned test users in each split. The reported mean therefore describes",
+        "the eligible population."
+      ]
+    },
+    {
+      "page": 22,
+      "lines": 43,
+      "words": 349,
+      "first": [
+        "5.2 Metrics, competing goals and uncertainty",
+        "Table 12. What each metric measures and what its denominator counts"
+      ],
+      "last": [
+        "would reveal the answer to the model. Random historical splits measure development",
+        "performance. They do not estimate satisfaction in a future online experiment. [P2, P3, P5]"
+      ]
+    },
+    {
+      "page": 23,
+      "lines": 34,
+      "words": 245,
+      "first": [
+        "6. Results and interpretation",
+        "6.1 Ranking on the common development-test cohort"
+      ],
+      "last": [
+        "more held-out reviews in these cases. It cannot isolate an effect of semantic pretraining",
+        "because both the representation and the validation-selected mixture may change. The higher￾performing Popular baseline is important context."
+      ]
+    },
+    {
+      "page": 24,
+      "lines": 19,
+      "words": 219,
+      "first": [
+        "6.1.1 Reading the support curves",
+        "Figure 7. Common-cohort accuracy by method and number of known games. The error bars summarize"
+      ],
+      "last": [
+        "reviews. That is one plausible mechanism for low retrieval accuracy. The recorded scores do",
+        "not identify which aspect of metadata or review behavior accounts for the gap."
+      ]
+    },
+    {
+      "page": 25,
+      "lines": 35,
+      "words": 257,
+      "first": [
+        "6.2 Short observed histories and exposure",
+        "Table 14. Short-observed cohort, macro averages across seeds [P3]"
+      ],
+      "last": [
+        "catalog can reach many people through different yet internally similar lists. For an application",
+        "that promises discovery, reporting coverage beside accuracy makes that trade-off visible."
+      ]
+    },
+    {
+      "page": 26,
+      "lines": 38,
+      "words": 306,
+      "first": [
+        "6.3 When an association rule changes the list",
+        "One selected rule in seed 42 links {Left 4 Dead 2, Dota 2} to Team Fortress 2. There are"
+      ],
+      "last": [
+        "those paired intervals include zero. The evidence supports reporting the observed mean and",
+        "how it arose, with uncertainty about its direction on new users."
+      ]
+    },
+    {
+      "page": 27,
+      "lines": 29,
+      "words": 302,
+      "first": [
+        "6.4 Cluster quality and example games",
+        "On the separate frozen Course sample of 20,000 users, K-means clusters training-catalog"
+      ],
+      "last": [
+        "interpretation of any particular boundary should be tentative. The clusters power catalog",
+        "exploration. They never filter the candidates used in Section 6.1."
+      ]
+    },
+    {
+      "page": 28,
+      "lines": 30,
+      "words": 343,
+      "first": [
+        "6.5 Popularity bias and error analysis",
+        "Table 18. Target recall by train popularity, seed 42, common cohort, five known [P3]"
+      ],
+      "last": [
+        "gains. Selecting a deployment default solely from the highest recorded test mean would turn",
+        "the development test into another tuning set."
+      ]
+    },
+    {
+      "page": 29,
+      "lines": 22,
+      "words": 241,
+      "first": [
+        "7. System architecture and application",
+        "7.1 Offline training and online serving"
+      ],
+      "last": [
+        "profile from a request without retraining shared item factors. Thus a person’s selection affects",
+        "that person’s list, while the underlying benchmark stays reproducible."
+      ]
+    },
+    {
+      "page": 30,
+      "lines": 26,
+      "words": 309,
+      "first": [
+        "7.2 Data model and request lifecycle",
+        "Figure 9. Relational map of the application. Junction tables hold relationships between users, games and tags."
+      ],
+      "last": [
+        "the measured comparison and identifying the cutoff and support level. This demonstrates the",
+        "path from profile to result; Chapter 6 supplies the evidence about quality."
+      ]
+    },
+    {
+      "page": 31,
+      "lines": 49,
+      "words": 301,
+      "first": [
+        "7.4 Verification, compatibility and operational scope",
+        "Table 19. Evidence by layer and scope of the recorded check"
+      ],
+      "last": [
+        "rankings. A user study on a new population would be required to quantify practical utility.",
+        "[P5]"
+      ]
+    },
+    {
+      "page": 32,
+      "lines": 31,
+      "words": 351,
+      "first": [
+        "8. Conclusions and limitations",
+        "8.1 Answers to the research questions"
+      ],
+      "last": [
+        "sensitivity study around k = 12 could also test whether the best silhouette lies outside the",
+        "current grid. These are proposed experiments, with no results claimed here."
+      ]
+    },
+    {
+      "page": 33,
+      "lines": 31,
+      "words": 268,
+      "first": [
+        "References",
+        "[1] UC San Diego, McAuley Lab. Steam video game and bundle data. Recommender Systems Datasets,"
+      ],
+      "last": [
+        "Analysis. Journal of Computational and Applied Mathematics, 20, 1987, pp. 53–65.",
+        "doi:10.1016/0377-0427(87)90125-7"
+      ]
+    },
+    {
+      "page": 34,
+      "lines": 31,
+      "words": 218,
+      "first": [
+        "Appendix A. Reproducing the study",
+        "A.1 Evidence map"
+      ],
+      "last": [
+        "docs/testing/final-remediation-20261109.md, docs/operations/final-verification.md and",
+        "output/final/f6/20261110-01/hosted-ci/latest-runs.json. Local serving, browser, restore and commit￾specific hosted CI evidence."
+      ]
+    },
+    {
+      "page": 35,
+      "lines": 31,
+      "words": 296,
+      "first": [
+        "A.2 From a source snapshot to a locked result",
+        "Start from the final-term project root with the locked Python environments, accepted local"
+      ],
+      "last": [
+        "verifier checks existing evidence. A new training run creates a new measured result. Retain",
+        "the configuration, train catalog and seed alongside any new score."
+      ]
+    },
+    {
+      "page": 36,
+      "lines": 36,
+      "words": 298,
+      "first": [
+        "A.3 Selected configurations by seed",
+        "Table 22. Validation-selected settings for the full V1 rankers [P3]"
+      ],
+      "last": [
+        "second app example, and present conclusions. Slides",
+        "7–12."
+      ]
+    },
+    {
+      "page": 37,
+      "lines": 36,
+      "words": 334,
+      "first": [
+        "Appendix B. Terminology and defense answers",
+        "Table 24. Terms used in the experiment"
+      ],
+      "last": [
+        "unlabeled groups, so silhouette compares distances. Retrieval supplies ordered lists and",
+        "known hidden positives, so NDCG discounts relevant results by rank."
+      ]
+    }
+  ],
+  "steam_mini_saved_embedding_cosines_checked": 4
+}
