@@ -1,3 +1,7 @@
+## Giao diện theo taste-skill · 09/12/2026
+
+Áp nguyên tắc của taste-skill (design-taste-frontend 2.5.1) vào toàn app, không cài kit/gate, giữ màu xanh mint và font hệ thống. Hero Khám phá dùng ảnh Steam thật, tiêu đề nêu rõ gợi ý game Steam, một số liệu thật (2.235 game) và hai nút động từ + đối tượng; bỏ dải khẩu hiệu và chú thích dưới ảnh. Thêm `frontend/src/taste.css`: một thang bo góc, vùng chạm tối thiểu 44px, hero vào một lần, thẻ nhấc 2px, ảnh zoom 1.03, nút nhấn, gạch chân vẽ khi hover; tắt khi giảm chuyển động. `check_i18n` đạt 332 lời gọi, build đạt; Chrome kiểm 1440 và 390 VI/EN, không tràn ngang, không vùng chạm dưới 44px, 0 ảnh lỗi. Chưa chạy lại full pytest/check_m2 (backend không đổi). Web local chạy ở cổng 8010 vì cổng 8000 bị project khác chiếm. [Thiết kế](design-system/playnext/pages/taste-20261209.md)
+
 ## Bìa báo cáo học phần · 09/12/2026
 
 Word và PDF hiện có 38 trang. Bìa chính và phụ bìa sử dụng logo từ Mẫu 1E và 2E của TDTU, điều chỉnh tên loại báo cáo cho học phần Data Mining. So sánh văn bản và bản render của cả 36 trang sau bìa với PDF trước đều khớp. Bản sửa ảnh Steam đã chạy lại 7 test, build frontend và kiểm 335 lời gọi dịch. [Báo cáo và nguồn mẫu](output/reports/final-20261128/README.md).
