@@ -1,3 +1,11 @@
+## Bìa báo cáo học phần · 09/12/2026
+
+Word và PDF hiện có 38 trang. Bìa chính và phụ bìa sử dụng logo từ Mẫu 1E và 2E của TDTU, điều chỉnh tên loại báo cáo cho học phần Data Mining. So sánh văn bản và bản render của cả 36 trang sau bìa với PDF trước đều khớp. Bản sửa ảnh Steam đã chạy lại 7 test, build frontend và kiểm 335 lời gọi dịch. [Báo cáo và nguồn mẫu](output/reports/final-20261128/README.md).
+
+## Tải ảnh bìa Steam · 01/12/2026
+
+Kết nối HTTPS tới CDN Steam bị ngắt trên máy chạy local. API cũ chuyển lỗi tải thành 404. Danh sách và chi tiết nay dùng chung API ảnh, có bộ đệm ảnh dự phòng, và trả 503 cho lỗi tạm thời. Bản local ở cổng 8000 đã nạp bản sửa. API trả JPEG cho 12/12 bìa ở trang 6. Chrome hiển thị đủ cả ba bìa từng lỗi ở danh sách và chi tiết. Gate M2 đạt 192 test, build và audit M1. [Kiểm chứng](docs/testing/artwork-20261201.md)
+
 ## Đồng bộ GitHub cuối kì · 29/11/2026
 
 Thư mục `cuoi-ki` theo dõi nhánh `main` của [Playnext-final](https://github.com/bahungTDTU/Playnext-final). Bản đồng bộ gồm launcher hiện tại, mã nguồn, tài liệu kỹ thuật, báo cáo Word/PDF, slide và kịch bản ngày 28/11. Đã chạy `pytest tests -q` với 164 ca đạt, kiểm i18n đạt 335 lời gọi dịch tĩnh và đối chiếu 8 SHA-256 của bộ tài liệu ngay trong Git index. [Phạm vi nghiệm thu](docs/testing/acceptance.md) · [Lịch sử CI của repo](https://github.com/bahungTDTU/Playnext-final/actions/workflows/final-regression.yml)

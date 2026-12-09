@@ -1,3 +1,14 @@
+## Kiểm tra hai trang bìa TDTU · 09/12/2026
+
+- [x] Word và PDF có bìa chính và phụ bìa bằng tiếng Anh. Hai ảnh logo nhúng khớp với ảnh của Mẫu 1E và 2E. Phụ bìa có giảng viên, lớp, nhóm và MSSV của hai tác giả.
+- [x] Đã xem bản render hai trang bìa, kiểm mục lục và đối chiếu 36 trang tiếp theo. Cả chữ và ảnh render đều khớp với bản PDF trước. [Biên bản QA](../../output/reports/final-20261128/qa/detailed/validation.json).
+
+## Tải ảnh bìa Steam · 01/12/2026
+
+- [x] Tái hiện 404 cho ba App ID và ghi nhận lỗi kết nối TLS tới CDN Steam trước khi có phản hồi HTTP. API mới trả 200 JPEG cho đủ 12 bìa ở trang 6.
+- [x] Chrome xác nhận ba bìa 460 × 215 ở danh sách và chi tiết. Portal đạt trên viewport 390 × 844. Đổi sang tiếng Anh giữ bản nháp tìm kiếm, tải lại giữ ngôn ngữ. Khi giả lập lỗi ở cả hai nguồn, danh sách và chi tiết cùng hiển thị chữ P.
+- [x] `scripts/check_m2.py` đạt 192 test, kiểm dependency, migration, build và audit M1. i18n đạt 335 lời gọi dịch tĩnh. Readiness HTTP của cả Original và Expanded trả 200 sau khi nạp bản sửa. [Biên bản](artwork-20261201.md)
+
 ## Đồng bộ mã nguồn và tài liệu lên GitHub · 29/11/2026
 
 - [x] Kiểm tra qua GitHub API xác nhận `bahungTDTU/Playnext-final` là repo riêng tư, nhánh mặc định `main`. Lịch sử trước bản đồng bộ kết thúc ở `ac410e1`.

@@ -2,7 +2,7 @@
 
 Đồ án cuối kì môn Data Mining tại TDTU. Playnext dùng lịch sử chơi ngắn và metadata game Steam để xếp hạng gợi ý. Ứng dụng gồm frontend React/TypeScript, API FastAPI, PostgreSQL và pipeline học máy offline bằng Python/PySpark.
 
-- [Báo cáo học phần (PDF, 37 trang)](output/reports/final-20261128/Playnext_Final_TDTU_FIT_EN.pdf) · [Slide thuyết trình](output/reports/final-20261128/slides/Playnext_Final_Presentation_EN.pptx) · [Kịch bản demo](output/reports/final-20261128/DEMO_EN.md)
+- [Báo cáo học phần (PDF, 38 trang)](output/reports/final-20261128/Playnext_Final_TDTU_FIT_EN.pdf) · [Bản Word](output/reports/final-20261128/Playnext_Final_TDTU_FIT_EN.docx) · [Slide thuyết trình](output/reports/final-20261128/slides/Playnext_Final_Presentation_EN.pptx) · [Kịch bản demo](output/reports/final-20261128/DEMO_EN.md)
 - [Kiến trúc và thuật toán](docs/PLAYNEXT_KIEN_THUC_VA_KIEN_TRUC.md) · [Giao thức đánh giá](docs/research/protocol.md) · [Kết quả F3](docs/research/f3-model-card.md)
 - [GitHub Actions](https://github.com/bahungTDTU/Playnext-final/actions/workflows/final-regression.yml) chạy từ bản clone với catalog tổng hợp, kiểm thử xếp hạng, build giao diện, migration PostgreSQL và luồng trình duyệt.
 
@@ -10,7 +10,7 @@
 
 ## Báo cáo học phần Data Mining · 28/11/2026
 
-Báo cáo tiếng Anh đầy đủ 37 trang, gồm ví dụ Steam mini, phương pháp, thực nghiệm, kiến trúc và tài liệu tham khảo. [Word](output/reports/final-20261128/Playnext_Final_TDTU_FIT_EN.docx) · [PDF](output/reports/final-20261128/Playnext_Final_TDTU_FIT_EN.pdf).
+Báo cáo tiếng Anh gồm ví dụ Steam mini, phương pháp, thực nghiệm, kiến trúc và tài liệu tham khảo. Bản cập nhật có bìa chính và phụ bìa tiếng Anh theo Mẫu 1E và 2E của TDTU. [Word](output/reports/final-20261128/Playnext_Final_TDTU_FIT_EN.docx) · [PDF](output/reports/final-20261128/Playnext_Final_TDTU_FIT_EN.pdf).
 
 ## Báo cáo và slide cuối kì · 28/11/2026
 

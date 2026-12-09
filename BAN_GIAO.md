@@ -1,3 +1,7 @@
+## Bìa TDTU của báo cáo tiếng Anh · 09/12/2026
+
+Bản Word và PDF hiện có 38 trang. Hai trang đầu theo Mẫu 1E và 2E của TDTU, với tên học phần và thông tin nhóm Playnext. Xem [tài liệu và nguồn của logo](output/reports/final-20261128/README.md).
+
 ## Bản báo cáo chi tiết dùng để đọc và chỉnh sửa · 28/11/2026
 
 Dùng [Word tiếng Anh](output/reports/final-20261128/Playnext_Final_TDTU_FIT_EN.docx) hoặc [PDF cùng nội dung](output/reports/final-20261128/Playnext_Final_TDTU_FIT_EN.pdf). Nguồn biên tập và script tạo bản chi tiết ở thư mục source của [bộ tài liệu](output/reports/final-20261128/README.md). Khi sửa nội dung, chạy build_detailed_report.py, export_detailed_word.ps1 bằng Word rồi verify_detailed_report.py. Bản tóm tắt 6 trang và slide dùng cho buổi trình bày.
