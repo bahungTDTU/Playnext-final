@@ -6,6 +6,22 @@ Word và PDF hiện có 38 trang. Bìa chính và phụ bìa sử dụng logo t�
 
 Kết nối HTTPS tới CDN Steam bị ngắt trên máy chạy local. API cũ chuyển lỗi tải thành 404. Danh sách và chi tiết nay dùng chung API ảnh, có bộ đệm ảnh dự phòng, và trả 503 cho lỗi tạm thời. Bản local ở cổng 8000 đã nạp bản sửa. API trả JPEG cho 12/12 bìa ở trang 6. Chrome hiển thị đủ cả ba bìa từng lỗi ở danh sách và chi tiết. Gate M2 đạt 192 test, build và audit M1. [Kiểm chứng](docs/testing/artwork-20261201.md)
 
+## Slide Playnext cho một người, bản v4 và tài liệu ôn tập · 01/12/2026
+
+Bản v4 có 13 slide: thêm slide Agenda ở vị trí 2 và đánh lại số trang. Lời thoại slide 1 rút còn 30 giây để tổng vẫn 15 phút. Bản v3 trước đó chỉ sửa trình bày ở slide 8, 9, 10 và 12. Kịch bản v4 khớp Speaker Notes ở cả 13 slide. Tài liệu ôn tập tiếng Việt 37 trang có 19 chương, trong đó một trang cho mỗi slide gồm hình, lời thoại và ý nghĩa. Các bản v1–v3 giữ nguyên. Thời lượng thực tế cần tập thử. [Slide v4](output/reports/final-solo-20261130/Playnext_Final_Solo_Presentation_EN_v4.pptx) · [Lời thoại v4](output/reports/final-solo-20261130/Playnext_Final_Solo_Script_EN_v4.md) · [Tài liệu ôn tập](output/reports/study-guide-20261130/Playnext_Huong_Dan_On_Tap_VI.pdf) · [Kiểm chứng](docs/testing/solo-presentation-20261130.md#bản-v3-và-v4--01122026)
+
+## Slide Playnext cho một người, bản v2 · 30/11/2026
+
+Bản tiếng Anh v2 bổ sung tên diễn giả và nhóm, nhãn dễ đọc, biểu đồ đường NDCG@10 chỉnh sửa được, giới hạn và hướng tiếp theo. Đã xuất 12 slide bằng PowerPoint và đối chiếu đủ Speaker Notes với lời thoại v2 theo mốc 15 phút. [Slide v2](output/reports/final-solo-20261130/Playnext_Final_Solo_Presentation_EN_v2.pptx) · [Lời thoại v2](output/reports/final-solo-20261130/Playnext_Final_Solo_Script_EN_v2.md) · [Kiểm chứng](docs/testing/solo-presentation-20261130.md#bản-v2)
+
+## Slide bảo vệ Playnext cho một người · 30/11/2026
+
+Bản PowerPoint tiếng Anh 12 slide có lời thoại đầy đủ trong Speaker Notes và kịch bản riêng theo mốc 15 phút, gồm 90 giây demo. Phần demo dùng Bộ Gốc M1 hiện chạy local và có phương án dùng ảnh chụp danh mục. Kết quả nghiên cứu lấy từ F3 đã khóa. Đã xuất 12 slide bằng PowerPoint và đối chiếu mốc nói, ghi chú và checksum. Thời lượng thực tế cần tập thử. [Slide](output/reports/final-solo-20261130/Playnext_Final_Solo_Presentation_EN.pptx) · [Lời thoại](output/reports/final-solo-20261130/Playnext_Final_Solo_Script_EN.md) · [Kiểm chứng](docs/testing/solo-presentation-20261130.md)
+
+## Khôi phục website local · 30/11/2026
+
+Playnext đã mở tại http://127.0.0.1:8000/ với Bộ Gốc M1 tái tạo từ dữ liệu Steam đã khớp SHA-256. API danh mục có 2.235 game. HTTP smoke đạt đăng ký, đăng nhập, lưu sở thích, gợi ý và đăng xuất. PostgreSQL và API đang chạy. Volume Playnext mới chưa có tài khoản cũ. Bộ Mở Rộng F3 và các tùy chọn M4, Semantic, Course chờ artifact local từ bản sao lưu. [Kiểm chứng](docs/testing/local-restore-20261130.md)
+
 ## Đồng bộ GitHub cuối kì · 29/11/2026
 
 Thư mục `cuoi-ki` theo dõi nhánh `main` của [Playnext-final](https://github.com/bahungTDTU/Playnext-final). Bản đồng bộ gồm launcher hiện tại, mã nguồn, tài liệu kỹ thuật, báo cáo Word/PDF, slide và kịch bản ngày 28/11. Đã chạy `pytest tests -q` với 164 ca đạt, kiểm i18n đạt 335 lời gọi dịch tĩnh và đối chiếu 8 SHA-256 của bộ tài liệu ngay trong Git index. [Phạm vi nghiệm thu](docs/testing/acceptance.md) · [Lịch sử CI của repo](https://github.com/bahungTDTU/Playnext-final/actions/workflows/final-regression.yml)

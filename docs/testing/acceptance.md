@@ -9,6 +9,30 @@
 - [x] Chrome xác nhận ba bìa 460 × 215 ở danh sách và chi tiết. Portal đạt trên viewport 390 × 844. Đổi sang tiếng Anh giữ bản nháp tìm kiếm, tải lại giữ ngôn ngữ. Khi giả lập lỗi ở cả hai nguồn, danh sách và chi tiết cùng hiển thị chữ P.
 - [x] `scripts/check_m2.py` đạt 192 test, kiểm dependency, migration, build và audit M1. i18n đạt 335 lời gọi dịch tĩnh. Readiness HTTP của cả Original và Expanded trả 200 sau khi nạp bản sửa. [Biên bản](artwork-20261201.md)
 
+## Tài liệu trình bày Playnext cho một người, bản v2 · 30/11/2026
+
+- [x] Đã kiểm yêu cầu chỉnh sửa của 12 slide. Chữ trên slide tối thiểu 11 pt. Biểu đồ đường gốc có 4 chuỗi, giữ số trong Excel nhúng và hiển thị NDCG đến 3 chữ số thập phân.
+- [x] Đã xuất 12 ảnh bằng PowerPoint, chỉnh nhãn biểu đồ và kiểm lại. Lời thoại khớp 12 Speaker Notes và giữ lịch 15 phút. Đã đối chiếu SHA-256 của hai tệp gốc.
+
+[Kiểm chứng](solo-presentation-20261130.md#bản-v2) · [Receipt v2](../../output/reports/final-solo-20261130/acceptance-v2.json)
+
+## Tài liệu trình bày Playnext cho một người · 30/11/2026
+
+- [x] PowerPoint tiếng Anh 12 slide. Lời thoại trong 12 Speaker Notes khớp kịch bản riêng. Lịch 900 giây gồm 90 giây demo.
+- [x] PowerPoint xuất đủ 12 ảnh. Đã kiểm bố cục, sửa tỷ lệ ảnh bìa và tăng cỡ chữ các khoảng bootstrap.
+- [x] Xác nhận Bộ Gốc local sẵn sàng. Slide demo có ảnh danh mục và lời thoại dự phòng.
+- [ ] Tập nói và chạy thử demo có đăng nhập trước buổi bảo vệ.
+
+[Kiểm chứng](solo-presentation-20261130.md) · [Receipt](../../output/reports/final-solo-20261130/acceptance.json)
+
+## Khôi phục website local · 30/11/2026
+
+- [x] Build frontend, migrate PostgreSQL mới, đối chiếu SHA-256 đầu vào Steam và kiểm độc lập run M1 mới.
+- [x] Trang chủ và readiness Bộ Gốc trả 200. Danh mục có 2.235 game. Đăng ký, đăng nhập, sở thích, gợi ý và đăng xuất đạt qua HTTP. Tài khoản kiểm thử đã dọn.
+- [ ] Phục hồi tài khoản cũ và Bộ Mở Rộng F3 từ bản sao lưu. Readiness F3 hiện trả 503. Các tùy chọn M4, Semantic và Course cần artifact local tương ứng.
+
+[Biên bản khôi phục](local-restore-20261130.md)
+
 ## Đồng bộ mã nguồn và tài liệu lên GitHub · 29/11/2026
 
 - [x] Kiểm tra qua GitHub API xác nhận `bahungTDTU/Playnext-final` là repo riêng tư, nhánh mặc định `main`. Lịch sử trước bản đồng bộ kết thúc ở `ac410e1`.
