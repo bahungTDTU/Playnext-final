@@ -1,23 +1,38 @@
 """Bounded presentation-only cache. Never used by recommendation models."""
 import asyncio
 from collections import OrderedDict
+from dataclasses import dataclass
+import logging
 import re
 from time import monotonic
 
 import httpx
 
 
+STEAM_ARTWORK_ROOT = 'https://shared.steamstatic.com/store_item_assets/steam/apps'
+STEAM_FASTLY_ROOT = 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps'
+ARTWORK_PROXY_URL = 'https://wsrv.nl/'
+LOG = logging.getLogger('uvicorn.error.playnext.artwork')
+
+
+@dataclass(frozen=True)
+class ArtworkResult:
+    status_code: int
+    body: bytes | None = None
+
+
 class ArtworkCache:
-    def __init__(self, client, *, wait_seconds=0.6, clock=monotonic):
+    def __init__(self, client, *, wait_seconds=20, clock=monotonic):
         self.client = client
         self.wait_seconds = wait_seconds
         self.clock = clock
         self.entries = OrderedDict()
         self.pending = {}
+        self.download_slots = asyncio.Semaphore(8)
 
-    async def get(self, source_id):
+    async def get(self, source_id) -> ArtworkResult:
         if not re.fullmatch(r'[0-9]{1,10}', source_id):
-            return None
+            return ArtworkResult(404)
         entry = self.entries.get(source_id)
         if entry and entry[0] > self.clock():
             self.entries.move_to_end(source_id)
@@ -25,38 +40,59 @@ class ArtworkCache:
         self.entries.pop(source_id, None)
         task = self.pending.get(source_id)
         if task is None:
-            if len(self.pending) >= 4:
-                return None
+            if len(self.pending) >= 24:
+                return ArtworkResult(503)
             task = asyncio.create_task(self._load(source_id))
             self.pending[source_id] = task
         try:
             return await asyncio.wait_for(asyncio.shield(task), self.wait_seconds)
         except asyncio.TimeoutError:
-            return None  # Keep bounded background fetch alive for the next visit.
+            return ArtworkResult(503)  # The download can still populate the cache.
 
-    async def _load(self, source_id):
-        body = None
+    async def _fetch(self, url, *, timeout, params=None) -> ArtworkResult:
         try:
-            async with asyncio.timeout(4):
-                async with self.client.stream('GET', f'https://shared.steamstatic.com/store_item_assets/steam/apps/{source_id}/header.jpg') as response:
-                    if response.status_code == 200 and response.headers.get('content-type', '').split(';')[0].strip() == 'image/jpeg':
-                        data = bytearray()
-                        async for chunk in response.aiter_bytes():
-                            data.extend(chunk)
-                            if len(data) > 512 * 1024:
-                                break
-                        else:
-                            if data.startswith(b'\xff\xd8\xff') and data.endswith(b'\xff\xd9'):
-                                body = bytes(data)
-        except (httpx.HTTPError, TimeoutError):
-            pass
+            async with asyncio.timeout(timeout):
+                async with self.client.stream('GET', url, params=params, follow_redirects=False) as response:
+                    if response.status_code in (404, 410):
+                        return ArtworkResult(404)
+                    mime = response.headers.get('content-type', '').split(';')[0].strip().lower()
+                    if response.status_code != 200 or mime != 'image/jpeg':
+                        return ArtworkResult(503)
+                    data = bytearray()
+                    async for chunk in response.aiter_bytes():
+                        if len(data) + len(chunk) > 512 * 1024:
+                            return ArtworkResult(503)
+                        data.extend(chunk)
+                    if data.startswith(b'\xff\xd8\xff') and data.endswith(b'\xff\xd9'):
+                        return ArtworkResult(200, bytes(data))
+        except (httpx.HTTPError, TimeoutError) as exc:
+            LOG.debug('Artwork request to %s failed: %s', httpx.URL(url).host, type(exc).__name__)
+        return ArtworkResult(503)
+
+    async def _load(self, source_id) -> ArtworkResult:
+        try:
+            async with self.download_slots:
+                path = f'{source_id}/header.jpg'
+                direct = await self._fetch(f'{STEAM_ARTWORK_ROOT}/{path}', timeout=1.5)
+                result = direct
+                if direct.body is None:
+                    result = await self._fetch(
+                        ARTWORK_PROXY_URL,
+                        timeout=8,
+                        params={'url': f'{STEAM_FASTLY_ROOT}/{path}', 'output': 'jpg'},
+                    )
+                    if result.body is None:
+                        if direct.status_code != 404 or result.status_code != 404:
+                            result = ArtworkResult(503)
+                        LOG.info('Artwork unavailable for Steam App ID %s: %d', source_id, result.status_code)
         finally:
             self.pending.pop(source_id, None)
-        self.entries[source_id] = (self.clock() + (3600 if body else 30), body)
+        ttl = {200: 3600, 404: 30, 503: 5}[result.status_code]
+        self.entries[source_id] = (self.clock() + ttl, result)
         self.entries.move_to_end(source_id)
         while len(self.entries) > 32:
             self.entries.popitem(last=False)
-        return body
+        return result
 
     async def close(self):
         tasks = list(self.pending.values())

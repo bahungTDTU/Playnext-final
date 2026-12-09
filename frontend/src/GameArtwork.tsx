@@ -6,8 +6,21 @@ export function GameArtwork(props:{sourceId:string;title:string;eager?:boolean})
 }
 
 function ArtworkImage({sourceId,title,eager=false}:{sourceId:string;title:string;eager?:boolean}){
-  const [failed,setFailed]=useState(false)
+  const [sourceIndex,setSourceIndex]=useState(0)
   const [loaded,setLoaded]=useState(false)
-  if(failed||!/^\d+$/.test(sourceId))return <span className="artwork-fallback" aria-hidden="true">{title.slice(0,1)}</span>
-  return <><span className="artwork-fallback" aria-hidden="true">{title.slice(0,1)}</span><img className={'game-artwork'+(loaded?' loaded':'')} src={eager?`/api/artwork/${sourceId}`:`https://shared.steamstatic.com/store_item_assets/steam/apps/${sourceId}/header.jpg`} alt="" width={460} height={215} loading={eager?'eager':'lazy'} fetchPriority={eager?'high':'auto'} decoding="async" referrerPolicy="no-referrer" onLoad={()=>setLoaded(true)} onError={()=>setFailed(true)}/></>
+  const sources=[
+    `/api/artwork/${sourceId}`,
+    `https://shared.steamstatic.com/store_item_assets/steam/apps/${sourceId}/header.jpg`,
+  ]
+  const src=/^[0-9]{1,10}$/.test(sourceId)?sources[sourceIndex]:undefined
+
+  return <>
+    <span className="artwork-fallback" aria-hidden="true">{title.slice(0,1)}</span>
+    {src&&<img
+      key={src} className={'game-artwork'+(loaded?' loaded':'')} src={src} alt=""
+      width={460} height={215} loading={eager?'eager':'lazy'} fetchPriority={eager?'high':'auto'}
+      decoding="async" referrerPolicy="no-referrer" onLoad={()=>setLoaded(true)}
+      onError={()=>{setLoaded(false);setSourceIndex(sourceIndex+1)}}
+    />}
+  </>
 }

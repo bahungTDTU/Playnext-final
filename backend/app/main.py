@@ -136,7 +136,7 @@ def create_app(db_url=None, final_pointer=None):
                 app.state.final = candidate
         except (OSError, ValueError, KeyError) as exc:
             LOG.warning('f4_context_unavailable error_type=%s', type(exc).__name__)
-        async with httpx.AsyncClient(timeout=3, follow_redirects=False, trust_env=False) as artwork_client:
+        async with httpx.AsyncClient(timeout=8, follow_redirects=False, trust_env=False) as artwork_client:
             app.state.artwork = ArtworkCache(artwork_client)
             try:
                 yield
@@ -421,10 +421,13 @@ def create_app(db_url=None, final_pointer=None):
 
     @app.get('/api/artwork/{source_id}')
     async def artwork(source_id: str, request: Request):
-        body = await request.app.state.artwork.get(source_id)
-        if body is None:
-            return Response(status_code=404, headers={'Cache-Control': 'no-store'})
-        return Response(body, media_type='image/jpeg', headers={'Cache-Control': 'public, max-age=3600', 'X-Content-Type-Options': 'nosniff'})
+        result = await request.app.state.artwork.get(source_id)
+        if result.body is None:
+            headers = {'Cache-Control': 'no-store'}
+            if result.status_code == 503:
+                headers['Retry-After'] = '5'
+            return Response(status_code=result.status_code, headers=headers)
+        return Response(result.body, media_type='image/jpeg', headers={'Cache-Control': 'public, max-age=3600', 'X-Content-Type-Options': 'nosniff'})
 
     dist = ROOT/'frontend/dist'
     if dist.exists():
