@@ -1,0 +1,36 @@
+{
+  "archive": "releases/English/Final_G6_523K0006_523K0014.zip",
+  "sha256": "d84cbd6ae0a1dc3aa052598343e625ac108ae2c33b4c29c6a35be5afebcb7732",
+  "bytes": 11743567,
+  "base_archive": "FInal_G6_523K0006_523K0014.zip",
+  "base_sha256": "4418b7b79208398d6008c4835b6c2253ce9f063e9c5b9afc9d1ba077ade408f0",
+  "changed": [
+    "README.md",
+    "Source/HANDOFF_MANIFEST.json",
+    "Source/docs/product/discovery-rules.md"
+  ],
+  "english_documents": [
+    "README.md",
+    "Source/docs/product/discovery-rules.md",
+    "Report/Report.pdf",
+    "Report/Report.docx",
+    "Report/Presentation.pptx"
+  ],
+  "unchanged_reports": {
+    "Report/Report.pdf": "deb7e9effb7fd6ddb09d83d3ae207a1ea8c55359106fc56ec40b44a7d20769bd",
+    "Report/Report.docx": "5b26ed30a363770ee1690f98c7e0655199752f8f380de8a7ba9ca7f380092e05",
+    "Report/Presentation.pptx": "430339a17151de53b3c49d82a5db147e30b9b713b1582c59921287e404e2dcdc"
+  },
+  "report_pages": 41,
+  "slides": 12,
+  "speaker_notes": 12,
+  "verified_archive_entries": 232,
+  "verified_manifest_entries": 227,
+  "local_links_checked": 8,
+  "powershell_commands_checked": 10,
+  "interface_labels_verified": 20,
+  "exceptions": "Names and published titles retain their original spelling. The application remains bilingual.",
+  "verification": "Extraction, CRC, hashes, document checks and command comparison only. No new server run.",
+  "figures_checked": 9,
+  "logo": "The official TDTU logo preserves the university name in Vietnamese and English."
+}

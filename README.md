@@ -1,5 +1,7 @@
 # Playnext · Gợi ý game cho người dùng có ít lịch sử tương tác
 
+**English submission package.** Extract [Final_G6_523K0006_523K0014.zip](releases/English/Final_G6_523K0006_523K0014.zip) and open the [English README](releases/English/README.md). The Report folder contains the PDF, Word document and presentation. The development notes below are separate from the submission.
+
 **Bản nộp cuối kì của nhóm 6.** Mở [hướng dẫn chạy bản đã giải nén](SUBMISSION.md) để khởi động ứng dụng trên cổng 8012 với các mô hình và catalog đi kèm. Demo Discovery ba phút, phân tích nghiệp vụ và số liệu tám hồ sơ lần lượt ở mục 7.3–7.5 của [báo cáo PDF](output/reports/final-20261128/Playnext_Final_TDTU_FIT_EN.pdf).
 
 **Bản Discovery ngày 13/12/2026.** Khởi động trên PostgreSQL local, nhập lô 151 App ID và thử cập nhật một game cũ theo [hướng dẫn vận hành](docs/operations/discovery.md). [Số liệu trước/sau và demo ba phút](docs/testing/catalog-refresh-20261213.md).

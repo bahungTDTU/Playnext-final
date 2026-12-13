@@ -1,5 +1,7 @@
 # Group 6 · Playnext final submission
 
+**For the English Group 6 ZIP**, follow the [current setup and demonstration guide](releases/English/README.md). Run the commands below from the extracted `Source` folder. For older packages with scripts at the archive root, use the extracted root.
+
 Read the English report at [TDTU/FIT PDF](output/reports/final-20261128/Playnext_Final_TDTU_FIT_EN.pdf) or [editable Word](output/reports/final-20261128/Playnext_Final_TDTU_FIT_EN.docx). Chapter 7 contains the product demonstration, business requirements and measured Discovery results. The package contains the serving models, catalog snapshots, built web interface and application source.
 
 ## Start on Windows
