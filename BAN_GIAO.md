@@ -1,3 +1,7 @@
+## Đa dạng Sports · 13/12/2026
+
+Sports ngoài gu đạt 10 tổ hợp thể loại thực chất trong top 10, độ đa dạng 0,553 → 0,577 và 0 game trùng với Phù hợp với tôi. Bảy hồ sơ còn lại giữ nguyên thứ tự. p95 Sports 9,63 → 10,17 ms. p95 của bốn truy vấn tham chiếu 49,80 → 45,80 ms. Gate 207 test, 1 cảnh báo. [Bảng tám hồ sơ và evidence](docs/testing/catalog-refresh-20261213.md).
+
 ## Kiểm lại tám hồ sơ ngoài gu · 13/12/2026
 
 Ngoài gu trên cùng catalog 2.741 game. Racing ít metadata nhận 10/10 gợi ý có căn cứ. Portal lọc Sports giảm từ 3 game trùng xuống 0 trong top 10, độ đa dạng thể loại giảm 0,594 → 0,553. Sáu top ngoài gu còn lại giữ nguyên thứ tự. Gate 206 test, 1 cảnh báo. [Báo cáo trước/sau và bằng chứng Chrome](docs/testing/catalog-refresh-20261213.md).

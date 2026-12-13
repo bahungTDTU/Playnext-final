@@ -47,6 +47,8 @@ def describe(items, lookup, taste, familiar):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('output',type=Path)
+    p.add_argument('--filtered-timing', action='store_true',
+                   help='Also time the fixed QA profile with an active genre filter.')
     a=p.parse_args()
     if a.output.exists(): raise FileExistsError(a.output)
     result={'at':datetime.now(timezone.utc).isoformat(),'base':'http://127.0.0.1:8010','profiles':{}}
@@ -59,6 +61,7 @@ def main():
                       review_coverage=sum((g['store_record'] or {}).get('review_count') is not None for g in rows),
                       versions=dict(Counter((g['store_record'] or {}).get('batch','legacy') for g in rows)))
         queries=['shelf=main','shelf=recent','shelf=notable',f'shelf=outside&guest_like={portal}']
+        profiles=json.loads(Path('configs/discovery/qa-profiles-v2.json').read_text())
         raw={q:[] for q in queries}
         with httpx.Client(base_url=result['base'],trust_env=False,timeout=30) as client:
             for cycle in range(14):
@@ -67,6 +70,21 @@ def main():
                     ms=round((perf_counter()-start)*1000,2)
                     if cycle>=2: raw[q].append(ms)
                     result.setdefault('shelves',{})[q]=response.json()['eligible']
+            if a.filtered_timing:
+                result['filtered_http']={}
+                for profile in profiles:
+                    if not profile.get('genre') or profile['tags']:
+                        continue
+                    params=[('shelf','outside'),('genre',profile['genre']),('limit',10)]
+                    params.extend(('guest_like',by_app[i]['id']) for i in profile['ids'])
+                    samples=[]
+                    for cycle in range(52):
+                        start=perf_counter()
+                        response=client.get('/api/discovery',params=params)
+                        response.raise_for_status()
+                        if cycle>=2:
+                            samples.append(round((perf_counter()-start)*1000,2))
+                    result['filtered_http'][profile['name']]={'query':str(response.request.url.query.decode()),**summary(samples)}
         result['http']={q:summary(v) for q,v in raw.items()}
         result['http_all']=summary([ms for v in raw.values() for ms in v])
         read=[]; ranking=[]
@@ -74,7 +92,7 @@ def main():
             start=perf_counter(); sample=catalog_rows(db); read.append(round((perf_counter()-start)*1000,2))
             start=perf_counter(); rank(sample,set(),[],[]); ranking.append(round((perf_counter()-start)*1000,2))
         result.update(catalog_read=summary(read),guest_rank=summary(ranking))
-        for p in json.loads(Path('configs/discovery/qa-profiles-v2.json').read_text()):
+        for p in profiles:
             seeds=[by_app[i] for i in p['ids']]; support={g['id'] for g in seeds}; tags=p['tags']
             taste=set(tags).union(*(set(g['tags']+g['genres']) for g in seeds))
             familiar=set(tags).union(*(set(g['genres']) for g in seeds))

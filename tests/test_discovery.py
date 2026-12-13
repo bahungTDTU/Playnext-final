@@ -77,3 +77,20 @@ def test_outside_prefers_unseen_fit_alternatives_across_page_sizes():
     assert set(fit) <= set(outside)
     assert ids('outside', 5) + ids('outside', 7, 5) == outside[:12]
     assert ids('outside', 14, 12) == outside[12:]
+
+
+def test_filtered_outside_rotates_substantive_genres_before_repeating():
+    seed = game(1, ('Action',), ('Physics',))
+    fit_page = [game(i, ('Action', 'Sports'), ('Physics',)) for i in range(2, 14)]
+    favorite = game(14, ('Sports', 'Simulation'), reviews=(1000, 95))
+    similar = game(15, ('Simulation', 'Sports', 'Indie'), reviews=(1000, 80))
+    alternative = game(16, ('Sports', 'Simulation', 'Strategy'))
+    rows = [seed, *fit_page, favorite, similar, alternative]
+
+    def page(limit, offset=0, hidden=()):
+        result = rank(rows, {1}, [], hidden, genre='Sports', shelf='outside', k=limit, offset=offset)
+        return [item['game']['id'] for item in result['items']]
+
+    assert page(3) == [14, 16, 15]
+    assert page(1) + page(2, offset=1) == page(3)
+    assert page(3, hidden=[16]) == [14, 15]

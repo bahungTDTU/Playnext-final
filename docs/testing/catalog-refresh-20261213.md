@@ -1,5 +1,36 @@
 # Discovery · nghiệm thu cập nhật danh mục ngày 13/12/2026
 
+## Đa dạng thể loại khi lọc Sports · 13/12/2026
+
+Với hồ sơ thích *Portal* và chỉ lọc Sports, **độ đa dạng top 10 ngoài gu tăng từ 0,553 lên 0,577**, vẫn có **0 game trùng với top 10 Phù hợp với tôi**. Có 19 ứng viên trước và sau trên cùng revision catalog 1446 (2.741 game). Cả 10 thẻ có lời giải thích khớp metadata, thuộc 10 franchise nhận diện khác nhau và thẻ đã ẩn bị loại khi lấy lại feed.
+
+| Hồ sơ QA | Số thẻ ngoài gu trước → sau | Game trùng hai top 10 | Đa dạng ngoài gu trước → sau |
+|---|---:|---:|---:|
+| guest | 0 → 0 | 0 → 0 | – → – |
+| tag-physics | 10 → 10 | 0 → 0 | 0,796 → 0,796 |
+| tag-strategy | 10 → 10 | 0 → 0 | 0,787 → 0,787 |
+| portal | 10 → 10 | 0 → 0 | 0,668 → 0,668 |
+| sparse-racing | 10 → 10 | 0 → 0 | 0,675 → 0,675 |
+| mixed-three | 10 → 10 | 0 → 0 | 0,756 → 0,756 |
+| mixed-five | 10 → 10 | 0 → 0 | 0,656 → 0,656 |
+| strict-sports | 10 → 10 | 0 → 0 | 0,553 → 0,577 |
+
+Độ đa dạng là khoảng cách Jaccard trung bình của 45 cặp game trong top 10, dùng toàn bộ tập thể loại như ở lần nghiệm thu trước. Tất cả danh sách Phù hợp với tôi và bảy danh sách ngoài gu ngoài ca Sports giữ nguyên từng App ID và thứ tự. Các phép kiểm dùng [tám hồ sơ đã khóa](../../configs/discovery/qa-profiles-v2.json), [kết quả trước](sports-diversity/before.json) và [kết quả sau](sports-diversity/after.json).
+
+**Điều người chơi nhìn thấy.** *Pool Nation* và *Golf With Your Friends* vào top 10. *Urban Trial Freestyle* chuyển xuống vị trí 11 và *art of rally* ra khỏi top 10. Khi chỉ xét các tổ hợp thể loại thực sự khác nhau sau khi bỏ Indie, Early Access và Free to Play, số tổ hợp tăng từ 8 lên 10 và khoảng cách trung bình tăng từ 0,555 lên 0,604. Với tập thể loại nguyên nguồn, số tổ hợp tăng từ 9 lên 10. Chrome xác nhận cả 12 thẻ đầu đều khác trang đầu Phù hợp với tôi, mở được chi tiết *Pool Nation* và **Xem thêm** trả đủ 19 game đúng thứ tự API. [Từng game trước](sports-diversity/before-lineup.json) · [Từng game sau](sports-diversity/after-lineup.json) · [Kết quả Chrome](sports-diversity/browser.json) · [Ảnh Sports](sports-diversity/sports.png)
+
+**Quy tắc chọn.** Khi người chơi lọc theo một thể loại, các game đã đủ điều kiện ngoài gu tiếp tục được ưu tiên theo việc chúng có xuất hiện trên trang Phù hợp đầu hay chưa. Trong cùng mức ưu tiên, chọn tổ hợp thể loại đã xuất hiện ít lần nhất. Nếu bằng nhau, kết hợp điểm ngoài gu hiện có với độ giống Jaccard trung bình so với những game đã chọn. Quy tắc áp dụng chung cho bộ lọc thể loại, không phụ thuộc tên game hay App ID. Mức 0,577 vẫn thấp hơn 0,594 của bản cũ từng trùng ba game; đánh giá của người chơi thật vẫn chưa đo.
+
+| Latency HTTP local | p50 trước → sau | p95 trước → sau |
+|---|---:|---:|
+| Bốn truy vấn tham chiếu, 48 request | 27,23 → 26,91 ms | **49,80 → 45,80 ms** |
+| Riêng ngoài gu Portal lọc Sports, 50 request | 8,59 → 8,40 ms | **9,63 → 10,17 ms** |
+
+Đo trên cùng máy, API loopback cổng 8010, một client tuần tự và cache ấm. Nhóm tham chiếu dùng main, recent, notable và ngoài gu Portal như các lần trước. Sports được đo riêng ngay sau đó với `shelf=outside&genre=Sports&limit=10&guest_like=1800`, hai request làm nóng rồi 50 request lấy mẫu. p95 dùng hạng gần trên. Chênh lệch trên mô tả hai lần đo local. Tái lập bằng `.venv/Scripts/python.exe -m scripts.audit_discovery_v2 output/sports-recheck.json --filtered-timing` với đường dẫn mới.
+
+Gate local đạt 207 test, 1 cảnh báo, migration, build và audit M1. Test hồi quy kiểm cả trường hợp cùng tổ hợp nhưng khác nhãn Indie, trang kế và thao tác ẩn. [Gate](sports-diversity/gate.json) · [Kiểm thử](../../tests/test_discovery.py)
+
+
 ## Cập nhật ngoài gu sau nghiệm thu catalog · 13/12/2026
 
 Cùng 2.741 game, 147 snapshot review và tám hồ sơ QA đã khóa, đo lại hai bản trên cùng máy. Các top 10 **Phù hợp với tôi** giữ nguyên từng App ID và thứ tự cho cả tám hồ sơ. Đoạn dưới ghi kết quả của lần chỉnh ngoài gu. Các bảng ở phần tiếp theo lưu phép đo lúc nhập lô Steam.

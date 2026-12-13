@@ -1,3 +1,7 @@
+## Đa dạng top ngoài gu sau lọc thể loại · 13/12/2026
+
+Giữ ưu tiên tránh trang Phù hợp đầu, luân phiên tổ hợp thể loại thực chất và dùng độ giống Jaccard trung bình để phân biệt các tổ hợp có cùng số lần xuất hiện. Loại ba nhãn Indie, Early Access và Free to Play khi tính tổ hợp. [Nghiệm thu](docs/testing/catalog-refresh-20261213.md).
+
 ## Ngoài gu cho hồ sơ ít metadata và lọc hẹp · 13/12/2026
 
 Dùng thể loại chung làm căn cứ khi game mẫu chỉ có một thể loại đủ cụ thể và ứng viên cùng thể loại, có thêm một thể loại mới. Ưu tiên ứng viên ngoài 12 thẻ Phù hợp với tôi trong trang ngoài gu đầu. Cho phép dùng lại thẻ khi thiếu lựa chọn. [Đánh giá trên tám hồ sơ cố định](docs/testing/catalog-refresh-20261213.md).

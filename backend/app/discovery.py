@@ -152,13 +152,17 @@ def rank(games, support, preferred_tags, hidden, genre='', sort='fit', shelf='ma
         # Use the same first fit page for every offset and page size.
         fit_page = {game_id for _, _, game_id in nsmallest(DISCOVERY_PAGE_SIZE, fit_scores)}
         total = len({family(g) for _,_,g,_ in candidates})
-        # Within a (fit-page membership, new genre) group every remaining
-        # candidate receives the same adjustments. Only its head can win.
+        # Each queue shares its ranking adjustments. The original score and
+        # App ID ordering therefore make its head the best remaining member.
         groups = defaultdict(deque)
         for row in candidates:
-            in_fit = row[2]['id'] in fit_page
-            groups[in_fit, row[3]['different']].append((row, family(row[2])))
+            game = row[2]
+            signature = frozenset(game['genres']).difference(BROAD) if genre else frozenset()
+            groups[game['id'] in fit_page, row[3]['different'], signature].append((row, family(game)))
         chosen, used, exposure = [], set(), Counter()
+        signature_count = Counter()
+        # Sum of Jaccard similarities to already selected genre sets.
+        similarity_sum = dict.fromkeys((group[2] for group in groups), 0.0) if genre else {}
         while groups and len(chosen) < k + offset:
             best_group = None
             best_key = None
@@ -169,9 +173,12 @@ def rank(games, support, preferred_tags, hidden, genre='', sort='fit', shelf='ma
                     del groups[group]
                     continue
                 (score, tie, _, _), _series = queue[0]
-                in_fit, new_genre = group
+                in_fit, new_genre, signature = group
+                cost = .18 * exposure[new_genre] - score
+                if genre and chosen:
+                    cost += .35 * similarity_sum[signature] / len(chosen)
                 key = (len(chosen) < DISCOVERY_PAGE_SIZE and in_fit,
-                       .18 * exposure[new_genre] - score, -score, tie)
+                       signature_count[signature] if genre else 0, cost, -score, tie)
                 if best_key is None or key < best_key:
                     best_key, best_group = key, group
             if best_group is None:
@@ -180,6 +187,12 @@ def rank(games, support, preferred_tags, hidden, genre='', sort='fit', shelf='ma
             chosen.append(row)
             used.add(series)
             exposure[best_group[1]] += 1
+            if genre:
+                selected = best_group[2]
+                signature_count[selected] += 1
+                for signature in similarity_sum:
+                    union = signature | selected
+                    similarity_sum[signature] += len(signature & selected) / len(union) if union else 1.0
         candidates = chosen
     items = [{'game': {key: g[key] for key in ('id','source_id','title','tags','genres')},
               'reason': reason} for _, _, g, reason in candidates[offset:offset+k]]

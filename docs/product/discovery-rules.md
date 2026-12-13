@@ -14,7 +14,7 @@
 
 Khi một game mẫu chỉ có đúng một nhãn và nhãn đó là thể loại Racing, Sports, Simulation, Strategy hoặc RPG, Playnext có thể dùng thể loại có ở cả hai game làm căn cứ. Thẻ ghi “Cùng thể loại” và nêu thêm một thể loại khác ngoài hồ sơ. Các điều kiện về độ khác biệt, thể loại mới, game ẩn và franchise vẫn áp dụng.
 
-Trang ngoài gu đầu ưu tiên ứng viên chưa nằm trong 12 thẻ Phù hợp với tôi đầu tiên sau khi lọc. Khi ít lựa chọn, ứng viên trùng vẫn có thể xuất hiện. Các lần Xem thêm dùng cùng thứ tự.
+Trang ngoài gu đầu ưu tiên ứng viên chưa nằm trong 12 thẻ Phù hợp với tôi đầu tiên sau khi lọc. Khi ít lựa chọn, ứng viên trùng vẫn có thể xuất hiện. Khi lọc thể loại, trong cùng mức ưu tiên, chọn tổ hợp thể loại đã xuất hiện ít lần nhất. Nếu hòa, giảm điểm các game có tập thể loại giống những game đã chọn (0,35 nhân độ giống Jaccard trung bình). Bỏ Indie, Early Access và Free to Play khi so tập thể loại. Các lần Xem thêm dùng cùng thứ tự.
 
 Ở mục ngoài gu, điểm gồm 45% chất lượng tham chiếu, 35% độ khác biệt và tối đa 20% cho hai tag lối chơi chung. Mỗi lần chọn tiếp trừ 0,18 điểm cho mỗi lần thể loại mới đó đã xuất hiện. Tối đa một game cho mỗi franchise nhận dạng được. Khi nguồn thiếu franchise, dùng phần tên trước dấu phân tách hoặc số phần. Quy tắc tên có thể gộp nhầm hoặc bỏ sót series. Khi còn ứng viên, Xem thêm nối tiếp cùng thứ tự và bộ lọc. Mỗi franchise xuất hiện tối đa một lần xuyên các trang ngoài gu. Khi thiếu căn cứ, mục có thể trả ít thẻ hoặc rỗng.
 

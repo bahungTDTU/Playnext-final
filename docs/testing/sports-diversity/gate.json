@@ -1,0 +1,66 @@
+{
+  "checked_at_utc": "2026-12-13T04:57:32.614817+00:00",
+  "commands": [
+    {
+      "args": [
+        "-m",
+        "pip",
+        "check"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout": "No broken requirements found.\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "-m",
+        "alembic",
+        "-c",
+        "backend/alembic.ini",
+        "check"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout": "No new upgrade operations detected.\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "-m",
+        "pytest",
+        "tests",
+        "backend/tests",
+        "-q"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout": "........................................................................ [ 34%]\n........................................................................ [ 69%]\n...............................................................          [100%]\n============================== warnings summary ===============================\n.venv\\Lib\\site-packages\\starlette\\testclient.py:37\n  D:\\Data mining\\cuoi-ki\\.venv\\Lib\\site-packages\\starlette\\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n207 passed, 1 warning in 98.07s (0:01:38)\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "npm.cmd",
+        "run",
+        "build"
+      ],
+      "cwd": "frontend",
+      "exit_code": 0,
+      "stdout": "\n> playnext@0.2.0 build\n> tsc -b && vite build\n\nvite v6.4.5 building for production...\ntransforming...\n✓ 45 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.48 kB │ gzip:  0.34 kB\ndist/assets/index-5DfibuH9.css   43.34 kB │ gzip:  9.43 kB\ndist/assets/index-BKxK7YQE.js   285.86 kB │ gzip: 88.65 kB\n✓ built in 857ms\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "-m",
+        "scripts.verify_m1",
+        "--output",
+        "D:\\Data mining\\cuoi-ki\\docs\\testing\\sports-diversity\\gate-m1-audit.json"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout": "PASS: 20260915T050327853533Z-seed42; 3138 cases, 9414 predictions, 36 aggregate rows\n",
+      "stderr": ""
+    }
+  ],
+  "status": "passed"
+}

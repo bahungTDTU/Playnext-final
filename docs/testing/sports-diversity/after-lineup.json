@@ -1,0 +1,338 @@
+{
+  "revision": 1446,
+  "fit_page": [
+    "104700",
+    "15520",
+    "228380",
+    "5158320",
+    "467900",
+    "31280",
+    "5111930",
+    "389510",
+    "234710",
+    "244930",
+    "253710",
+    "296470"
+  ],
+  "eligible": 19,
+  "outside": [
+    {
+      "appid": "4240610",
+      "title": "Code Velocity",
+      "genres": [
+        "Racing",
+        "Action",
+        "Casual",
+        "Indie",
+        "RPG",
+        "Simulation",
+        "Sports"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Platformer",
+        "different": "Casual",
+        "reference": "Portal"
+      }
+    },
+    {
+      "appid": "5007720",
+      "title": "Golf Course Architect Tycoon",
+      "genres": [
+        "Simulation",
+        "Indie",
+        "Sports",
+        "Early Access"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Physics",
+        "different": "Simulation",
+        "reference": "Portal"
+      }
+    },
+    {
+      "appid": "94400",
+      "title": "Nidhogg",
+      "genres": [
+        "Action",
+        "Indie",
+        "Sports"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Platformer",
+        "different": "Sports",
+        "reference": "Portal"
+      }
+    },
+    {
+      "appid": "5341010",
+      "title": "Corner Pocket: Pool & Billiards",
+      "genres": [
+        "Sports",
+        "Casual",
+        "Indie",
+        "Simulation",
+        "Free to Play"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Physics",
+        "different": "Casual",
+        "reference": "Portal"
+      }
+    },
+    {
+      "appid": "320140",
+      "title": "Absolute Drift",
+      "genres": [
+        "Action",
+        "Indie",
+        "Racing",
+        "Simulation",
+        "Sports"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Physics",
+        "different": "Racing",
+        "reference": "Portal"
+      }
+    },
+    {
+      "appid": "70620",
+      "title": "Worms Crazy Golf",
+      "genres": [
+        "Sports",
+        "Strategy"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Puzzle",
+        "different": "Sports",
+        "reference": "Portal"
+      }
+    },
+    {
+      "appid": "207140",
+      "title": "SpeedRunners",
+      "genres": [
+        "Action",
+        "Casual",
+        "Indie",
+        "Racing",
+        "Sports"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Platformer",
+        "different": "Casual",
+        "reference": "Portal"
+      }
+    },
+    {
+      "appid": "274250",
+      "title": "OlliOlli",
+      "genres": [
+        "Indie",
+        "Sports"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Platformer",
+        "different": "Sports",
+        "reference": "Portal"
+      }
+    },
+    {
+      "appid": "431240",
+      "title": "Golf With Your Friends",
+      "genres": [
+        "Casual",
+        "Indie",
+        "Sports",
+        "Early Access"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Physics",
+        "different": "Casual",
+        "reference": "Portal"
+      }
+    },
+    {
+      "appid": "254440",
+      "title": "Pool Nation",
+      "genres": [
+        "Casual",
+        "Indie",
+        "Simulation",
+        "Sports",
+        "Strategy"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Physics",
+        "different": "Casual",
+        "reference": "Portal"
+      }
+    },
+    {
+      "appid": "243450",
+      "title": "Urban Trial Freestyle",
+      "genres": [
+        "Action",
+        "Racing",
+        "Simulation",
+        "Sports"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Physics",
+        "different": "Racing",
+        "reference": "Portal"
+      }
+    },
+    {
+      "appid": "444880",
+      "title": "Death Stair",
+      "genres": [
+        "Action",
+        "Casual",
+        "Indie",
+        "Racing",
+        "Sports"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Physics",
+        "different": "Casual",
+        "reference": "Portal"
+      }
+    },
+    {
+      "appid": "5158320",
+      "title": "Deer Hunting - The Season 2",
+      "genres": [
+        "Simulation",
+        "Adventure",
+        "Sports"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Physics",
+        "different": "Simulation",
+        "reference": "Portal"
+      }
+    },
+    {
+      "appid": "5111930",
+      "title": "Rally Panic with the BRO!",
+      "genres": [
+        "Racing",
+        "Action",
+        "Indie",
+        "Sports"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Physics",
+        "different": "Racing",
+        "reference": "Portal"
+      }
+    },
+    {
+      "appid": "467900",
+      "title": "SWORDY",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Casual",
+        "Indie",
+        "Sports",
+        "Early Access"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Physics",
+        "different": "Casual",
+        "reference": "Portal"
+      }
+    },
+    {
+      "appid": "296470",
+      "title": "Mount Your Friends",
+      "genres": [
+        "Indie",
+        "Simulation",
+        "Sports"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Physics",
+        "different": "Simulation",
+        "reference": "Portal"
+      }
+    },
+    {
+      "appid": "228380",
+      "title": "Next Car Game: Wreckfest",
+      "genres": [
+        "Action",
+        "Indie",
+        "Racing",
+        "Simulation",
+        "Sports",
+        "Early Access"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Physics",
+        "different": "Racing",
+        "reference": "Portal"
+      }
+    },
+    {
+      "appid": "550320",
+      "title": "art of rally",
+      "genres": [
+        "Action",
+        "Indie",
+        "Racing",
+        "Simulation",
+        "Sports"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Physics",
+        "different": "Racing",
+        "reference": "Portal",
+        "new_here": true
+      }
+    },
+    {
+      "appid": "711540",
+      "title": "Lonely Mountains: Downhill",
+      "genres": [
+        "Action",
+        "Indie",
+        "Racing",
+        "Simulation",
+        "Sports"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Physics",
+        "different": "Racing",
+        "reference": "Portal",
+        "new_here": true
+      }
+    }
+  ],
+  "distinct_signatures": 10,
+  "distinct_substantive_signatures": 10,
+  "distance": 0.577,
+  "substantive_distance": 0.604,
+  "overlap": 0
+}
