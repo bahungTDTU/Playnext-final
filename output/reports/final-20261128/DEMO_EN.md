@@ -1,6 +1,6 @@
 # Playnext final presentation
 
-15 minutes. Hùng and Long each have 7 minutes 30 seconds. The 90-second application demo is included in Long’s allocation. Before class, start the local application, select the Expanded context and sign in with a demonstration account.
+15 minutes. Hùng and Long each have 7 minutes 30 seconds. The 90-second application demo is included in Long’s allocation. This slide sequence uses a 90-second Research example. Before class, sign in with a local administrator account, open Research and select the Expanded context. For the separate three-minute player and operator demonstration in Section 7.3, follow the [submission guide](../../../SUBMISSION.md).
 
 | Time | Presenter | Slide | Subject |
 |---|---|---:|---|

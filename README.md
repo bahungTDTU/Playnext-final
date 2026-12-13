@@ -1,5 +1,7 @@
 # Playnext · Gợi ý game cho người dùng có ít lịch sử tương tác
 
+**Bản nộp cuối kì của nhóm 6.** Mở [hướng dẫn chạy bản đã giải nén](SUBMISSION.md) để khởi động ứng dụng trên cổng 8012 với các mô hình và catalog đi kèm. Demo Discovery ba phút, phân tích nghiệp vụ và số liệu tám hồ sơ lần lượt ở mục 7.3–7.5 của [báo cáo PDF](output/reports/final-20261128/Playnext_Final_TDTU_FIT_EN.pdf).
+
 **Bản Discovery ngày 13/12/2026.** Khởi động trên PostgreSQL local, nhập lô 151 App ID và thử cập nhật một game cũ theo [hướng dẫn vận hành](docs/operations/discovery.md). [Số liệu trước/sau và demo ba phút](docs/testing/catalog-refresh-20261213.md).
 
 
@@ -9,7 +11,7 @@ Mở **Dành cho bạn** để lọc theo thể loại, chọn thứ tự hoặc
 
 Đồ án cuối kì môn Data Mining tại TDTU. Playnext dùng lịch sử chơi ngắn và metadata game Steam để xếp hạng gợi ý. Ứng dụng gồm frontend React/TypeScript, API FastAPI, PostgreSQL và pipeline học máy offline bằng Python/PySpark.
 
-- [Báo cáo học phần (PDF, 38 trang)](output/reports/final-20261128/Playnext_Final_TDTU_FIT_EN.pdf) · [Bản Word](output/reports/final-20261128/Playnext_Final_TDTU_FIT_EN.docx) · [Slide thuyết trình](output/reports/final-20261128/slides/Playnext_Final_Presentation_EN.pptx) · [Kịch bản demo](output/reports/final-20261128/DEMO_EN.md)
+- [Báo cáo học phần (PDF, 41 trang)](output/reports/final-20261128/Playnext_Final_TDTU_FIT_EN.pdf) · [Bản Word](output/reports/final-20261128/Playnext_Final_TDTU_FIT_EN.docx) · [Slide thuyết trình](output/reports/final-20261128/slides/Playnext_Final_Presentation_EN.pptx) · [Kịch bản demo](output/reports/final-20261128/DEMO_EN.md)
 - [Kiến trúc và thuật toán](docs/PLAYNEXT_KIEN_THUC_VA_KIEN_TRUC.md) · [Giao thức đánh giá](docs/research/protocol.md) · [Kết quả F3](docs/research/f3-model-card.md)
 - [GitHub Actions](https://github.com/bahungTDTU/Playnext-final/actions/workflows/final-regression.yml) chạy từ bản clone với catalog tổng hợp, kiểm thử xếp hạng, build giao diện, migration PostgreSQL và luồng trình duyệt.
 

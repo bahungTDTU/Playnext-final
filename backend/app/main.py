@@ -25,6 +25,7 @@ from backend.app.recommender import RecommendationService, sha
 from backend.app.advanced_recommender import AdvancedService, METHODS
 from backend.app.semantic_recommender import SemanticService, METHODS as SEMANTIC_METHODS
 from backend.app.course_service import CourseService
+from backend.app.submission_course import SubmissionCourseService
 from backend.app.final_recommender import FinalRecommendationService
 from backend.app.login_throttle import LoginThrottle
 from backend.app.artwork import ArtworkCache
@@ -119,7 +120,9 @@ def create_app(db_url=None, final_pointer=None):
         course_pointer = ROOT/'configs/course-serving.json'
         if app.state.recommender and course_pointer.exists():
             try:
-                app.state.course = CourseService(json.loads(course_pointer.read_text(encoding='utf-8')), app.state.recommender.model)
+                pointer = json.loads(course_pointer.read_text(encoding='utf-8'))
+                service_type = SubmissionCourseService if pointer.get('scope') == 'serving' else CourseService
+                app.state.course = service_type(pointer, app.state.recommender.model)
             except (OSError, ValueError, KeyError) as exc:
                 LOG.warning('course_demo_unavailable error_type=%s', type(exc).__name__)
         app.state.final = None

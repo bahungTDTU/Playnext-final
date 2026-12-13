@@ -1,3 +1,9 @@
+## Bản nộp cuối kì · 13/12/2026
+
+[ZIP nhóm 6](../../releases/Playnext_Final_Group6_20261213.zip) · [SHA-256](../../releases/Playnext_Final_Group6_20261213.sha256) · [Chạy trên Windows](../../SUBMISSION.md) · [Báo cáo TDTU/FIT](../../output/reports/final-20261128/Playnext_Final_TDTU_FIT_EN.pdf)
+
+Chương 7 trong bản 41 trang có demo ba phút, BA và kết quả Discovery ở trang PDF 32–34. Đã đối chiếu 350 file sau giải nén trên máy phát triển với venv và DB Docker mới. Legacy và F3 sẵn sàng, Course Lab hoạt động, đủ 2.741 game. Chrome xác nhận nguồn cơ chế chơi, hai trang đầu Sports không trùng game, xem thêm đủ 19 game và cập nhật rồi rút lô Dying Light. Gate đạt 207 test, 1 cảnh báo. Chưa thử trên máy thứ hai. [Biên bản theo checksum ZIP](submission-20261213.json).
+
 ## Đa dạng Sports · 13/12/2026
 
 Sports ngoài gu đạt 10 tổ hợp thể loại thực chất trong top 10, độ đa dạng 0,553 → 0,577 và 0 game trùng với Phù hợp với tôi. Bảy hồ sơ còn lại giữ nguyên thứ tự. p95 Sports 9,63 → 10,17 ms. p95 của bốn truy vấn tham chiếu 49,80 → 45,80 ms. Gate 207 test, 1 cảnh báo. [Bảng tám hồ sơ và evidence](catalog-refresh-20261213.md).

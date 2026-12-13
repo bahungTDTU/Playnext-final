@@ -1,9 +1,9 @@
 {
   "scope": "English detailed report. TDTU covers, saved F3 split scores, Course trials, Word hyperlinks and bookmarks, PDF text and page render.",
-  "pages": 38,
+  "pages": 41,
   "figures": 9,
   "cover_logos": 2,
-  "tables": 24,
+  "tables": 26,
   "external_references": 13,
   "common_score_cells": 40,
   "short_score_cells": 16,
@@ -11,8 +11,8 @@
   "bucket_cells": 15,
   "cluster_trial_rows": 3,
   "sha256": {
-    "docx": "4ab7a8b47ee9f0dfc9a4fb5d5c82e53932b5944763c136f417a4e14e9a43f137",
-    "pdf": "266830fc60c31dae162d6ea8b24786fa93d220f8412b09410788230aa3537ba1"
+    "docx": "a688f7a3852d84a188dfccce4c4fc7e9127ea581558aa3f2ef39237198f19428",
+    "pdf": "deb7e9effb7fd6ddb09d83d3ae207a1ea8c55359106fc56ec40b44a7d20769bd"
   },
   "page_inventory": [
     {
@@ -69,15 +69,15 @@
     },
     {
       "page": 5,
-      "lines": 26,
-      "words": 146,
+      "lines": 28,
+      "words": 161,
       "first": [
         "6. Results and interpretation .....................................................................................................17",
         "6.1 Ranking on the common development-test cohort.........................................................17"
       ],
       "last": [
-        "Appendix B. Terminology and defense answers......................................................................31",
-        "B.1 Selected oral-defense questions.....................................................................................31"
+        "Appendix B. Terminology and defense answers......................................................................34",
+        "B.1 Selected oral-defense questions.....................................................................................34"
       ]
     },
     {
@@ -95,15 +95,15 @@
     },
     {
       "page": 7,
-      "lines": 27,
-      "words": 282,
+      "lines": 29,
+      "words": 303,
       "first": [
         "List of tables",
         "Table 1. Research questions and the observations that answer them............................................................ 1"
       ],
       "last": [
-        "Table 23. Planned presentation allocation, 15 minutes total....................................................................... 30",
-        "Table 24. Terms used in the experiment..................................................................................................... 31"
+        "Table 25. Planned presentation allocation, 15 minutes total....................................................................... 33",
+        "Table 26. Terms used in the experiment..................................................................................................... 34"
       ]
     },
     {
@@ -395,7 +395,7 @@
     {
       "page": 30,
       "lines": 22,
-      "words": 241,
+      "words": 240,
       "first": [
         "7. System architecture and application",
         "7.1 Offline training and online serving"
@@ -407,24 +407,63 @@
     },
     {
       "page": 31,
-      "lines": 26,
-      "words": 309,
+      "lines": 21,
+      "words": 245,
       "first": [
         "7.2 Data model and request lifecycle",
         "Figure 9. Relational map of the application. Junction tables hold relationships between users, games and tags."
       ],
       "last": [
-        "the measured comparison and identifying the cutoff and support level. This demonstrates the",
-        "path from profile to result; Chapter 6 supplies the evidence about quality."
+        "for an additional infrastructure table alongside the tables in this research-era diagram. The",
+        "later Discovery migration adds a batch ledger and a catalog revision counter."
       ]
     },
     {
       "page": 32,
+      "lines": 21,
+      "words": 224,
+      "first": [
+        "7.3 A three-minute Discovery demonstration",
+        "0:00–0:45. Start in English as a guest. Open the recommendations screen and choose"
+      ],
+      "last": [
+        "model comparisons from Chapter 6. The player demonstration uses the Discovery rules",
+        "described below."
+      ]
+    },
+    {
+      "page": 33,
+      "lines": 53,
+      "words": 291,
+      "first": [
+        "7.4 Business Analysis and Product Requirements",
+        "A guest needs a reason to try a game before building a profile. A returning player wants some"
+      ],
+      "last": [
+        "changes. Player satisfaction, comprehension and perceived surprise still require observation",
+        "with actual players."
+      ]
+    },
+    {
+      "page": 34,
+      "lines": 29,
+      "words": 276,
+      "first": [
+        "7.5 Discovery results on the expanded catalog",
+        "The product snapshot contains 2,741 games. Comparable Steam review coverage rose from 4"
+      ],
+      "last": [
+        "to 45.80 ms across 48 timed requests per version. The local gate passed 207 tests with one",
+        "warning. Raw timings, ordered titles and browser checks are archived in docs/testing/sports￾diversity."
+      ]
+    },
+    {
+      "page": 35,
       "lines": 49,
       "words": 301,
       "first": [
-        "7.4 Verification, compatibility and operational scope",
-        "Table 19. Evidence by layer and scope of the recorded check"
+        "7.6 Verification, compatibility and operational scope",
+        "Table 21. Evidence by layer and scope of the recorded check"
       ],
       "last": [
         "rankings. A user study on a new population would be required to quantify practical utility.",
@@ -432,7 +471,7 @@
       ]
     },
     {
-      "page": 33,
+      "page": 36,
       "lines": 31,
       "words": 351,
       "first": [
@@ -445,7 +484,7 @@
       ]
     },
     {
-      "page": 34,
+      "page": 37,
       "lines": 31,
       "words": 268,
       "first": [
@@ -458,7 +497,7 @@
       ]
     },
     {
-      "page": 35,
+      "page": 38,
       "lines": 31,
       "words": 218,
       "first": [
@@ -471,7 +510,7 @@
       ]
     },
     {
-      "page": 36,
+      "page": 39,
       "lines": 31,
       "words": 296,
       "first": [
@@ -484,12 +523,12 @@
       ]
     },
     {
-      "page": 37,
+      "page": 40,
       "lines": 36,
       "words": 298,
       "first": [
         "A.3 Selected configurations by seed",
-        "Table 22. Validation-selected settings for the full V1 rankers [P3]"
+        "Table 24. Validation-selected settings for the full V1 rankers [P3]"
       ],
       "last": [
         "second app example, and present conclusions. Slides",
@@ -497,12 +536,12 @@
       ]
     },
     {
-      "page": 38,
+      "page": 41,
       "lines": 36,
       "words": 334,
       "first": [
         "Appendix B. Terminology and defense answers",
-        "Table 24. Terms used in the experiment"
+        "Table 26. Terms used in the experiment"
       ],
       "last": [
         "unlabeled groups, so silhouette compares distances. Retrieval supplies ordered lists and",

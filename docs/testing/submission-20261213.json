@@ -1,0 +1,106 @@
+{
+  "archive_sha256": "086e9f0ab3c6e3453045888e31b7e4833a01cf5d537b4986110d368f8f516b97",
+  "files_verified_after_extraction": 350,
+  "separate_venv": true,
+  "separate_database_port": 55433,
+  "catalog": 2741,
+  "with_reviews": 147,
+  "ready": {
+    "legacy": "ready",
+    "f3": "ready"
+  },
+  "shelves": {
+    "main": 2670,
+    "recent": 54,
+    "notable": 106,
+    "mechanics": 4,
+    "outside": 0
+  },
+  "course_available": true,
+  "research": {
+    "legacy": {
+      "default": 3,
+      "bpr": 3,
+      "hybrid_fixed": 3,
+      "hybrid_adaptive": 3,
+      "hybrid_mmr": 3,
+      "semantic": 3,
+      "semantic_hybrid": 3,
+      "association": 3
+    },
+    "f3": {
+      "default": 3,
+      "bpr": 3,
+      "hybrid_fixed": 3,
+      "hybrid_adaptive": 3,
+      "hybrid_mmr": 3,
+      "semantic": 3,
+      "semantic_hybrid": 3,
+      "association": 3,
+      "popular": 3,
+      "content": 3,
+      "itemcf": 3
+    }
+  },
+  "before": {
+    "editorial_source": true,
+    "fit": 12,
+    "outside": 12,
+    "overlap": 0,
+    "paginated": 19,
+    "ui_review_count": null
+  },
+  "preview": {
+    "inserted": 0,
+    "updated": 1,
+    "unchanged": 0,
+    "withdrawn": 0,
+    "activated": 0,
+    "excluded": 0,
+    "invalid": 0,
+    "version": "operator-20261213-dying-light"
+  },
+  "publish": {
+    "inserted": 0,
+    "updated": 1,
+    "unchanged": 0,
+    "withdrawn": 0,
+    "activated": 0,
+    "excluded": 0,
+    "invalid": 0,
+    "version": "operator-20261213-dying-light"
+  },
+  "after": {
+    "ui_review_count": 378764
+  },
+  "withdraw": {
+    "inserted": 0,
+    "updated": 1,
+    "unchanged": 0,
+    "withdrawn": 0,
+    "activated": 0,
+    "excluded": 0,
+    "invalid": 0,
+    "version": "operator-20261213-dying-light"
+  },
+  "restored": {
+    "ui_review_count": null
+  },
+  "report_sha256": {
+    "docx": "a688f7a3852d84a188dfccce4c4fc7e9127ea581558aa3f2ef39237198f19428",
+    "pdf": "deb7e9effb7fd6ddb09d83d3ae207a1ea8c55359106fc56ec40b44a7d20769bd"
+  },
+  "report_pages": 41,
+  "zip_bytes": 15762039,
+  "test_environment": "Windows, fresh extraction and Python 3.11 venv on the development machine, isolated Docker PostgreSQL 17.5",
+  "local_gate": {
+    "result": "passed",
+    "checks": [
+      "pip check",
+      "Alembic check",
+      "207 tests passed, 1 warning",
+      "frontend build",
+      "M1 artifact audit"
+    ]
+  }
+}

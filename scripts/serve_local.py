@@ -52,11 +52,24 @@ def prepare_models():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=int, default=8000)
+    parser.add_argument('--discovery', action='store_true', help='Restore the approved Discovery batches and historical dates.')
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:
         parser.error('--port must be between 1 and 65535')
 
     prepare_models()
+    if args.discovery:
+        from scripts.import_discovery import publish
+        from scripts.import_release_dates import attach
+        engine, sessions = connect()
+        try:
+            with sessions.begin() as db:
+                for filename in ('steam-20261212.json', 'storebrowse-20261212.json'):
+                    if filename == 'storebrowse-20261212.json':
+                        attach(db)
+                    publish(db, json.loads((ROOT/'configs/discovery'/filename).read_text(encoding='utf8')))
+        finally:
+            engine.dispose()
     loopback_origins = [f'http://127.0.0.1:{args.port}', f'http://localhost:{args.port}']
     os.environ['ALLOWED_ORIGINS'] = ','.join(dict.fromkeys([*origins(), *loopback_origins]))
     print(f'Open {loopback_origins[0]} (Ctrl+C stops API/web; database remains in its volume).', flush=True)

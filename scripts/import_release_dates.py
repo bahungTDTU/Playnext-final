@@ -1,7 +1,7 @@
 """Attach dated observations from the pinned historical Steam metadata to existing games."""
 import argparse
 import ast
-from datetime import date
+from datetime import date, datetime
 import gzip
 import json
 import re
@@ -20,9 +20,17 @@ BATCH = 'ucsd-steam-dates-v1'
 def attach(db, withdraw=False):
     config = json.loads((ROOT/'configs/m1-data.json').read_text())
     archive = ROOT/config['metadata']
-    if sha(archive) != config['expected_sha256']['metadata']:
-        raise ValueError('UCSD metadata checksum mismatch')
+    expected = config['expected_sha256']['metadata']
     observed = now()
+    if not archive.exists() and (ROOT/'submission-data/dates-source.json').is_file():
+        projection = json.loads((ROOT/'submission-data/dates-source.json').read_text())
+        if projection['source_sha256'] != expected:
+            raise ValueError('Release-date projection has a different source')
+        archive = ROOT/'submission-data/dates.json.gz'
+        expected = projection['sha256']
+        observed = datetime.fromisoformat(projection['observed_at'])
+    if sha(archive) != expected:
+        raise ValueError('UCSD metadata checksum mismatch')
     db.execute(text('select pg_advisory_xact_lock(71360122)'))
     layers=defaultdict(list)
     for batch in db.scalars(select(DiscoveryBatch).where(DiscoveryBatch.active)):
