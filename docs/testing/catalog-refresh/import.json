@@ -1,0 +1,20 @@
+{
+  "published": {
+    "inserted": 50,
+    "updated": 101,
+    "unchanged": 0,
+    "withdrawn": 0,
+    "activated": 0,
+    "excluded": 0,
+    "invalid": 0
+  },
+  "replay": {
+    "inserted": 0,
+    "updated": 0,
+    "unchanged": 151,
+    "withdrawn": 0,
+    "activated": 0,
+    "excluded": 0,
+    "invalid": 0
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "before": {
+    "id": 555,
+    "review_count": null,
+    "visible_check": true
+  },
+  "applied": {
+    "inserted": 0,
+    "updated": 1,
+    "unchanged": 0,
+    "withdrawn": 0,
+    "activated": 0,
+    "excluded": 0,
+    "invalid": 0,
+    "version": "operator-20261213-dying-light"
+  },
+  "after": {
+    "id": 555,
+    "review_count": 378764,
+    "visible_check": true
+  },
+  "withdrawal": {
+    "inserted": 0,
+    "updated": 1,
+    "unchanged": 0,
+    "withdrawn": 0,
+    "activated": 0,
+    "excluded": 0,
+    "invalid": 0,
+    "version": "operator-20261213-dying-light"
+  },
+  "restored": {
+    "id": 555,
+    "review_count": null,
+    "visible_check": true
+  }
+}

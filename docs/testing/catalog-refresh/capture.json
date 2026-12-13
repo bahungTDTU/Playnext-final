@@ -1,0 +1,20 @@
+{
+  "selected": 151,
+  "attempted_ids": 180,
+  "rejected": [
+    [
+      "1840",
+      "unavailable or not a released base game"
+    ],
+    [
+      "51100",
+      "unavailable or not a released base game"
+    ],
+    [
+      "224540",
+      "unavailable or not a released base game"
+    ]
+  ],
+  "new": 50,
+  "historical_reviews": 100
+}

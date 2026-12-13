@@ -2,6 +2,7 @@
 import copy
 import json
 import uuid
+from backend.tests.test_api import grant_research_access
 import pytest
 from sqlalchemy import select
 from backend.tests.test_api import app, client, login
@@ -36,6 +37,7 @@ def test_course_access_control_and_real_metrics(client):
 
 def test_association_online_uses_saved_rules_and_exclusions(client):
     login(client)
+    grant_research_access(client)
     service=client.app.state.course
     if not service:pytest.skip('Enable an audited course run')
     cold=client.get('/api/me/recommendations?model=association').json()

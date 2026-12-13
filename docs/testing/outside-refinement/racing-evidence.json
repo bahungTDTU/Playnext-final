@@ -1,0 +1,182 @@
+{
+  "seed": {
+    "source_id": "12590",
+    "title": "Sprint Cars Road to Knoxville",
+    "genres": [
+      "Racing"
+    ],
+    "tags": [
+      "Racing"
+    ]
+  },
+  "verified": [
+    {
+      "appid": "4240610",
+      "title": "Code Velocity",
+      "genres": [
+        "Racing",
+        "Action",
+        "Casual",
+        "Indie",
+        "RPG",
+        "Simulation",
+        "Sports"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Racing",
+        "different": "Action",
+        "bridge_kind": "genre",
+        "reference": "Sprint Cars Road to Knoxville"
+      }
+    },
+    {
+      "appid": "1333410",
+      "title": "Stream Racer",
+      "genres": [
+        "Racing",
+        "Casual",
+        "Massively Multiplayer",
+        "Simulation",
+        "Free to Play"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Racing",
+        "different": "Casual",
+        "bridge_kind": "genre",
+        "reference": "Sprint Cars Road to Knoxville"
+      }
+    },
+    {
+      "appid": "3358360",
+      "title": "Motorcycle Night Ride",
+      "genres": [
+        "Simulation",
+        "Indie",
+        "Racing"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Racing",
+        "different": "Simulation",
+        "bridge_kind": "genre",
+        "reference": "Sprint Cars Road to Knoxville"
+      }
+    },
+    {
+      "appid": "252950",
+      "title": "Rocket League®",
+      "genres": [
+        "Sports",
+        "Action",
+        "Indie",
+        "Racing"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Racing",
+        "different": "Action",
+        "bridge_kind": "genre",
+        "reference": "Sprint Cars Road to Knoxville"
+      }
+    },
+    {
+      "appid": "212480",
+      "title": "Sonic &amp; All-Stars Racing Transformed",
+      "genres": [
+        "Racing",
+        "Sports"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Racing",
+        "different": "Sports",
+        "bridge_kind": "genre",
+        "reference": "Sprint Cars Road to Knoxville"
+      }
+    },
+    {
+      "appid": "263280",
+      "title": "SPINTIRES™",
+      "genres": [
+        "Adventure",
+        "Racing",
+        "Simulation"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Racing",
+        "different": "Adventure",
+        "bridge_kind": "genre",
+        "reference": "Sprint Cars Road to Knoxville"
+      }
+    },
+    {
+      "appid": "295710",
+      "title": "Darkwind: War on Wheels",
+      "genres": [
+        "Free to Play",
+        "Indie",
+        "Massively Multiplayer",
+        "Racing",
+        "RPG",
+        "Strategy"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Racing",
+        "different": "Massively Multiplayer",
+        "bridge_kind": "genre",
+        "reference": "Sprint Cars Road to Knoxville"
+      }
+    },
+    {
+      "appid": "44350",
+      "title": "GRID 2",
+      "genres": [
+        "Racing",
+        "Sports"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Racing",
+        "different": "Sports",
+        "bridge_kind": "genre",
+        "reference": "Sprint Cars Road to Knoxville"
+      }
+    },
+    {
+      "appid": "211500",
+      "title": "RaceRoom Racing Experience",
+      "genres": [
+        "Free to Play",
+        "Racing",
+        "Simulation",
+        "Sports"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Racing",
+        "different": "Simulation",
+        "bridge_kind": "genre",
+        "reference": "Sprint Cars Road to Knoxville"
+      }
+    },
+    {
+      "appid": "319550",
+      "title": "The Collider",
+      "genres": [
+        "Casual",
+        "Racing"
+      ],
+      "reason": {
+        "kind": "outside",
+        "bridge": "Racing",
+        "different": "Casual",
+        "bridge_kind": "genre",
+        "reference": "Sprint Cars Road to Knoxville"
+      }
+    }
+  ]
+}

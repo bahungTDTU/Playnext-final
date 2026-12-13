@@ -1,0 +1,215 @@
+{
+  "id": 1800,
+  "source_id": "400",
+  "title": "Portal",
+  "genres": [
+    "Action"
+  ],
+  "tags": [
+    "Action",
+    "Adventure",
+    "Atmospheric",
+    "Classic",
+    "Comedy",
+    "Dark Humor",
+    "FPS",
+    "Female Protagonist",
+    "First-Person",
+    "Funny",
+    "Great Soundtrack",
+    "Physics",
+    "Platformer",
+    "Puzzle",
+    "Sci-fi",
+    "Science",
+    "Short",
+    "Singleplayer",
+    "Story Rich",
+    "Strategy"
+  ],
+  "source": "UCSD Steam",
+  "description": null,
+  "similar_games": [
+    {
+      "id": 2115,
+      "source_id": "620",
+      "title": "Portal 2",
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "tags": [
+        "Action",
+        "Adventure",
+        "Atmospheric",
+        "Co-op",
+        "Comedy",
+        "FPS",
+        "Female Protagonist",
+        "First-Person",
+        "Funny",
+        "Local Co-Op",
+        "Multiplayer",
+        "Online Co-Op",
+        "Platformer",
+        "Puzzle",
+        "Sci-fi",
+        "Science",
+        "Singleplayer",
+        "Space",
+        "Story Rich",
+        "Strategy"
+      ],
+      "source": "UCSD Steam"
+    },
+    {
+      "id": 1213,
+      "source_id": "317400",
+      "title": "Portal Stories: Mel",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Free to Play"
+      ],
+      "tags": [
+        "Action",
+        "Adventure",
+        "Atmospheric",
+        "Co-op",
+        "Difficult",
+        "FPS",
+        "Female Protagonist",
+        "First-Person",
+        "Free to Play",
+        "Funny",
+        "Great Soundtrack",
+        "Indie",
+        "Mod",
+        "Multiplayer",
+        "Puzzle",
+        "Sci-fi",
+        "Science",
+        "Singleplayer",
+        "Story Rich",
+        "Strategy"
+      ],
+      "source": "UCSD Steam"
+    },
+    {
+      "id": 945,
+      "source_id": "280740",
+      "title": "Aperture Tag: The Paint Gun Testing Initiative",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Casual",
+        "Indie"
+      ],
+      "tags": [
+        "Action",
+        "Adventure",
+        "Atmospheric",
+        "Casual",
+        "Co-op",
+        "Comedy",
+        "FPS",
+        "Female Protagonist",
+        "First-Person",
+        "Funny",
+        "Great Soundtrack",
+        "Indie",
+        "Level Editor",
+        "Mod",
+        "Parkour",
+        "Puzzle",
+        "Sci-fi",
+        "Science",
+        "Singleplayer",
+        "Strategy"
+      ],
+      "source": "UCSD Steam"
+    },
+    {
+      "id": 130,
+      "source_id": "200010",
+      "title": "Quantum Conundrum",
+      "genres": [
+        "Casual",
+        "Strategy"
+      ],
+      "tags": [
+        "Adventure",
+        "Cartoony",
+        "Casual",
+        "Comedy",
+        "Family Friendly",
+        "First-Person",
+        "Funny",
+        "Physics",
+        "Platformer",
+        "Puzzle",
+        "Sci-fi",
+        "Science",
+        "Singleplayer",
+        "Strategy",
+        "Time Manipulation"
+      ],
+      "source": "UCSD Steam"
+    },
+    {
+      "id": 192,
+      "source_id": "205910",
+      "title": "Tiny and Big: Grandpa's Leftovers",
+      "genres": [
+        "Indie"
+      ],
+      "tags": [
+        "3D Platformer",
+        "Action",
+        "Adventure",
+        "Atmospheric",
+        "Comedy",
+        "Funny",
+        "Great Soundtrack",
+        "Indie",
+        "Physics",
+        "Platformer",
+        "Puzzle",
+        "Sandbox",
+        "Short",
+        "Singleplayer",
+        "Third Person"
+      ],
+      "source": "UCSD Steam"
+    },
+    {
+      "id": 926,
+      "source_id": "277520",
+      "title": "Albedo: Eyes from Outer Space",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Indie"
+      ],
+      "tags": [
+        "Action",
+        "Adventure",
+        "Dark Humor",
+        "FPS",
+        "Indie",
+        "Puzzle",
+        "Sci-fi"
+      ],
+      "source": "UCSD Steam"
+    }
+  ],
+  "store": {
+    "url": "https://cseweb.ucsd.edu/~wckang/steam_games.json.gz",
+    "origin": "archive",
+    "released": "2007-10-10",
+    "added_at": null,
+    "observed_at": "2026-12-12T11:52:42.413865+00:00",
+    "review_count": null,
+    "positive_percent": null
+  }
+}

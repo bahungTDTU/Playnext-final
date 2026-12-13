@@ -1,0 +1,147 @@
+{
+  "version": "steam-20261212",
+  "records": [
+    {
+      "source_id": "4824220",
+      "type": "game",
+      "title": "Meltdown Crew",
+      "released": "2026-12-10",
+      "genres": [
+        "Action",
+        "Simulation",
+        "Strategy"
+      ],
+      "tags": [
+        "Online Co-Op",
+        "Puzzle",
+        "Time Management",
+        "Resource Management",
+        "Physics"
+      ],
+      "review_count": 159,
+      "positive_percent": 86,
+      "franchise": null,
+      "url": "https://store.steampowered.com/app/4824220/Meltdown_Crew/",
+      "observed_at": "2026-12-12T11:48:00Z"
+    },
+    {
+      "source_id": "5575420",
+      "type": "game",
+      "title": "Put Out The Sun",
+      "released": "2026-12-09",
+      "genres": [
+        "Simulation"
+      ],
+      "tags": [
+        "Automation",
+        "Co-op",
+        "Base Building",
+        "Resource Management",
+        "Mining"
+      ],
+      "review_count": 246,
+      "positive_percent": 81,
+      "franchise": null,
+      "url": "https://store.steampowered.com/app/5575420/Put_Out_The_Sun/",
+      "observed_at": "2026-12-12T11:48:00Z"
+    },
+    {
+      "source_id": "5401810",
+      "type": "game",
+      "title": "A Wasteland Full of Cats",
+      "released": "2026-12-09",
+      "genres": [
+        "Adventure",
+        "Casual",
+        "Indie"
+      ],
+      "tags": [
+        "Hidden Object",
+        "Exploration",
+        "Point & Click",
+        "Puzzle",
+        "Cozy"
+      ],
+      "review_count": 96,
+      "positive_percent": 98,
+      "franchise": "Fallout",
+      "url": "https://store.steampowered.com/app/5401810/A_Wasteland_Full_of_Cats/",
+      "observed_at": "2026-12-12T11:48:00Z"
+    },
+    {
+      "source_id": "2262630",
+      "type": "game",
+      "title": "Wish Upon A Llama",
+      "released": "2026-12-09",
+      "genres": [
+        "Casual",
+        "Indie",
+        "RPG",
+        "Simulation",
+        "Strategy"
+      ],
+      "tags": [
+        "Farming Sim",
+        "Life Sim",
+        "Exploration",
+        "Character Customization",
+        "Relaxing"
+      ],
+      "review_count": 91,
+      "positive_percent": 96,
+      "franchise": null,
+      "url": "https://store.steampowered.com/app/2262630/Wish_Upon_A_Llama/",
+      "observed_at": "2026-12-12T11:48:00Z"
+    },
+    {
+      "source_id": "711540",
+      "type": "game",
+      "title": "Lonely Mountains: Downhill",
+      "released": "2019-10-23",
+      "genres": [
+        "Action",
+        "Indie",
+        "Racing",
+        "Simulation",
+        "Sports"
+      ],
+      "tags": [
+        "Bikes",
+        "Physics",
+        "Cycling",
+        "Exploration",
+        "Offroad"
+      ],
+      "review_count": null,
+      "positive_percent": null,
+      "franchise": "Lonely Mountains",
+      "url": "https://store.steampowered.com/app/711540/Lonely_Mountains_Downhill/",
+      "observed_at": "2026-12-12T11:48:00Z"
+    },
+    {
+      "source_id": "550320",
+      "type": "game",
+      "title": "art of rally",
+      "released": "2020-09-23",
+      "genres": [
+        "Action",
+        "Indie",
+        "Racing",
+        "Simulation",
+        "Sports"
+      ],
+      "tags": [
+        "Driving",
+        "Physics",
+        "Top-Down",
+        "Offroad",
+        "Arcade"
+      ],
+      "review_count": null,
+      "positive_percent": null,
+      "franchise": null,
+      "url": "https://store.steampowered.com/app/550320/art_of_rally/",
+      "observed_at": "2026-12-12T11:48:00Z"
+    }
+  ]
+}

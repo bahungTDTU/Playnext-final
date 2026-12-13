@@ -44,6 +44,9 @@ class Game(Base):
     source_id: Mapped[str] = mapped_column(String(30), unique=True)
     title: Mapped[str] = mapped_column(String(500))
     genres: Mapped[list] = mapped_column(JSON, default=list)
+    discovery_base: Mapped[dict | None] = mapped_column(JSON(none_as_null=True))
+    store_record: Mapped[dict | None] = mapped_column(JSON(none_as_null=True))
+    listed: Mapped[bool] = mapped_column(default=True, server_default='true')
     train_popularity: Mapped[int] = mapped_column(Integer, default=0)
     tags: Mapped[list['Tag']] = relationship(secondary='game_tags', lazy='selectin')
 
@@ -107,3 +110,17 @@ class ExperimentRun(Base):
     metrics: Mapped[list] = mapped_column(JSON)
     cohorts: Mapped[dict] = mapped_column(JSON)
     config: Mapped[dict] = mapped_column(JSON)
+
+
+class DiscoveryBatch(Base):
+    __tablename__ = 'discovery_batches'
+    version: Mapped[str] = mapped_column(String(80), primary_key=True)
+    digest: Mapped[str] = mapped_column(String(64))
+    active: Mapped[bool]
+    records: Mapped[list] = mapped_column(JSON)
+
+
+class DiscoveryRevision(Base):
+    __tablename__ = 'discovery_revision'
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=False)
+    revision: Mapped[int] = mapped_column(Integer)

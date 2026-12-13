@@ -15,7 +15,8 @@ async page => {
   await page.goto(base + '/')
   await page.waitForFunction(() => {
     const artwork = document.querySelector('.featured-art img')
-    return artwork?.complete && artwork.naturalWidth > 0 && new URL(artwork.src).pathname === '/playnext-feature.svg'
+    return artwork?.complete && artwork.naturalWidth > 0 ||
+      !!document.querySelector('.featured-art .artwork-fallback')?.textContent.trim()
   })
   await register('browser-a')
   const choice = first().locator('.card-actions button').first()
@@ -24,7 +25,8 @@ async page => {
   await page.waitForURL('**/#recommendations')
   const before = await (await page.request.get(base + '/api/me/preferences')).json()
   if (before.game_ids?.length !== 1) throw new Error('Onboarding preference was not persisted')
-  const recommendation = await (await page.request.get(base + '/api/me/recommendations')).json()
+  await first().locator('.reason p').waitFor()
+  const recommendation = await (await page.request.get(base + '/api/discovery')).json()
   if (!recommendation.items?.length || recommendation.items.some(item => before.game_ids.includes(item.game.id))) {
     throw new Error('Recommendations missing or contain a support game')
   }

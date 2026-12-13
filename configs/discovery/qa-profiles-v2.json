@@ -1,0 +1,63 @@
+[
+  {
+    "name": "guest",
+    "ids": [],
+    "tags": []
+  },
+  {
+    "name": "tag-physics",
+    "ids": [],
+    "tags": [
+      "Physics"
+    ]
+  },
+  {
+    "name": "tag-strategy",
+    "ids": [],
+    "tags": [
+      "Strategy"
+    ]
+  },
+  {
+    "name": "portal",
+    "ids": [
+      "400"
+    ],
+    "tags": []
+  },
+  {
+    "name": "sparse-racing",
+    "ids": [
+      "12590"
+    ],
+    "tags": []
+  },
+  {
+    "name": "mixed-three",
+    "ids": [
+      "400",
+      "105600",
+      "8930"
+    ],
+    "tags": []
+  },
+  {
+    "name": "mixed-five",
+    "ids": [
+      "620",
+      "570",
+      "252490",
+      "440",
+      "8930"
+    ],
+    "tags": []
+  },
+  {
+    "name": "strict-sports",
+    "ids": [
+      "400"
+    ],
+    "tags": [],
+    "genre": "Sports"
+  }
+]

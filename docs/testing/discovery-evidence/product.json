@@ -1,0 +1,192 @@
+{
+  "catalog": 2691,
+  "genres": {
+    "Action": 1409,
+    "Adventure": 827,
+    "Animation &amp; Modeling": 13,
+    "Audio Production": 2,
+    "Casual": 437,
+    "Design &amp; Illustration": 13,
+    "Early Access": 121,
+    "Education": 9,
+    "Free to Play": 296,
+    "Indie": 1374,
+    "Massively Multiplayer": 134,
+    "RPG": 571,
+    "Racing": 109,
+    "Simulation": 428,
+    "Software Training": 10,
+    "Sports": 97,
+    "Strategy": 574,
+    "Utilities": 25,
+    "Video Production": 8,
+    "Web Publishing": 5
+  },
+  "missing_genres": 87,
+  "missing_tags": 1,
+  "latest_release": "2026-12-10",
+  "missing_release": 74,
+  "missing_ratings": 2687,
+  "batch_events": 0,
+  "baseline": {
+    "guest": {
+      "ids": [
+        "440",
+        "730",
+        "4000",
+        "570",
+        "304930",
+        "218620",
+        "550",
+        "105600",
+        "252490",
+        "230410"
+      ],
+      "count": 10,
+      "unique_genres": 9,
+      "genre_distance": 0.7829,
+      "feature_similarity": null,
+      "new_games": 0
+    },
+    "portal": {
+      "ids": [
+        "620",
+        "317400",
+        "280740",
+        "200010",
+        "205910",
+        "277520",
+        "320",
+        "241910",
+        "12200",
+        "427730"
+      ],
+      "count": 10,
+      "unique_genres": 6,
+      "genre_distance": 0.673,
+      "feature_similarity": 0.4273,
+      "new_games": 0
+    }
+  },
+  "product": {
+    "guest": {
+      "eligible": 2620,
+      "ids": [
+        "5401810",
+        "2262630",
+        "4824220",
+        "5575420",
+        "440",
+        "730",
+        "4000",
+        "570",
+        "304930",
+        "218620"
+      ],
+      "count": 10,
+      "unique_genres": 8,
+      "genre_distance": 0.8568,
+      "feature_similarity": null,
+      "new_games": 4
+    },
+    "portal": {
+      "eligible": 2619,
+      "ids": [
+        "620",
+        "317400",
+        "280740",
+        "17410",
+        "220",
+        "205910",
+        "200010",
+        "206190",
+        "286080",
+        "278360"
+      ],
+      "count": 10,
+      "unique_genres": 6,
+      "genre_distance": 0.6963,
+      "feature_similarity": 0.4789,
+      "new_games": 0
+    },
+    "portal_outside": {
+      "eligible": 257,
+      "ids": [
+        "4824220",
+        "5401810",
+        "105600",
+        "335240",
+        "263280",
+        "94400",
+        "4000",
+        "238460",
+        "248820",
+        "228380"
+      ],
+      "count": 10,
+      "unique_genres": 12,
+      "genre_distance": 0.748,
+      "feature_similarity": 0.1672,
+      "new_games": 2
+    }
+  },
+  "source_to_ui": [
+    {
+      "appid": "4824220",
+      "title": "Meltdown Crew",
+      "release": "2026-12-10",
+      "added": "2026-12-12T11:49:25.520207+00:00",
+      "source": "https://store.steampowered.com/app/4824220/Meltdown_Crew/"
+    },
+    {
+      "appid": "2262630",
+      "title": "Wish Upon A Llama",
+      "release": "2026-12-09",
+      "added": "2026-12-12T11:49:25.520207+00:00",
+      "source": "https://store.steampowered.com/app/2262630/Wish_Upon_A_Llama/"
+    },
+    {
+      "appid": "5401810",
+      "title": "A Wasteland Full of Cats",
+      "release": "2026-12-09",
+      "added": "2026-12-12T11:49:25.520207+00:00",
+      "source": "https://store.steampowered.com/app/5401810/A_Wasteland_Full_of_Cats/"
+    },
+    {
+      "appid": "5575420",
+      "title": "Put Out The Sun",
+      "release": "2026-12-09",
+      "added": "2026-12-12T11:49:25.520207+00:00",
+      "source": "https://store.steampowered.com/app/5575420/Put_Out_The_Sun/"
+    },
+    {
+      "appid": "550320",
+      "title": "art of rally",
+      "release": "2020-09-23",
+      "added": "2026-12-12T11:49:25.520732+00:00",
+      "source": "https://store.steampowered.com/app/550320/art_of_rally/"
+    },
+    {
+      "appid": "711540",
+      "title": "Lonely Mountains: Downhill",
+      "release": "2019-10-23",
+      "added": "2026-12-12T11:49:25.520732+00:00",
+      "source": "https://store.steampowered.com/app/711540/Lonely_Mountains_Downhill/"
+    }
+  ],
+  "idempotent_replay": {
+    "inserted": 0,
+    "unchanged": 6,
+    "activated": 0,
+    "withdrawn": 0,
+    "existing_other_source": 0
+  },
+  "withdraw_rehearsal": {
+    "inserted": 0,
+    "unchanged": 0,
+    "activated": 0,
+    "withdrawn": 6,
+    "existing_other_source": 0,
+    "catalog": 2685
+  }
+}

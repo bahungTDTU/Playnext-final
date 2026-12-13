@@ -1,0 +1,51 @@
+{
+  "schema": 2,
+  "version": "portal-followup-20261212",
+  "records": [
+    {
+      "source_id": "400",
+      "type": "game",
+      "title": "Portal",
+      "released": "2007-10-10",
+      "genres": [
+        "Action"
+      ],
+      "tags": [
+        "Puzzle",
+        "Puzzle Platformer",
+        "First-Person",
+        "3D Platformer",
+        "Singleplayer",
+        "Sci-fi",
+        "Comedy",
+        "Female Protagonist",
+        "Physics",
+        "Funny",
+        "Action",
+        "Classic",
+        "Story Rich",
+        "Platformer",
+        "Science",
+        "Atmospheric",
+        "Dark Humor",
+        "Short",
+        "FPS",
+        "Adventure"
+      ],
+      "review_count": 176111,
+      "positive_percent": 98,
+      "review_scope": "steam-store-all-time-all-languages-filtered",
+      "franchise": null,
+      "header": "header.jpg",
+      "observed_at": "2026-12-12T12:24:02.558160+00:00",
+      "url": "https://store.steampowered.com/app/400/",
+      "source_api": "https://api.steampowered.com/IStoreBrowseService/GetItems/v1/",
+      "mechanic": {
+        "vi": "Đặt hai cổng nối các bề mặt để đưa bản thân và đồ vật qua phòng thử nghiệm.",
+        "en": "Connect two surfaces with portals to move yourself and objects through test chambers.",
+        "url": "https://store.steampowered.com/app/400/",
+        "reviewed_at": "2026-12-12"
+      }
+    }
+  ]
+}

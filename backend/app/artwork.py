@@ -10,6 +10,13 @@ import httpx
 
 
 STEAM_ARTWORK_ROOT = 'https://shared.steamstatic.com/store_item_assets/steam/apps'
+# Header revisions observed on the Steam store pages of the December discovery batch.
+HEADER_REVISIONS = {
+    '4824220': 'be20def0e7a94da0b6b512ed76841153554de996',
+    '5575420': 'c7fae8e337b94a6baa5660b5c56bcd7fa675ecc6',
+    '5401810': 'c4f4202eafe6c07aec58c440a013115b991ace27',
+    '2262630': 'b5c24badf75380c16ae29ff8e5181dfcf256f6b4',
+}
 STEAM_FASTLY_ROOT = 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps'
 ARTWORK_PROXY_URL = 'https://wsrv.nl/'
 LOG = logging.getLogger('uvicorn.error.playnext.artwork')
@@ -30,9 +37,12 @@ class ArtworkCache:
         self.pending = {}
         self.download_slots = asyncio.Semaphore(8)
 
-    async def get(self, source_id) -> ArtworkResult:
+    async def get(self, source_id, revision=None) -> ArtworkResult:
         if not re.fullmatch(r'[0-9]{1,10}', source_id):
             return ArtworkResult(404)
+        if revision:
+            if not re.fullmatch(r'[0-9a-f]{40}',revision): return ArtworkResult(404)
+            source_id = f'{source_id}/{revision}'
         entry = self.entries.get(source_id)
         if entry and entry[0] > self.clock():
             self.entries.move_to_end(source_id)
@@ -72,7 +82,8 @@ class ArtworkCache:
     async def _load(self, source_id) -> ArtworkResult:
         try:
             async with self.download_slots:
-                path = f'{source_id}/header.jpg'
+                revision = HEADER_REVISIONS.get(source_id)
+                path = f'{source_id}/{revision}/header.jpg' if revision else f'{source_id}/header.jpg'
                 direct = await self._fetch(f'{STEAM_ARTWORK_ROOT}/{path}', timeout=1.5)
                 result = direct
                 if direct.body is None:

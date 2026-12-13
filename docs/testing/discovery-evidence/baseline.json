@@ -1,0 +1,57 @@
+{
+  "games": 2685,
+  "missing_genres": 87,
+  "missing_tags": 1,
+  "genres": {
+    "Action": 1406,
+    "Adventure": 826,
+    "Animation &amp; Modeling": 13,
+    "Audio Production": 2,
+    "Casual": 435,
+    "Design &amp; Illustration": 13,
+    "Early Access": 121,
+    "Education": 9,
+    "Free to Play": 296,
+    "Indie": 1370,
+    "Massively Multiplayer": 134,
+    "RPG": 570,
+    "Racing": 107,
+    "Simulation": 423,
+    "Software Training": 10,
+    "Sports": 95,
+    "Strategy": 572,
+    "Utilities": 25,
+    "Video Production": 8,
+    "Web Publishing": 5
+  },
+  "eligible_m1": 2235,
+  "missing_release": 2685,
+  "latest_release": null,
+  "missing_reviews": 2685,
+  "samples": {
+    "guest": [
+      "440",
+      "730",
+      "4000",
+      "570",
+      "304930",
+      "218620",
+      "550",
+      "105600",
+      "252490",
+      "230410"
+    ],
+    "portal": [
+      "620",
+      "317400",
+      "280740",
+      "200010",
+      "205910",
+      "277520",
+      "320",
+      "241910",
+      "12200",
+      "427730"
+    ]
+  }
+}

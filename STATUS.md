@@ -1,3 +1,15 @@
+## Kiểm lại tám hồ sơ ngoài gu · 13/12/2026
+
+Ngoài gu trên cùng catalog 2.741 game. Racing ít metadata nhận 10/10 gợi ý có căn cứ. Portal lọc Sports giảm từ 3 game trùng xuống 0 trong top 10, độ đa dạng thể loại giảm 0,594 → 0,553. Sáu top ngoài gu còn lại giữ nguyên thứ tự. Gate 206 test, 1 cảnh báo. [Báo cáo trước/sau và bằng chứng Chrome](docs/testing/catalog-refresh-20261213.md).
+
+## Discovery · nghiệm thu local ngày 13/12/2026
+
+Đã xuất bản 50 game mới và cập nhật 101 game đã có trên DB phát triển. Catalog đạt 2.741 game, 147 có review cùng phạm vi. API khách trả 2.670 ứng viên chính, 54 mới phát hành, 106 đáng chú ý và 4 game có cơ chế được duyệt. Sáu trong bảy hồ sơ có gu nhận đủ 10 thẻ ngoài gu. p95 local 38,11 ms trên cache ấm. Gate 204 test, 1 warning, migration QA, audit M1, build, i18n và Chrome đạt. Diễn tập rút lô giữ dữ liệu mới hơn. Lô demo Dying Light đã rút sau khi xác nhận web. Còn thiếu đánh giá của người chơi thật và đo tải nhiều người dùng. [Báo cáo, ảnh, giới hạn và demo](docs/testing/catalog-refresh-20261213.md).
+
+## Khám phá game theo mục tiêu người chơi · 12/12/2026
+
+Catalog web có 2.691 game, 2.617 ngày phát hành và 2.620 ứng viên cho khách. Sáu App ID mới xuất hiện được trên web. Gate local đạt 196 test, i18n 368 lời gọi. Chrome kiểm desktop/mobile, VI/EN, lưu/ẩn và tái hiện F3/BPR cho admin. Có dữ liệu đánh giá cùng phạm vi cho 4 game. Chưa có đánh giá người chơi thật. [Kết quả, ảnh và kịch bản demo](docs/testing/discovery-20261212.md) · [Vận hành và quay lui](docs/operations/discovery.md).
+
 ## Giao diện theo taste-skill · 09/12/2026
 
 Áp nguyên tắc của taste-skill (design-taste-frontend 2.5.1) vào toàn app, không cài kit/gate, giữ màu xanh mint và font hệ thống. Hero Khám phá dùng ảnh Steam thật, tiêu đề nêu rõ gợi ý game Steam, một số liệu thật (2.235 game) và hai nút động từ + đối tượng; bỏ dải khẩu hiệu và chú thích dưới ảnh. Thêm `frontend/src/taste.css`: một thang bo góc, vùng chạm tối thiểu 44px, hero vào một lần, thẻ nhấc 2px, ảnh zoom 1.03, nút nhấn, gạch chân vẽ khi hover; tắt khi giảm chuyển động. `check_i18n` đạt 332 lời gọi, build đạt; Chrome kiểm 1440 và 390 VI/EN, không tràn ngang, không vùng chạm dưới 44px, 0 ảnh lỗi. Chưa chạy lại full pytest/check_m2 (backend không đổi). Web local chạy ở cổng 8010 vì cổng 8000 bị project khác chiếm. [Thiết kế](design-system/playnext/pages/taste-20261209.md)

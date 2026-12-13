@@ -1,0 +1,166 @@
+{
+  "inserted": 0,
+  "updated": 1,
+  "unchanged": 0,
+  "withdrawn": 0,
+  "activated": 0,
+  "excluded": 0,
+  "invalid": 0,
+  "version": "operator-20261213-dying-light",
+  "rows": [
+    {
+      "source_id": "239140",
+      "title": "Dying Light",
+      "missing": [],
+      "observed_at": "2026-12-13T04:34:59.223696+00:00",
+      "url": "https://store.steampowered.com/app/239140/",
+      "review_scope": "steam-store-all-time-all-languages-filtered",
+      "action": "updated",
+      "changes": {
+        "franchise": {
+          "before": null,
+          "after": "Dying Light"
+        },
+        "genres": {
+          "before": [
+            "Action",
+            "RPG"
+          ],
+          "after": [
+            "Action",
+            "Adventure",
+            "RPG"
+          ]
+        },
+        "header": {
+          "before": null,
+          "after": "9d1b810b85ae46a0acbdfddf583ccbb81271183e/header.jpg"
+        },
+        "released": {
+          "before": "2015-01-26",
+          "after": "2015-01-27"
+        },
+        "reviews": {
+          "before": null,
+          "after": {
+            "review_count": 378764,
+            "positive_percent": 95
+          }
+        },
+        "tags": {
+          "before": [
+            "Action",
+            "Adventure",
+            "Atmospheric",
+            "Co-op",
+            "Crafting",
+            "FPS",
+            "First-Person",
+            "Gore",
+            "Horror",
+            "Multiplayer",
+            "Open World",
+            "Parkour",
+            "RPG",
+            "Sandbox",
+            "Shooter",
+            "Singleplayer",
+            "Stealth",
+            "Survival",
+            "Survival Horror",
+            "Zombies"
+          ],
+          "after": [
+            "Action",
+            "Action RPG",
+            "FPS",
+            "First-Person",
+            "Gore",
+            "Hack and Slash",
+            "Horror",
+            "Multiplayer",
+            "Online Co-Op",
+            "Open World",
+            "Open World Survival Craft",
+            "Parkour",
+            "Post-apocalyptic",
+            "PvE",
+            "PvP",
+            "Stealth",
+            "Story Rich",
+            "Survival",
+            "Survival Horror",
+            "Zombies"
+          ]
+        }
+      },
+      "game_id": 555,
+      "evidence_updates": {
+        "tags": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-12-13T04:34:59.223696+00:00",
+            "url": "https://store.steampowered.com/app/239140/",
+            "batch": "operator-20261213-dying-light",
+            "api": "https://api.steampowered.com/IStoreBrowseService/GetItems/v1/"
+          }
+        },
+        "header": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-12-13T04:34:59.223696+00:00",
+            "url": "https://store.steampowered.com/app/239140/",
+            "batch": "operator-20261213-dying-light",
+            "api": "https://api.steampowered.com/IStoreBrowseService/GetItems/v1/"
+          }
+        },
+        "genres": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-12-13T04:34:59.223696+00:00",
+            "url": "https://store.steampowered.com/app/239140/",
+            "batch": "operator-20261213-dying-light",
+            "api": "https://api.steampowered.com/IStoreBrowseService/GetItems/v1/"
+          }
+        },
+        "reviews": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-12-13T04:34:59.223696+00:00",
+            "url": "https://store.steampowered.com/app/239140/",
+            "batch": "operator-20261213-dying-light",
+            "api": "https://api.steampowered.com/IStoreBrowseService/GetItems/v1/"
+          }
+        },
+        "franchise": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-12-13T04:34:59.223696+00:00",
+            "url": "https://store.steampowered.com/app/239140/",
+            "batch": "operator-20261213-dying-light",
+            "api": "https://api.steampowered.com/IStoreBrowseService/GetItems/v1/"
+          }
+        },
+        "title": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-12-13T04:34:59.223696+00:00",
+            "url": "https://store.steampowered.com/app/239140/",
+            "batch": "operator-20261213-dying-light",
+            "api": "https://api.steampowered.com/IStoreBrowseService/GetItems/v1/"
+          }
+        },
+        "released": {
+          "before": null,
+          "after": {
+            "observed_at": "2026-12-13T04:34:59.223696+00:00",
+            "url": "https://store.steampowered.com/app/239140/",
+            "batch": "operator-20261213-dying-light",
+            "api": "https://api.steampowered.com/IStoreBrowseService/GetItems/v1/"
+          }
+        }
+      },
+      "superseded": []
+    }
+  ]
+}

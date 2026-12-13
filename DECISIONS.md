@@ -1,3 +1,15 @@
+## Ngoài gu cho hồ sơ ít metadata và lọc hẹp · 13/12/2026
+
+Dùng thể loại chung làm căn cứ khi game mẫu chỉ có một thể loại đủ cụ thể và ứng viên cùng thể loại, có thêm một thể loại mới. Ưu tiên ứng viên ngoài 12 thẻ Phù hợp với tôi trong trang ngoài gu đầu. Cho phép dùng lại thẻ khi thiếu lựa chọn. [Đánh giá trên tám hồ sơ cố định](docs/testing/catalog-refresh-20261213.md).
+
+## Cập nhật Steam theo phiên bản và cache catalog · 13/12/2026
+
+Giữ Game ID khi làm giàu. Lưu lịch sử quan sát theo lô bất biến, tính lại từng trường từ các lô đang hoạt động để có thể rút riêng một nguồn. Chọn store snapshot mọi ngôn ngữ/toàn thời gian, khóa cặp cỡ mẫu và tỷ lệ. Cache phần catalog dựa trên revision PostgreSQL sau khi đo p95 trên catalog mở rộng ở đường đọc cũ là 163,35 ms. Sở thích và lượt ẩn được áp dụng riêng từng request. Chấp nhận tag người chơi chủ động chọn làm điểm quen thuộc khi hồ sơ chỉ gồm tag. Mục cơ chế riêng dùng mô tả biên tập song ngữ có nguồn. Các thay đổi thuộc Discovery sản phẩm. [BA](docs/product/catalog-refresh.md) · [Kết quả và giới hạn](docs/testing/catalog-refresh-20261213.md).
+
+## Catalog sản phẩm tách khỏi catalog nghiên cứu · 12/12/2026
+
+Feed người chơi xét metadata hiện hành, tín hiệu hồ sơ trực tiếp và chất lượng có nguồn. Đưa lựa chọn model/context sang Research có kiểm quyền server. Dùng tỉ lệ tích cực đã điều chỉnh theo cỡ mẫu, ngày phát hành riêng ngày thêm, và lô tăng thêm có thể rút bằng trạng thái hiển thị. Snapshot nghiên cứu, split và metrics giữ nguyên. [Quy tắc](docs/product/discovery-rules.md) · [Nguồn và kết quả](docs/testing/discovery-20261212.md).
+
 ## Bootstrap theo cấu hình phục vụ local · 10/11/2026
 
 DB mới chỉ seed baseline nên lifespan thiếu registry đã kiểm cho các bundle đang bật. Launcher dùng lại importer hiện hành để seed baseline, M4, Semantic và F4 theo con trỏ. Tắt F4 qua rollback vẫn có hiệu lực. Đăng ký model là bước bootstrap, tách khỏi migration schema và khỏi train. Quyền origin cho cổng web tùy chọn được thêm vào tiến trình local, giữ cấu hình môi trường trên đĩa. [Launcher](scripts/serve_local.py) · [Kiểm chứng DB sạch](output/final/local-20261110-01/verification.json)

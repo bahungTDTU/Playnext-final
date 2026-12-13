@@ -1,0 +1,11 @@
+.discovery-feed .page-title {padding-bottom: 1.2rem}
+.feed-shelves {display:flex; flex-wrap:wrap; gap:.5rem; border-bottom:1px solid var(--line,#cbd7d1); padding-bottom:1rem}
+.feed-shelves button {background:transparent; color:inherit; border:1px solid #9faea5; border-radius:2rem; min-height:44px; padding:.55rem 1rem; font:inherit; cursor:pointer}
+.feed-shelves button.active {background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.feed-controls {display:flex; flex-wrap:wrap; gap:1rem; margin:1rem 0}
+.feed-controls label {display:grid;gap:.35rem;font-weight:600;min-width:min(12rem,100%);max-width:100%}
+.feed-controls select {min-height:44px;border:1px solid #9faea5;border-radius:.5rem;padding:.4rem .7rem;background:var(--surface);color:var(--ink);font:inherit}
+.feed-note {margin:.75rem 0 1rem}
+.feed-note:empty {display:none}
+
+.feed-more {display:grid;justify-items:center;gap:.5rem;padding:1.25rem 0}

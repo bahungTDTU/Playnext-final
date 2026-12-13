@@ -1,3 +1,15 @@
+## Kiểm lại tám hồ sơ ngoài gu · 13/12/2026
+
+Ngoài gu trên cùng catalog 2.741 game. Racing ít metadata nhận 10/10 gợi ý có căn cứ. Portal lọc Sports giảm từ 3 game trùng xuống 0 trong top 10, độ đa dạng thể loại giảm 0,594 → 0,553. Sáu top ngoài gu còn lại giữ nguyên thứ tự. Gate 206 test, 1 cảnh báo. [Báo cáo trước/sau và bằng chứng Chrome](catalog-refresh-20261213.md).
+
+## Làm giàu catalog và Discovery · 13/12/2026
+
+Đạt trên DB phát triển và DB QA riêng. Đã kiểm publish 50 mới + 101 cập nhật, replay 151 unchanged, rút lô chọn lọc, sửa dữ liệu quan sát cũ/thiếu, Chrome trước/sau khi nhập, 8 hồ sơ cố định và so latency trước/sau. Gate cuối 204 test, 1 warning. Chưa đo hài lòng người chơi thật và tải đồng thời. [Báo cáo, số liệu và demo](catalog-refresh-20261213.md) · [Gate cuối](catalog-refresh/gate-passed.json).
+
+## Khám phá game và mở rộng catalog · 12/12/2026
+
+Đã kiểm 6/6 game mới trên giao diện, nhập lặp, rút lô, thứ tự ngày/điểm, đường đi của Portal tới gợi ý ngoài gu, hành động lưu/ẩn và quyền Research. [Bảng nghiệm thu, ảnh và giới hạn](discovery-20261212.md). Gate local 196 test và 368 lời gọi i18n. Demo dùng Chrome 1440×960 và 390×844.
+
 ## Kiểm tra hai trang bìa TDTU · 09/12/2026
 
 - [x] Word và PDF có bìa chính và phụ bìa bằng tiếng Anh. Hai ảnh logo nhúng khớp với ảnh của Mẫu 1E và 2E. Phụ bìa có giảng viên, lớp, nhóm và MSSV của hai tác giả.

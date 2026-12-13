@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "width": 390,
+  "checks": [
+    "local featured artwork",
+    "register",
+    "onboarding",
+    "recommendations",
+    "save",
+    "reload",
+    "logout",
+    "second account isolation",
+    "stale wishlist"
+  ]
+}

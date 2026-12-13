@@ -2,6 +2,7 @@
 import json
 import logging
 import uuid
+from backend.tests.test_api import grant_research_access
 
 from fastapi.testclient import TestClient
 
@@ -26,6 +27,7 @@ def test_registration_confirmation_readiness_and_safe_ranking_log(context, caplo
         assert correct.status_code == 201
         login = client.post('/api/auth/login', json=credentials)
         assert login.status_code == 200
+        grant_research_access(client)
         with caplog.at_level(logging.INFO, logger='uvicorn.error.playnext.request'):
             ranking = client.get('/api/me/recommendations?context=f3&model=popular')
         assert ranking.status_code == 200

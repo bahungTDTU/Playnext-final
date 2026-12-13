@@ -1,5 +1,12 @@
 # Playnext · Gợi ý game cho người dùng có ít lịch sử tương tác
 
+**Bản Discovery ngày 13/12/2026.** Khởi động trên PostgreSQL local, nhập lô 151 App ID và thử cập nhật một game cũ theo [hướng dẫn vận hành](docs/operations/discovery.md). [Số liệu trước/sau và demo ba phút](docs/testing/catalog-refresh-20261213.md).
+
+
+## Khám phá game theo gu · 12/12/2026
+
+Mở **Dành cho bạn** để lọc theo thể loại, chọn thứ tự hoặc thử game ngoài gu. [Khởi động, nhập game Steam và quay lui catalog](docs/operations/discovery.md) · [Quy tắc chọn game](docs/product/discovery-rules.md) · [Nghiệm thu và demo](docs/testing/discovery-20261212.md).
+
 Đồ án cuối kì môn Data Mining tại TDTU. Playnext dùng lịch sử chơi ngắn và metadata game Steam để xếp hạng gợi ý. Ứng dụng gồm frontend React/TypeScript, API FastAPI, PostgreSQL và pipeline học máy offline bằng Python/PySpark.
 
 - [Báo cáo học phần (PDF, 38 trang)](output/reports/final-20261128/Playnext_Final_TDTU_FIT_EN.pdf) · [Bản Word](output/reports/final-20261128/Playnext_Final_TDTU_FIT_EN.docx) · [Slide thuyết trình](output/reports/final-20261128/slides/Playnext_Final_Presentation_EN.pptx) · [Kịch bản demo](output/reports/final-20261128/DEMO_EN.md)

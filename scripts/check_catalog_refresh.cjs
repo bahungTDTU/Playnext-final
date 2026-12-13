@@ -1,0 +1,107 @@
+async page => {
+  const base=new URL(page.url()).origin
+  const folder=__DIR__
+  const phase=__PHASE__
+  const expected=__ROW__
+  const verify=(ok,msg)=>{if(!ok)throw Error(msg)}
+  const get=async path=>{const r=await page.request.get(base+'/api'+path);verify(r.ok(),path);return r.json()}
+  const titles=()=>page.locator('.discovery-feed article .title-link').allTextContents()
+  const shelf=name=>page.getByRole('button',{name,exact:true}).click()
+  const snap=name=>page.screenshot({path:folder+'/'+name+'.png',animations:'disabled'})
+  page.setDefaultTimeout(12000)
+  await page.goto(base+'/#recommendations')
+  if(phase==='before'){
+    const cold=await get('/discovery?shelf=recent')
+    verify(cold.eligible===4,'Old recent shelf')
+    await page.goto(base+'/#discover')
+    await page.locator('#catalog-search').fill('Portal')
+    await page.locator('form[role=search] button.primary').click()
+    await page.getByRole('button',{name:'Portal',exact:true}).click()
+    const dialog=page.getByRole('dialog')
+    await dialog.waitFor()
+    verify(!(await dialog.innerText()).includes('Mọi ngôn ngữ, toàn thời gian'),'Old Portal already has review snapshot')
+    const portal=(await get('/games?q=Portal&page_size=100')).items.find(g=>g.source_id==='400')
+    await snap('portal-before')
+    return {status:'passed',portal_id:portal.id,recent:cold.eligible,old_review:(await get('/games/'+portal.id)).store.review_count}
+  }
+  await page.setViewportSize({width:1440,height:960})
+  await shelf('Lối chơi độc đáo')
+  const portal=page.getByRole('button',{name:'Portal',exact:true})
+  await portal.waitFor()
+  verify((await titles()).length===4,'Guest mechanics')
+  await snap('mechanics')
+  await portal.focus();await page.keyboard.press('Enter')
+  const dialog=page.getByRole('dialog')
+  await dialog.getByRole('link',{name:'Nguồn mô tả cơ chế chơi'}).waitFor()
+  verify((await dialog.innerText()).includes(expected.review_count.toString()),'Real refreshed Portal review')
+  await snap('portal-after')
+  await page.keyboard.press('Escape');await dialog.waitFor({state:'hidden'})
+  await shelf('Mới phát hành')
+  await page.locator('.discovery-feed article').first().waitFor()
+  const feed=await get('/discovery?shelf=recent')
+  const initial=await titles()
+  const newItem=feed.items.find(x=>!['4824220','5575420','2262630','5401810'].includes(x.game.source_id))
+  verify(!!newItem,'Missing new game')
+  await page.getByRole('button',{name:newItem.game.title,exact:true}).click()
+  const newDetail=await get('/games/'+newItem.game.id)
+  await dialog.getByRole('link',{name:'Nguồn Steam Store'}).waitFor()
+  const detailText=await dialog.innerText()
+  verify(detailText.includes(newDetail.store.released)&&detailText.includes('Thêm vào Playnext'),'Steam date vs added date')
+  await snap('new-detail')
+  await page.keyboard.press('Escape');await dialog.waitFor({state:'hidden'})
+  const more=page.getByRole('button',{name:'Xem thêm game',exact:true})
+  await more.focus();await page.keyboard.press('Enter')
+  await page.locator('.discovery-feed article').nth(23).waitFor()
+  const expanded=await titles(), next=await get('/discovery?shelf=recent&offset=12')
+  verify(JSON.stringify(expanded)===JSON.stringify([...initial,...next.items.map(x=>x.game.title)]),'Unstable pagination')
+  const target=page.locator('.discovery-feed .title-link').nth(17)
+  await target.scrollIntoViewIfNeeded();await target.focus()
+  const y=await page.evaluate(()=>scrollY)
+  await page.keyboard.press('Enter');await dialog.waitFor()
+  await page.evaluate(()=>history.back());await dialog.waitFor({state:'hidden'})
+  verify((await titles()).length===24 && Math.abs((await page.evaluate(()=>scrollY))-y)<10,'Back changed position')
+  await shelf('Đáng chú ý')
+  await page.locator('.discovery-feed article .reason').first().getByText(/Số liệu ngày/).waitFor()
+  await page.getByRole('combobox',{name:'Lọc theo thể loại',exact:true}).selectOption('Sports')
+  await page.locator('.discovery-feed [aria-busy=false]').waitFor()
+  await page.getByRole('combobox',{name:'Ngôn ngữ'}).selectOption('en')
+  verify(await page.getByRole('combobox',{name:'Filter by genre',exact:true}).inputValue()==='Sports','Language lost genre')
+  await page.setViewportSize({width:390,height:844})
+  await shelf('Distinctive mechanics')
+  await page.getByRole('heading',{name:'No matching games in this list'}).waitFor()
+  await page.getByRole('combobox',{name:'Filter by genre'}).selectOption('')
+  await page.getByRole('button',{name:'Portal',exact:true}).waitFor()
+  verify(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Mobile overflow')
+  const profile=async(tagOnly)=>{
+    const email='refresh-'+Date.now()+'@example.com',password='discovery-check-2026'
+    const post=async(path,body,csrf='')=>page.request.post(base+'/api'+path,{headers:{Origin:base,'X-CSRF-Token':csrf},data:body})
+    verify((await post('/auth/register',{email,password,password_confirmation:password})).ok(),'QA registration')
+    const auth=await (await post('/auth/login',{email,password})).json()
+    const tag=(await get('/tags')).find(t=>t.name==='Strategy')
+    const portal=(await get('/games?q=Portal&page_size=100')).items.find(g=>g.source_id==='400')
+    const pref=await page.request.put(base+'/api/me/preferences',{headers:{Origin:base,'X-CSRF-Token':auth.csrf_token},
+      data:{game_ids:tagOnly?[]:[portal.id],tag_ids:tagOnly?[tag.id]:[]}})
+    verify(pref.ok(),'QA preferences')
+  }
+  await profile(true);await page.reload()
+  await shelf('Outside your usual picks')
+  await page.locator('.discovery-feed .reason').first().getByText(/Matches your selected tag Strategy/).waitFor()
+  const tagTitles=await titles()
+  const tagGame=(await get('/discovery?shelf=outside')).items[0].game
+  const card=page.locator('.discovery-feed article').first()
+  await card.locator('.card-actions > button').click()
+  await card.locator('.card-actions > button[aria-pressed=true]').waitFor()
+  const updated=page.waitForResponse(r=>r.url().includes('/api/discovery?')&&r.ok())
+  await card.locator('.feedback-actions button').last().click();await updated
+  verify(!(await get('/discovery?shelf=outside')).items.some(x=>x.game.id===tagGame.id),'Hidden leaked back')
+  verify((await get('/me/wishlist')).items.some(x=>x.id===tagGame.id),'Wishlist lost')
+  await page.context().clearCookies();await profile(true)
+  verify((await get('/discovery?shelf=outside')).items[0].game.id===tagGame.id,'Cross-account response leak')
+  await page.context().clearCookies();await profile(false);await page.reload();await shelf('Outside your usual picks')
+  await page.locator('.discovery-feed .reason p').first().getByText(/Portal/).waitFor()
+  await page.locator('.discovery-feed .reason p').first().scrollIntoViewIfNeeded()
+  await snap('mobile-outside')
+  return {status:'passed',new_appid:newItem.game.source_id,new_game:newItem.game.title,new_game_id:newItem.game.id,new_release:newDetail.store.released,
+    portal_review:expected.review_count,tagOnly:tagTitles,hidden:tagGame.title,gameProfile:(await titles())[0],
+    checks:['guest editorial source','old and new source to screen','show more stable order','keyboard Back restores scroll and focus','genre survives language change','empty strict filter','mobile layout','tag-only profile','game profile','save and hide','account isolation']}
+}

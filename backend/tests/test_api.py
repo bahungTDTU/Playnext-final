@@ -61,6 +61,12 @@ def login(client):
     return data, response
 
 
+def grant_research_access(client):
+    user_id = client.get('/api/auth/me').json()['id']
+    with client.app.state.sessions.begin() as db:
+        db.get(User, user_id).role = 'admin'
+
+
 def test_tags_with_every_game_hidden_returns_an_empty_success(client):
     from backend.app.models import Game,Tag,TagPreference,HiddenGame
     credentials,_=login(client)
@@ -165,7 +171,9 @@ def test_m4_demo_gate_and_real_fold_in(client):
     import json
     from backend.app.config import ROOT
     from backend.app.advanced_recommender import AdvancedService
-    _,_=login(client)
+    login(client)
+    assert client.get('/api/me/recommendations?model=bpr').status_code == 403
+    grant_research_access(client)
     assert client.get('/api/me/recommendations?model=bpr').status_code==503
     assert client.get('/api/me/recommendations?model=bogus').status_code==422
     latest=ROOT/'experiments/m4/latest.json'
@@ -195,6 +203,7 @@ def test_semantic_demo_gate_and_real_vectors(client):
     from backend.app.config import ROOT
     from backend.app.semantic_recommender import SemanticService
     login(client)
+    grant_research_access(client)
     assert client.get('/api/me/recommendations?model=semantic').status_code==503
     latest=ROOT/'experiments/semantic/latest.json'
     if not latest.exists():pytest.skip('Generate/audit semantic runs first')

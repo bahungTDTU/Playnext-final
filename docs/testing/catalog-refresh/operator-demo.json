@@ -1,0 +1,47 @@
+{
+  "schema": 2,
+  "version": "operator-20261213-dying-light",
+  "records": [
+    {
+      "source_id": "239140",
+      "type": "game",
+      "title": "Dying Light",
+      "released": "2015-01-27",
+      "genres": [
+        "Action",
+        "Adventure",
+        "RPG"
+      ],
+      "tags": [
+        "Zombies",
+        "Survival Horror",
+        "Horror",
+        "Online Co-Op",
+        "Open World",
+        "Parkour",
+        "First-Person",
+        "Survival",
+        "Gore",
+        "Open World Survival Craft",
+        "Action",
+        "FPS",
+        "Multiplayer",
+        "PvE",
+        "Stealth",
+        "PvP",
+        "Post-apocalyptic",
+        "Story Rich",
+        "Action RPG",
+        "Hack and Slash"
+      ],
+      "review_count": 378764,
+      "positive_percent": 95,
+      "review_scope": "steam-store-all-time-all-languages-filtered",
+      "franchise": "Dying Light",
+      "header": "9d1b810b85ae46a0acbdfddf583ccbb81271183e/header.jpg",
+      "observed_at": "2026-12-13T04:34:59.223696+00:00",
+      "url": "https://store.steampowered.com/app/239140/",
+      "source_api": "https://api.steampowered.com/IStoreBrowseService/GetItems/v1/"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "status": "passed",
+  "desktop": [
+    1440,
+    960
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "recent": [
+    "Meltdown Crew",
+    "Wish Upon A Llama",
+    "A Wasteland Full of Cats",
+    "Put Out The Sun"
+  ],
+  "fit": [
+    "Portal 2",
+    "Portal Stories: Mel",
+    "Aperture Tag: The Paint Gun Testing Initiative",
+    "Mirror's Edge™",
+    "Half-Life 2",
+    "Tiny and Big: Grandpa's Leftovers",
+    "Quantum Conundrum",
+    "Gunpoint",
+    "Thinking with Time Machine",
+    "A Story About My Uncle",
+    "Half-Life: Blue Shift",
+    "Half-Life 2: Episode One"
+  ],
+  "outside": [
+    "Meltdown Crew",
+    "A Wasteland Full of Cats",
+    "Terraria",
+    "Transformice",
+    "SPINTIRES™",
+    "Nidhogg",
+    "Garry's Mod",
+    "BattleBlock Theater®",
+    "Risk of Rain",
+    "Next Car Game: Wreckfest",
+    "Secret World Legends",
+    "Besiege"
+  ],
+  "hidden": "Meltdown Crew",
+  "reason": "Cùng lối chơi Physics (Portal) · Thử thể loại khác Simulation",
+  "checks": [
+    "guest reasons",
+    "guest pick from full library",
+    "preference draft VI/EN",
+    "six newly listed games on web",
+    "research role",
+    "keyboard detail",
+    "browser Back",
+    "genre and sort retention",
+    "VI/EN",
+    "locale reload",
+    "chronology",
+    "review smoothing",
+    "recent window",
+    "noteworthy cutoff",
+    "empty profile",
+    "fault and retry",
+    "loading",
+    "mobile overflow",
+    "saved profile",
+    "outside reason",
+    "wishlist persistence",
+    "hide on next fetch"
+  ]
+}

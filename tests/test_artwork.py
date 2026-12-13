@@ -137,7 +137,7 @@ def test_http_route_cache_headers_and_fallback():
     from fastapi.testclient import TestClient
     from backend.app.main import create_app
     class FakeCache:
-        async def get(self, source_id):
+        async def get(self, source_id, revision=None):
             return {'440': HIT, '400': UNAVAILABLE}.get(source_id, NOT_FOUND)
     app = create_app()
     app.state.artwork = FakeCache()

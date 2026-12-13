@@ -23,6 +23,8 @@ def seed(db):
             game = Game(source_id=source_id, title=record['title'], genres=record['genres'])
             db.add(game)
         game.train_popularity = int(service.model.popularity[service.model.index[source_id]])
+        if game.discovery_base:
+            continue
         attached = []
         for name in sorted(set(record['tags'])):
             if name not in tags:

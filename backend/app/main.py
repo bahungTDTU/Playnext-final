@@ -28,6 +28,7 @@ from backend.app.course_service import CourseService
 from backend.app.final_recommender import FinalRecommendationService
 from backend.app.login_throttle import LoginThrottle
 from backend.app.artwork import ArtworkCache
+from backend.app.discovery import CatalogSnapshot, rank
 
 LOG = logging.getLogger(__name__)
 REQUEST_LOG = logging.getLogger('uvicorn.error.playnext.request')
@@ -52,7 +53,7 @@ def identity(request: Request, db=Depends(get_db)):
 
 def game_json(game):
     return {'id': game.id, 'source_id': game.source_id, 'title': game.title, 'genres': game.genres,
-            'tags': [tag.name for tag in sorted(game.tags, key=lambda tag: tag.name)], 'source': 'UCSD Steam'}
+            'tags': [tag.name for tag in sorted(game.tags, key=lambda tag: tag.name)], 'header': (game.store_record or {}).get('header'), 'source': 'Steam Store' if game.store_record and game.store_record.get('origin') != 'archive' else 'UCSD Steam'}
 
 
 def locked(db, user):
@@ -77,6 +78,7 @@ def preferences_json(db, user):
 def create_app(db_url=None, final_pointer=None):
     @asynccontextmanager
     async def lifespan(app):
+        app.state.catalog_snapshot = CatalogSnapshot()
         app.state.login_throttle = LoginThrottle()
         app.state.engine, app.state.sessions = connect(db_url)
         try:
@@ -158,7 +160,7 @@ def create_app(db_url=None, final_pointer=None):
             response = await call_next(request)
         response.headers['X-Request-ID'] = request.state.request_id
         response.headers['X-Content-Type-Options'] = 'nosniff'
-        if request.url.path.startswith(('/api/me', '/api/auth', '/api/admin')):
+        if request.url.path.startswith(('/api/me', '/api/auth', '/api/admin', '/api/discovery')):
             response.headers['Cache-Control'] = 'no-store'
         if request.url.path.startswith('/api/') and REQUEST_LOG.isEnabledFor(logging.INFO):
             route = request.scope.get('route')
@@ -240,7 +242,7 @@ def create_app(db_url=None, final_pointer=None):
 
     @app.get('/api/games')
     def games(q: str = Query('', max_length=100), tag: int | None = None, page: int = Query(1, ge=1), page_size: int = Query(12, ge=1, le=100), db=Depends(get_db)):
-        query = select(Game)
+        query = select(Game).where(Game.listed.is_(True))
         if q.strip():
             query = query.where(Game.title.icontains(q.strip(), autoescape=True))
         if tag is not None:
@@ -249,6 +251,26 @@ def create_app(db_url=None, final_pointer=None):
         items = db.scalars(query.order_by(Game.train_popularity.desc(), Game.id).offset((page-1)*page_size).limit(page_size)).all()
         return {'items': [game_json(g) for g in items], 'page': page, 'page_size': page_size, 'total': total}
 
+    @app.get('/api/discovery')
+    def discover(request: Request, sort: str = Query('fit', pattern='^(fit|newest|rating)$'),
+                 shelf: str = Query('main', pattern='^(main|recent|notable|outside|mechanics)$'),
+                 offset: int = Query(0, ge=0), limit: int = Query(12, ge=1, le=48),
+                 genre: str = Query('', max_length=100), guest_like: list[int] = Query(default=[], max_length=100),
+                 guest_hide: list[int] = Query(default=[], max_length=100), db=Depends(get_db)):
+        liked, hidden, tags = guest_like, guest_hide, []
+        if request.cookies.get('game_session'):
+            try:
+                user, _ = identity(request, db)
+            except HTTPException as exc:
+                if exc.status_code != 401:
+                    raise
+            else:
+                prefs = preferences_json(db, user)
+                liked, hidden = prefs['game_ids'], prefs['hidden_ids']
+                tags = list(db.scalars(select(Tag.name).where(Tag.id.in_(prefs['tag_ids']))))
+        rows, version = request.app.state.catalog_snapshot.read(db)
+        return {**rank(rows, set(liked), tags, hidden, genre, sort, shelf, k=limit, offset=offset), 'catalog_version': version}
+
     @app.get('/api/tags')
     def tags(db=Depends(get_db)):
         return [{'id': t.id, 'name': t.name} for t in db.scalars(select(Tag).order_by(Tag.name))]
@@ -256,9 +278,11 @@ def create_app(db_url=None, final_pointer=None):
     @app.get('/api/games/{game_id}')
     def game_detail(game_id: int, request: Request, db=Depends(get_db)):
         game = exists_game(db, game_id)
-        result = {**game_json(game), 'description': None, 'similar_games': []}
+        record = game.store_record or {}
+        result = {**game_json(game), 'description': None, 'similar_games': [],
+                  'store': {key: record.get(key) for key in ('url', 'origin', 'released', 'added_at', 'observed_at', 'review_count', 'positive_percent', 'review_scope', 'provenance','mechanic')} if record else None}
         service = request.app.state.recommender
-        if service:
+        if service and game.source_id in service.model.index:
             ranking, _, _ = service.recommend([game.source_id], [], [], 6)
             indexed = {g.source_id: g for g in db.scalars(select(Game).where(Game.source_id.in_([r['source_id'] for r in ranking])))}
             result['similar_games'] = [game_json(indexed[r['source_id']]) for r in ranking if r['score']>0 and r['source_id'] in indexed]
@@ -282,9 +306,12 @@ def create_app(db_url=None, final_pointer=None):
         db.commit()
         return preferences_json(db, user)
 
+    @app.get('/api/admin/recommendations')
     @app.get('/api/me/recommendations')
     def recommend(request: Request, k: int = Query(10, ge=1, le=50), model: str = Query('default', pattern='^(default|popular|content|itemcf|bpr|hybrid_fixed|hybrid_adaptive|hybrid_mmr|semantic|semantic_hybrid|association)$'), context: str = Query('legacy', pattern='^(legacy|f3)$'), auth=Depends(identity), db=Depends(get_db)):
         user = auth[0]
+        if (request.url.path.startswith('/api/admin/') or model != 'default' or context != 'legacy') and user.role != 'admin':
+            raise HTTPException(403, 'Chỉ dành cho quản trị viên.')
         prefs = preferences_json(db, user)
         service = request.app.state.recommender
         support = [g['source_id'] for g in prefs['games']]
@@ -323,7 +350,7 @@ def create_app(db_url=None, final_pointer=None):
             items = [{**e, 'game': game_json(indexed[e['source_id']])} for e in entries if e['source_id'] in indexed]
             version = service.run_id if model == 'default' else course.run_id if model == 'association' else semantic.run_id if model in SEMANTIC_METHODS else advanced.run_id
         else:
-            games = db.scalars(select(Game).where(Game.id.not_in(prefs['game_ids']+prefs['hidden_ids'])).order_by(Game.train_popularity.desc(),Game.id).limit(k)).all()
+            games = db.scalars(select(Game).where(Game.listed.is_(True), Game.id.not_in(prefs['game_ids']+prefs['hidden_ids'])).order_by(Game.train_popularity.desc(),Game.id).limit(k)).all()
             items = [{'game': game_json(g), 'score': float(g.train_popularity), 'explanation': {'type':'popular', 'text':'Danh sách phổ biến từ dữ liệu đã nhập; mô hình cá nhân hóa tạm thời chưa sẵn sàng.', 'shared_tags':[], 'reference_source_ids':[]}} for g in games]
             method, fallback, version = 'popular', 'artifact_unavailable', None
             LOG.warning('recommendation_fallback reason=artifact_unavailable')
@@ -420,8 +447,8 @@ def create_app(db_url=None, final_pointer=None):
         return service.summary
 
     @app.get('/api/artwork/{source_id}')
-    async def artwork(source_id: str, request: Request):
-        result = await request.app.state.artwork.get(source_id)
+    async def artwork(source_id: str, request: Request, rev: str | None = Query(None, pattern="^[0-9a-f]{40}$")):
+        result = await request.app.state.artwork.get(source_id, rev)
         if result.body is None:
             headers = {'Cache-Control': 'no-store'}
             if result.status_code == 503:

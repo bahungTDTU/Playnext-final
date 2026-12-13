@@ -1,5 +1,6 @@
 """F4 HTTP/DB tests in an isolated migrated PostgreSQL schema."""
 import uuid
+from backend.tests.test_api import grant_research_access
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text, select
@@ -57,6 +58,7 @@ def test_f4_end_to_end_contexts_support_and_account_isolation(context):
     with TestClient(app,headers={'Origin':'http://localhost:5173'}) as client:
         assert client.get('/api/me/recommendations?context=f3').status_code==401
         account(client)
+        grant_research_access(client)
         legacy=client.get('/api/me/recommendations').json()
         assert legacy['context']=='legacy' and 'f3' in legacy['available_contexts']
         service=client.app.state.final
@@ -92,6 +94,7 @@ def test_bad_pointer_degrades_only_new_context(context):
     with TestClient(create_app(url,final_pointer=broken),headers={'Origin':'http://localhost:5173'}) as client:
         assert client.get('/api/games').status_code==200
         account(client)
+        grant_research_access(client)
         assert client.get('/api/me/recommendations').status_code==200
         assert client.get('/api/me/recommendations?context=f3').status_code==503
 

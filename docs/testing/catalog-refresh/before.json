@@ -1,0 +1,1680 @@
+{
+  "at": "2026-12-12T12:12:41.924910+00:00",
+  "base": "http://127.0.0.1:8010",
+  "profiles": {
+    "guest": {
+      "main": {
+        "n": 10,
+        "repeated_family": 0,
+        "genre_distance": 0.879,
+        "verified": 10,
+        "items": [
+          {
+            "appid": "5401810",
+            "title": "A Wasteland Full of Cats",
+            "reason": {
+              "kind": "reviews",
+              "percent": 98,
+              "count": 96
+            }
+          },
+          {
+            "appid": "2262630",
+            "title": "Wish Upon A Llama",
+            "reason": {
+              "kind": "reviews",
+              "percent": 96,
+              "count": 91
+            }
+          },
+          {
+            "appid": "4824220",
+            "title": "Meltdown Crew",
+            "reason": {
+              "kind": "reviews",
+              "percent": 86,
+              "count": 159
+            }
+          },
+          {
+            "appid": "5575420",
+            "title": "Put Out The Sun",
+            "reason": {
+              "kind": "reviews",
+              "percent": 81,
+              "count": 246
+            }
+          },
+          {
+            "appid": "440",
+            "title": "Team Fortress 2",
+            "reason": {
+              "kind": "historical",
+              "labels": [
+                "Action",
+                "Free to Play"
+              ]
+            }
+          },
+          {
+            "appid": "730",
+            "title": "Counter-Strike: Global Offensive",
+            "reason": {
+              "kind": "historical",
+              "labels": [
+                "Action"
+              ]
+            }
+          },
+          {
+            "appid": "4000",
+            "title": "Garry's Mod",
+            "reason": {
+              "kind": "historical",
+              "labels": [
+                "Indie",
+                "Simulation"
+              ]
+            }
+          },
+          {
+            "appid": "570",
+            "title": "Dota 2",
+            "reason": {
+              "kind": "historical",
+              "labels": [
+                "Action",
+                "Action RPG"
+              ]
+            }
+          },
+          {
+            "appid": "304930",
+            "title": "Unturned",
+            "reason": {
+              "kind": "historical",
+              "labels": [
+                "Action",
+                "Adventure"
+              ]
+            }
+          },
+          {
+            "appid": "218620",
+            "title": "PAYDAY 2",
+            "reason": {
+              "kind": "historical",
+              "labels": [
+                "Action",
+                "Adventure"
+              ]
+            }
+          }
+        ],
+        "hide_verified": true
+      },
+      "outside": {
+        "n": 0,
+        "repeated_family": 0,
+        "genre_distance": null,
+        "verified": 0,
+        "items": [],
+        "hide_verified": null
+      },
+      "overlap": 0
+    },
+    "tag-physics": {
+      "main": {
+        "n": 10,
+        "repeated_family": 0,
+        "genre_distance": 0.748,
+        "verified": 10,
+        "items": [
+          {
+            "appid": "232950",
+            "title": "Bridge Project",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Physics"
+              ]
+            }
+          },
+          {
+            "appid": "278440",
+            "title": "0RBITALIS",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Physics"
+              ]
+            }
+          },
+          {
+            "appid": "282740",
+            "title": "Organic Panic",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Physics"
+              ]
+            }
+          },
+          {
+            "appid": "4824220",
+            "title": "Meltdown Crew",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Physics"
+              ]
+            }
+          },
+          {
+            "appid": "356380",
+            "title": "Orbit HD",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Physics"
+              ]
+            }
+          },
+          {
+            "appid": "3480",
+            "title": "Peggle Deluxe",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Physics"
+              ]
+            }
+          },
+          {
+            "appid": "243450",
+            "title": "Urban Trial Freestyle",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Physics"
+              ]
+            }
+          },
+          {
+            "appid": "211180",
+            "title": "Unmechanical",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Physics"
+              ]
+            }
+          },
+          {
+            "appid": "250460",
+            "title": "Bridge Constructor",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Physics"
+              ]
+            }
+          },
+          {
+            "appid": "467820",
+            "title": "Zero G Arena",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Physics"
+              ]
+            }
+          }
+        ],
+        "hide_verified": true
+      },
+      "outside": {
+        "n": 10,
+        "repeated_family": 0,
+        "genre_distance": 0.815,
+        "verified": 10,
+        "items": [
+          {
+            "appid": "4824220",
+            "title": "Meltdown Crew",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Physics",
+              "different": "Action"
+            }
+          },
+          {
+            "appid": "4000",
+            "title": "Garry's Mod",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Physics",
+              "different": "Simulation"
+            }
+          },
+          {
+            "appid": "265930",
+            "title": "Goat Simulator",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Physics",
+              "different": "Casual"
+            }
+          },
+          {
+            "appid": "263280",
+            "title": "SPINTIRES™",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Physics",
+              "different": "Adventure"
+            }
+          },
+          {
+            "appid": "200170",
+            "title": "Worms Revolution",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Physics",
+              "different": "Strategy"
+            }
+          },
+          {
+            "appid": "284160",
+            "title": "BeamNG.drive",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Physics",
+              "different": "Racing"
+            }
+          },
+          {
+            "appid": "220",
+            "title": "Half-Life 2",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Physics",
+              "different": "Action"
+            }
+          },
+          {
+            "appid": "220200",
+            "title": "Kerbal Space Program",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Physics",
+              "different": "Simulation"
+            }
+          },
+          {
+            "appid": "48000",
+            "title": "LIMBO",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Physics",
+              "different": "Adventure"
+            }
+          },
+          {
+            "appid": "431240",
+            "title": "Golf With Your Friends",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Physics",
+              "different": "Casual"
+            }
+          }
+        ],
+        "hide_verified": true
+      },
+      "overlap": 1
+    },
+    "tag-strategy": {
+      "main": {
+        "n": 10,
+        "repeated_family": 2,
+        "genre_distance": 0.233,
+        "verified": 10,
+        "items": [
+          {
+            "appid": "210898",
+            "title": "Crusader Kings II: Mediterranean Portraits",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Strategy"
+              ]
+            }
+          },
+          {
+            "appid": "433090",
+            "title": "XCOM 2: Alien Hunters",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Strategy"
+              ]
+            }
+          },
+          {
+            "appid": "249082",
+            "title": "CoH 2 - Soviet Commander: Soviet Industry Tactics",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Strategy"
+              ]
+            }
+          },
+          {
+            "appid": "297512",
+            "title": "CoH 2 - US Forces Commander: Rifle Company",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Strategy"
+              ]
+            }
+          },
+          {
+            "appid": "433080",
+            "title": "XCOM 2: Anarchy's Children",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Strategy"
+              ]
+            }
+          },
+          {
+            "appid": "378041",
+            "title": "Warhammer® 40,000™: Dawn of War® II - Retribution - The Last Stand Necron Overlord",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Strategy"
+              ]
+            }
+          },
+          {
+            "appid": "336100",
+            "title": "Rooster Teeth vs. Zombiens",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Strategy"
+              ]
+            }
+          },
+          {
+            "appid": "201805",
+            "title": "Orcs Must Die! 2 - Family Ties Booster Pack",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Strategy"
+              ]
+            }
+          },
+          {
+            "appid": "321580",
+            "title": "Planetary Annihilation - Digital Deluxe Add-on",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Strategy"
+              ]
+            }
+          },
+          {
+            "appid": "340610",
+            "title": "Battle of Empires : 1914-1918 - Russian Empire",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Strategy"
+              ]
+            }
+          }
+        ],
+        "hide_verified": true
+      },
+      "outside": {
+        "n": 0,
+        "repeated_family": 0,
+        "genre_distance": null,
+        "verified": 0,
+        "items": [],
+        "hide_verified": null
+      },
+      "overlap": 0
+    },
+    "portal": {
+      "main": {
+        "n": 10,
+        "repeated_family": 0,
+        "genre_distance": 0.696,
+        "verified": 10,
+        "items": [
+          {
+            "appid": "620",
+            "title": "Portal 2",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Platformer",
+                "Puzzle"
+              ]
+            }
+          },
+          {
+            "appid": "317400",
+            "title": "Portal Stories: Mel",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Puzzle",
+                "Action"
+              ]
+            }
+          },
+          {
+            "appid": "280740",
+            "title": "Aperture Tag: The Paint Gun Testing Initiative",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Puzzle",
+                "Action"
+              ]
+            }
+          },
+          {
+            "appid": "17410",
+            "title": "Mirror's Edge™",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Platformer",
+                "Puzzle"
+              ]
+            }
+          },
+          {
+            "appid": "220",
+            "title": "Half-Life 2",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Physics",
+                "Puzzle"
+              ]
+            }
+          },
+          {
+            "appid": "205910",
+            "title": "Tiny and Big: Grandpa's Leftovers",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Physics",
+                "Platformer"
+              ]
+            }
+          },
+          {
+            "appid": "200010",
+            "title": "Quantum Conundrum",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Physics",
+                "Platformer"
+              ]
+            }
+          },
+          {
+            "appid": "206190",
+            "title": "Gunpoint",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Platformer",
+                "Puzzle"
+              ]
+            }
+          },
+          {
+            "appid": "286080",
+            "title": "Thinking with Time Machine",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Puzzle",
+                "Action"
+              ]
+            }
+          },
+          {
+            "appid": "278360",
+            "title": "A Story About My Uncle",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Platformer",
+                "Puzzle"
+              ]
+            }
+          }
+        ],
+        "hide_verified": true
+      },
+      "outside": {
+        "n": 10,
+        "repeated_family": 0,
+        "genre_distance": 0.748,
+        "verified": 10,
+        "items": [
+          {
+            "appid": "4824220",
+            "title": "Meltdown Crew",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Physics",
+              "different": "Simulation",
+              "reference": "Portal"
+            }
+          },
+          {
+            "appid": "5401810",
+            "title": "A Wasteland Full of Cats",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Puzzle",
+              "different": "Casual",
+              "reference": "Portal"
+            }
+          },
+          {
+            "appid": "105600",
+            "title": "Terraria",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Platformer",
+              "different": "RPG",
+              "reference": "Portal"
+            }
+          },
+          {
+            "appid": "335240",
+            "title": "Transformice",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Platformer",
+              "different": "Massively Multiplayer",
+              "reference": "Portal"
+            }
+          },
+          {
+            "appid": "263280",
+            "title": "SPINTIRES™",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Physics",
+              "different": "Racing",
+              "reference": "Portal"
+            }
+          },
+          {
+            "appid": "94400",
+            "title": "Nidhogg",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Platformer",
+              "different": "Sports",
+              "reference": "Portal"
+            }
+          },
+          {
+            "appid": "4000",
+            "title": "Garry's Mod",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Physics",
+              "different": "Simulation",
+              "reference": "Portal"
+            }
+          },
+          {
+            "appid": "238460",
+            "title": "BattleBlock Theater®",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Platformer",
+              "different": "Casual",
+              "reference": "Portal"
+            }
+          },
+          {
+            "appid": "248820",
+            "title": "Risk of Rain",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Platformer",
+              "different": "RPG",
+              "reference": "Portal"
+            }
+          },
+          {
+            "appid": "228380",
+            "title": "Next Car Game: Wreckfest",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Physics",
+              "different": "Racing",
+              "reference": "Portal"
+            }
+          }
+        ],
+        "hide_verified": true
+      },
+      "overlap": 0
+    },
+    "sparse-racing": {
+      "main": {
+        "n": 10,
+        "repeated_family": 1,
+        "genre_distance": 0.681,
+        "verified": 10,
+        "items": [
+          {
+            "appid": "3050",
+            "title": "Xpand Rally Xtreme",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Racing"
+              ]
+            }
+          },
+          {
+            "appid": "7840",
+            "title": "Death Track®: Resurrection",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Racing"
+              ]
+            }
+          },
+          {
+            "appid": "16600",
+            "title": "Trials 2: Second Edition",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Racing"
+              ]
+            }
+          },
+          {
+            "appid": "334772",
+            "title": "Project CARS - Racing Icons Car Pack",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Racing"
+              ]
+            }
+          },
+          {
+            "appid": "334780",
+            "title": "Project CARS - Stanceworks Track Expansion",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Racing"
+              ]
+            }
+          },
+          {
+            "appid": "381850",
+            "title": "My Paper Boat",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Racing"
+              ]
+            }
+          },
+          {
+            "appid": "292380",
+            "title": "Racer 8",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Racing"
+              ]
+            }
+          },
+          {
+            "appid": "357010",
+            "title": "The Collider 2",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Racing"
+              ]
+            }
+          },
+          {
+            "appid": "410210",
+            "title": "Ampersand",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Racing"
+              ]
+            }
+          },
+          {
+            "appid": "457195",
+            "title": "Rocket League® - Aftershock",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Racing"
+              ]
+            }
+          }
+        ],
+        "hide_verified": true
+      },
+      "outside": {
+        "n": 0,
+        "repeated_family": 0,
+        "genre_distance": null,
+        "verified": 0,
+        "items": [],
+        "hide_verified": null
+      },
+      "overlap": 0
+    },
+    "mixed-three": {
+      "main": {
+        "n": 10,
+        "repeated_family": 0,
+        "genre_distance": 0.787,
+        "verified": 10,
+        "items": [
+          {
+            "appid": "211820",
+            "title": "Starbound",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Co-op",
+                "Platformer"
+              ]
+            }
+          },
+          {
+            "appid": "620",
+            "title": "Portal 2",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Co-op",
+                "Platformer"
+              ]
+            }
+          },
+          {
+            "appid": "317400",
+            "title": "Portal Stories: Mel",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Co-op",
+                "Puzzle"
+              ]
+            }
+          },
+          {
+            "appid": "218680",
+            "title": "Scribblenauts Unlimited",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Platformer",
+                "Puzzle"
+              ]
+            }
+          },
+          {
+            "appid": "65980",
+            "title": "Sid Meier's Civilization®: Beyond Earth™",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Exploration",
+                "Tactical"
+              ]
+            }
+          },
+          {
+            "appid": "281990",
+            "title": "Stellaris",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Building",
+                "Exploration"
+              ]
+            }
+          },
+          {
+            "appid": "289130",
+            "title": "Endless Legend™",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Exploration",
+                "Sandbox"
+              ]
+            }
+          },
+          {
+            "appid": "427730",
+            "title": "Who's Your Daddy",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Co-op",
+                "Online Co-Op"
+              ]
+            }
+          },
+          {
+            "appid": "387990",
+            "title": "Scrap Mechanic",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Co-op",
+                "Building"
+              ]
+            }
+          },
+          {
+            "appid": "322330",
+            "title": "Don't Starve Together",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Co-op",
+                "Crafting"
+              ]
+            }
+          }
+        ],
+        "hide_verified": true
+      },
+      "outside": {
+        "n": 10,
+        "repeated_family": 0,
+        "genre_distance": 0.779,
+        "verified": 10,
+        "items": [
+          {
+            "appid": "5401810",
+            "title": "A Wasteland Full of Cats",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Exploration",
+              "different": "Casual",
+              "reference": "Terraria"
+            }
+          },
+          {
+            "appid": "252950",
+            "title": "Rocket League®",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Co-op",
+              "different": "Racing",
+              "reference": "Terraria"
+            }
+          },
+          {
+            "appid": "218230",
+            "title": "PlanetSide 2",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Co-op",
+              "different": "Massively Multiplayer",
+              "reference": "Terraria"
+            }
+          },
+          {
+            "appid": "2262630",
+            "title": "Wish Upon A Llama",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Exploration",
+              "different": "Casual",
+              "reference": "Terraria"
+            }
+          },
+          {
+            "appid": "296470",
+            "title": "Mount Your Friends",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Co-op",
+              "different": "Sports",
+              "reference": "Terraria"
+            }
+          },
+          {
+            "appid": "221100",
+            "title": "DayZ",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Co-op",
+              "different": "Massively Multiplayer",
+              "reference": "Terraria"
+            }
+          },
+          {
+            "appid": "212480",
+            "title": "Sonic &amp; All-Stars Racing Transformed",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Co-op",
+              "different": "Racing",
+              "reference": "Terraria"
+            }
+          },
+          {
+            "appid": "253710",
+            "title": "theHunter Classic",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Co-op",
+              "different": "Sports",
+              "reference": "Terraria"
+            }
+          },
+          {
+            "appid": "304930",
+            "title": "Unturned",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Co-op",
+              "different": "Casual",
+              "reference": "Terraria"
+            }
+          },
+          {
+            "appid": "252490",
+            "title": "Rust",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Co-op",
+              "different": "Massively Multiplayer",
+              "reference": "Terraria"
+            }
+          }
+        ],
+        "hide_verified": true
+      },
+      "overlap": 0
+    },
+    "mixed-five": {
+      "main": {
+        "n": 10,
+        "repeated_family": 0,
+        "genre_distance": 0.716,
+        "verified": 10,
+        "items": [
+          {
+            "appid": "222880",
+            "title": "Insurgency",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Co-op",
+                "Online Co-Op"
+              ]
+            }
+          },
+          {
+            "appid": "218230",
+            "title": "PlanetSide 2",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Co-op",
+                "Online Co-Op"
+              ]
+            }
+          },
+          {
+            "appid": "24240",
+            "title": "PAYDAY™ The Heist",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Co-op",
+                "Online Co-Op"
+              ]
+            }
+          },
+          {
+            "appid": "4000",
+            "title": "Garry's Mod",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Co-op",
+                "Online Co-Op"
+              ]
+            }
+          },
+          {
+            "appid": "730",
+            "title": "Counter-Strike: Global Offensive",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Co-op",
+                "Online Co-Op"
+              ]
+            }
+          },
+          {
+            "appid": "218620",
+            "title": "PAYDAY 2",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Co-op",
+                "Online Co-Op"
+              ]
+            }
+          },
+          {
+            "appid": "209080",
+            "title": "Guns of Icarus Online",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Co-op",
+                "Online Co-Op"
+              ]
+            }
+          },
+          {
+            "appid": "291480",
+            "title": "Warface",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Co-op",
+                "Online Co-Op"
+              ]
+            }
+          },
+          {
+            "appid": "265630",
+            "title": "Fistful of Frags",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Co-op",
+                "Online Co-Op"
+              ]
+            }
+          },
+          {
+            "appid": "550",
+            "title": "Left 4 Dead 2",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Co-op",
+                "Online Co-Op"
+              ]
+            }
+          }
+        ],
+        "hide_verified": true
+      },
+      "outside": {
+        "n": 10,
+        "repeated_family": 0,
+        "genre_distance": 0.725,
+        "verified": 10,
+        "items": [
+          {
+            "appid": "5401810",
+            "title": "A Wasteland Full of Cats",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Puzzle",
+              "different": "Casual",
+              "reference": "Portal 2"
+            }
+          },
+          {
+            "appid": "252950",
+            "title": "Rocket League®",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Co-op",
+              "different": "Racing",
+              "reference": "Rust"
+            }
+          },
+          {
+            "appid": "94400",
+            "title": "Nidhogg",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Co-op",
+              "different": "Sports",
+              "reference": "Rust"
+            }
+          },
+          {
+            "appid": "265930",
+            "title": "Goat Simulator",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Co-op",
+              "different": "Casual",
+              "reference": "Rust"
+            }
+          },
+          {
+            "appid": "212480",
+            "title": "Sonic &amp; All-Stars Racing Transformed",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Co-op",
+              "different": "Racing",
+              "reference": "Rust"
+            }
+          },
+          {
+            "appid": "296470",
+            "title": "Mount Your Friends",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Co-op",
+              "different": "Sports",
+              "reference": "Rust"
+            }
+          },
+          {
+            "appid": "250600",
+            "title": "The Plan",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Platformer",
+              "different": "Casual",
+              "reference": "Portal 2"
+            }
+          },
+          {
+            "appid": "24740",
+            "title": "Burnout Paradise: The Ultimate Box",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Co-op",
+              "different": "Racing",
+              "reference": "Rust"
+            }
+          },
+          {
+            "appid": "270450",
+            "title": "Robot Roller-Derby Disco Dodgeball",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Co-op",
+              "different": "Sports",
+              "reference": "Rust"
+            }
+          },
+          {
+            "appid": "204360",
+            "title": "Castle Crashers®",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Co-op",
+              "different": "Casual",
+              "reference": "Rust"
+            }
+          }
+        ],
+        "hide_verified": true
+      },
+      "overlap": 0
+    },
+    "strict-sports": {
+      "main": {
+        "n": 10,
+        "repeated_family": 0,
+        "genre_distance": 0.635,
+        "verified": 10,
+        "items": [
+          {
+            "appid": "104700",
+            "title": "Super MNC",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Action",
+                "Adventure"
+              ]
+            }
+          },
+          {
+            "appid": "31280",
+            "title": "Poker Night at the Inventory",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Action",
+                "Comedy"
+              ]
+            }
+          },
+          {
+            "appid": "286940",
+            "title": "S.K.I.L.L. - Special Force 2 (Shooter)",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Action",
+                "Adventure"
+              ]
+            }
+          },
+          {
+            "appid": "234710",
+            "title": "Poker Night 2",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Atmospheric",
+                "Comedy"
+              ]
+            }
+          },
+          {
+            "appid": "15520",
+            "title": "AaAaAA!!! - A Reckless Disregard for Gravity",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Action",
+                "Comedy"
+              ]
+            }
+          },
+          {
+            "appid": "228380",
+            "title": "Next Car Game: Wreckfest",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Physics",
+                "Action"
+              ]
+            }
+          },
+          {
+            "appid": "253710",
+            "title": "theHunter Classic",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Action",
+                "Adventure"
+              ]
+            }
+          },
+          {
+            "appid": "431240",
+            "title": "Golf With Your Friends",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Physics",
+                "Action"
+              ]
+            }
+          },
+          {
+            "appid": "339610",
+            "title": "Freestyle 2: Street Basketball",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Action",
+                "FPS"
+              ]
+            }
+          },
+          {
+            "appid": "467900",
+            "title": "SWORDY",
+            "reason": {
+              "kind": "shared",
+              "labels": [
+                "Physics",
+                "Action"
+              ]
+            }
+          }
+        ],
+        "hide_verified": true
+      },
+      "outside": {
+        "n": 10,
+        "repeated_family": 0,
+        "genre_distance": 0.572,
+        "verified": 10,
+        "items": [
+          {
+            "appid": "207140",
+            "title": "SpeedRunners",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Platformer",
+              "different": "Casual",
+              "reference": "Portal"
+            }
+          },
+          {
+            "appid": "228380",
+            "title": "Next Car Game: Wreckfest",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Physics",
+              "different": "Racing",
+              "reference": "Portal"
+            }
+          },
+          {
+            "appid": "296470",
+            "title": "Mount Your Friends",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Physics",
+              "different": "Simulation",
+              "reference": "Portal"
+            }
+          },
+          {
+            "appid": "94400",
+            "title": "Nidhogg",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Platformer",
+              "different": "Sports",
+              "reference": "Portal"
+            }
+          },
+          {
+            "appid": "431240",
+            "title": "Golf With Your Friends",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Physics",
+              "different": "Casual",
+              "reference": "Portal"
+            }
+          },
+          {
+            "appid": "320140",
+            "title": "Absolute Drift",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Physics",
+              "different": "Racing",
+              "reference": "Portal"
+            }
+          },
+          {
+            "appid": "70620",
+            "title": "Worms Crazy Golf",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Puzzle",
+              "different": "Sports",
+              "reference": "Portal"
+            }
+          },
+          {
+            "appid": "254440",
+            "title": "Pool Nation",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Physics",
+              "different": "Casual",
+              "reference": "Portal"
+            }
+          },
+          {
+            "appid": "243450",
+            "title": "Urban Trial Freestyle",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Physics",
+              "different": "Racing",
+              "reference": "Portal"
+            }
+          },
+          {
+            "appid": "274250",
+            "title": "OlliOlli",
+            "reason": {
+              "kind": "outside",
+              "bridge": "Platformer",
+              "different": "Sports",
+              "reference": "Portal"
+            }
+          }
+        ],
+        "hide_verified": true
+      },
+      "overlap": 2
+    }
+  },
+  "migration": "aa12dc260001",
+  "games": 2691,
+  "review_coverage": 4,
+  "versions": {
+    "ucsd-steam-dates-v1": 2611,
+    "legacy": 74,
+    "steam-20261212": 6
+  },
+  "shelves": {
+    "shelf=main": 2620,
+    "shelf=recent": 4,
+    "shelf=notable": 4,
+    "shelf=outside&guest_like=1800": 257
+  },
+  "http": {
+    "shelf=main": {
+      "p50": 125.42,
+      "p95": 145.6,
+      "ms": [
+        143.59,
+        144.33,
+        144.98,
+        140.73,
+        84.23,
+        89.89,
+        88.9,
+        85.08,
+        86.76,
+        110.11,
+        145.6,
+        145.31
+      ]
+    },
+    "shelf=recent": {
+      "p50": 82.62,
+      "p95": 141.57,
+      "ms": [
+        83.49,
+        79.87,
+        81.03,
+        82.41,
+        86.04,
+        82.84,
+        81.28,
+        84.58,
+        139.36,
+        141.57,
+        82.28,
+        81.66
+      ]
+    },
+    "shelf=notable": {
+      "p50": 84.31,
+      "p95": 141.05,
+      "ms": [
+        81.97,
+        81.69,
+        82.49,
+        83.22,
+        85.41,
+        139.77,
+        141.05,
+        139.37,
+        82.85,
+        87.6,
+        87.04,
+        79.95
+      ]
+    },
+    "shelf=outside&guest_like=1800": {
+      "p50": 98.25,
+      "p95": 159.79,
+      "ms": [
+        96.48,
+        94.25,
+        99.29,
+        159.79,
+        152.47,
+        98.38,
+        95.89,
+        93.76,
+        96.52,
+        98.13,
+        100.99,
+        99.83
+      ]
+    }
+  },
+  "http_all": {
+    "p50": 91.83,
+    "p95": 145.6,
+    "ms": [
+      143.59,
+      144.33,
+      144.98,
+      140.73,
+      84.23,
+      89.89,
+      88.9,
+      85.08,
+      86.76,
+      110.11,
+      145.6,
+      145.31,
+      83.49,
+      79.87,
+      81.03,
+      82.41,
+      86.04,
+      82.84,
+      81.28,
+      84.58,
+      139.36,
+      141.57,
+      82.28,
+      81.66,
+      81.97,
+      81.69,
+      82.49,
+      83.22,
+      85.41,
+      139.77,
+      141.05,
+      139.37,
+      82.85,
+      87.6,
+      87.04,
+      79.95,
+      96.48,
+      94.25,
+      99.29,
+      159.79,
+      152.47,
+      98.38,
+      95.89,
+      93.76,
+      96.52,
+      98.13,
+      100.99,
+      99.83
+    ]
+  },
+  "catalog_read": {
+    "p50": 57.83,
+    "p95": 60.98,
+    "ms": [
+      57.33,
+      60.98,
+      56.65,
+      58.32,
+      57.76,
+      57.28,
+      59.09,
+      56.51,
+      57.89,
+      59.69,
+      60.18,
+      57.22
+    ]
+  },
+  "guest_rank": {
+    "p50": 19.86,
+    "p95": 46.74,
+    "ms": [
+      18.55,
+      18.68,
+      44.38,
+      19.24,
+      18.75,
+      46.74,
+      20.45,
+      19.06,
+      45.9,
+      19.79,
+      19.93,
+      46.32
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "initial": {
+    "id": 1800,
+    "review": 176111,
+    "batch": "storebrowse-20261212",
+    "observed": "2026-12-12T12:16:16.964202+00:00"
+  },
+  "size": 2741,
+  "newer_observation": {
+    "inserted": 0,
+    "updated": 1,
+    "unchanged": 0,
+    "withdrawn": 0,
+    "activated": 0,
+    "excluded": 0,
+    "invalid": 0
+  },
+  "at": "2026-12-13T04:32:48.811947+00:00",
+  "after_newer": {
+    "id": 1800,
+    "review": 176111,
+    "batch": "portal-followup-20261212",
+    "observed": "2026-12-12T12:24:02.558160+00:00"
+  },
+  "withdraw_earlier": {
+    "inserted": 0,
+    "updated": 100,
+    "unchanged": 1,
+    "withdrawn": 50,
+    "activated": 0,
+    "excluded": 0,
+    "invalid": 0
+  },
+  "survivor": {
+    "id": 1800,
+    "review": 176111,
+    "batch": "portal-followup-20261212",
+    "observed": "2026-12-12T12:24:02.558160+00:00"
+  },
+  "size_without_first": 2691,
+  "restore": {
+    "inserted": 0,
+    "updated": 100,
+    "unchanged": 1,
+    "withdrawn": 0,
+    "activated": 50,
+    "excluded": 0,
+    "invalid": 0
+  },
+  "withdraw_legacy": {
+    "inserted": 0,
+    "updated": 0,
+    "unchanged": 1,
+    "withdrawn": 5,
+    "activated": 0,
+    "excluded": 0,
+    "invalid": 0
+  },
+  "legacy_survivor": {
+    "source_id": "5575420",
+    "batch": "storebrowse-20261212"
+  },
+  "after_transaction": {
+    "id": 1800,
+    "review": 176111,
+    "batch": "storebrowse-20261212",
+    "observed": "2026-12-12T12:16:16.964202+00:00"
+  }
+}

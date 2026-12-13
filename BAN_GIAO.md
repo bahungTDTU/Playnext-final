@@ -1,3 +1,15 @@
+## Kiểm lại tám hồ sơ ngoài gu · 13/12/2026
+
+Ngoài gu trên cùng catalog 2.741 game. Racing ít metadata nhận 10/10 gợi ý có căn cứ. Portal lọc Sports giảm từ 3 game trùng xuống 0 trong top 10, độ đa dạng thể loại giảm 0,594 → 0,553. Sáu top ngoài gu còn lại giữ nguyên thứ tự. Gate 206 test, 1 cảnh báo. [Báo cáo trước/sau và bằng chứng Chrome](docs/testing/catalog-refresh-20261213.md).
+
+## Bàn giao Discovery · 13/12/2026
+
+DB local đã migrate đến `bc12dc260002`, lô hoạt động `storebrowse-20261212` gồm 151 hàng. Mở [Dành cho bạn](http://127.0.0.1:8010/#recommendations). Khi dựng lại từ DB đã seed, nhập theo thứ tự trong [hướng dẫn vận hành](docs/operations/discovery.md). Công cụ thu thập là `scripts/capture_discovery_batch.py`, duyệt và rút lô bằng `scripts/import_discovery.py`. [Báo cáo và demo ba phút](docs/testing/catalog-refresh-20261213.md) có bảng tám hồ sơ, gate và ảnh Chrome. Để demo cập nhật có số liệu thay đổi thật, dùng lô một game Dying Light đã chuẩn bị. Với QA tiếp theo, ưu tiên đo khả năng hiểu nhãn và giá trị của gợi ý ngoài gu với người chơi thật, đặc biệt ca thiếu metadata và lọc Sports.
+
+## Bàn giao luồng khám phá và danh mục sản phẩm · 12/12/2026
+
+Mở [Dành cho bạn](http://127.0.0.1:8010/#recommendations) trên máy local. [Nghiệm thu, ảnh và demo](docs/testing/discovery-20261212.md) · [BA](docs/product/discovery-v1.md) · [Quy tắc xếp gợi ý](docs/product/discovery-rules.md) · [Lệnh nhập thêm và quay lui](docs/operations/discovery.md). Với hồ sơ Portal, có thể đối chiếu Portal 2 và Meltdown Crew, xem lý do ngoài gu, lưu và ẩn ngay trên thẻ.
+
 ## Bìa TDTU của báo cáo tiếng Anh · 09/12/2026
 
 Bản Word và PDF hiện có 38 trang. Hai trang đầu theo Mẫu 1E và 2E của TDTU, với tên học phần và thông tin nhóm Playnext. Xem [tài liệu và nguồn của logo](output/reports/final-20261128/README.md).

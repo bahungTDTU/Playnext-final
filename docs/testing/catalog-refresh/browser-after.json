@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "new_appid": "1927200",
+  "new_game": "Near The Fear",
+  "new_game_id": 2728,
+  "new_release": "2026-12-01",
+  "portal_review": 176111,
+  "tagOnly": [
+    "Mount & Blade: Warband",
+    "Papers, Please",
+    "Kerbal Space Program",
+    "Game Dev Tycoon",
+    "Magic Kingdom",
+    "Counter-Strike: Source",
+    "FTL: Faster Than Light",
+    "Clicker Heroes",
+    "AdVenture Capitalist",
+    "RIFT",
+    "Don't Starve Together",
+    "F1 2016"
+  ],
+  "hidden": "Mount & Blade: Warband",
+  "gameProfile": "BattleBlock Theater®",
+  "checks": [
+    "guest editorial source",
+    "old and new source to screen",
+    "show more stable order",
+    "keyboard Back restores scroll and focus",
+    "genre survives language change",
+    "empty strict filter",
+    "mobile layout",
+    "tag-only profile",
+    "game profile",
+    "save and hide",
+    "account isolation"
+  ]
+}
