@@ -56,13 +56,14 @@ export default function App(){
   const [returnTo,setReturnTo]=useState('recommendations')
   const navigationBypass=useRef<string|null>(null)
   const detailTrigger=useRef<HTMLElement|null>(null)
+  const detailRequest=useRef(0)
   const removedCardFocus=useRef<{screen:string;index:number;id:number}|null>(null)
   const sessionOwner=useRef<string|undefined>(undefined);sessionOwner.current=user?.id
   const dirty=profileReady&&(draft.map(g=>g.id).sort((a,b)=>a-b).join(',')!==[...prefs.game_ids].sort((a,b)=>a-b).join(',')||[...draftTags].sort((a,b)=>a-b).join(',')!==[...prefs.tag_ids].sort((a,b)=>a-b).join(','))
   const protectedScreen=['preferences','wishlist','research'].includes(screen)
   function resetSession(){setRecommendationContext('legacy');setRecommendationModel('default');setAvailableContexts(['legacy']);sessionOwner.current=undefined;setUser(null);csrf='';setPrefs(emptyPrefs);setDraft([]);setDraftTags([]);setRec(null);setWishlist([]);setSaved(new Set());setProfileReady(false);setUndoHide(null);setNotice('');setRuns([]);setWishSearch('');setWishQuery('');setWishSort('recent');setWishPage(1)}
   function navigate(next:string,confirmed=false){if(confirmed)navigationBypass.current=next;location.hash=next;setError('');setNotice('');setUndoHide(null);setDetail(null)}
-  useEffect(()=>{const change=()=>{const next=route();const confirmed=navigationBypass.current===next;navigationBypass.current=null;if(screen==='preferences'&&dirty&&next!=='preferences'&&!confirmed){history.replaceState(null,'','#preferences');setLeaveTarget(next);return}setScreen(next);setError('');setNotice('');setUndoHide(null);setDetail(null);window.scrollTo(0,0)};window.addEventListener('hashchange',change);return()=>window.removeEventListener('hashchange',change)},[screen,dirty])
+  useEffect(()=>{const change=()=>{const next=route();const confirmed=navigationBypass.current===next;navigationBypass.current=null;if(screen==='preferences'&&dirty&&next!=='preferences'&&!confirmed){history.replaceState(null,'','#preferences');setLeaveTarget(next);return}setScreen(next);setError('');setNotice('');setUndoHide(null);if(!Number.isSafeInteger(history.state?.playnextDetail))setDetail(null);window.scrollTo(0,0)};window.addEventListener('hashchange',change);return()=>window.removeEventListener('hashchange',change)},[screen,dirty])
   useEffect(()=>{document.title=(navigation.find(n=>n[0]===screen)?.[2]||(screen==='research'?t("Nghiên cứu"):screen==='register'?t("Tạo tài khoản"):t("Đăng nhập")))+' · Playnext'},[screen,language])
   useEffect(()=>{if(!notice||undoHide)return;const timer=setTimeout(()=>setNotice(''),6000);return()=>clearTimeout(timer)},[notice,undoHide])
   useEffect(()=>{if(!dirty)return;const unload=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue=''};window.addEventListener('beforeunload',unload);return()=>window.removeEventListener('beforeunload',unload)},[dirty])
@@ -95,18 +96,33 @@ export default function App(){
   function interceptLink(e:MouseEvent){const anchor=(e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');if(anchor?.hash==='#main-content')return;if(anchor&&screen==='preferences'&&dirty&&anchor.hash!=='#preferences'){e.preventDefault();setLeaveTarget(anchor.hash.slice(1))}}
   function toggle(game:Game){setDraft(prev=>prev.some(g=>g.id===game.id)?prev.filter(g=>g.id!==game.id):prev.length<100?[...prev,game]:prev)}
   useEffect(()=>{
-    const back=()=>{if(!history.state?.playnextDetail)setDetail(null)}
-    window.addEventListener('popstate',back)
-    return ()=>window.removeEventListener('popstate',back)
+    const restoreDetail=()=>{
+      const request=++detailRequest.current
+      const gameId=history.state?.playnextDetail
+      if(!Number.isSafeInteger(gameId)){setDetail(null);return}
+      const openingRoute=location.hash
+      setError('')
+      api<Detail>('/games/'+gameId).then(item=>{
+        if(request===detailRequest.current&&location.hash===openingRoute)setDetail(item)
+      }).catch(e=>{
+        if(request===detailRequest.current&&location.hash===openingRoute){setDetail(null);setError(e.message)}
+      })
+    }
+    restoreDetail()
+    window.addEventListener('popstate',restoreDetail)
+    return ()=>{detailRequest.current++;window.removeEventListener('popstate',restoreDetail)}
   },[])
-  function closeDetail(){setDetail(null);if(history.state?.playnextDetail)history.back()}
+  function closeDetail(){detailRequest.current++;setDetail(null);if(history.state?.playnextDetail)history.back()}
   async function show(game:Game){
+    const request=++detailRequest.current
     const openingRoute=location.hash
     if(!detail)detailTrigger.current=document.activeElement as HTMLElement
     await action(async()=>{
       const item=await api<Detail>('/games/'+game.id)
-      if(location.hash!==openingRoute)return
-      if(!detail&&!history.state?.playnextDetail)history.pushState({playnextDetail:true},'',location.href)
+      if(request!==detailRequest.current||location.hash!==openingRoute)return
+      const state={...history.state,playnextDetail:game.id}
+      if(history.state?.playnextDetail)history.replaceState(state,'',location.href)
+      else history.pushState(state,'',location.href)
       setDetail(item)
     })
   }
